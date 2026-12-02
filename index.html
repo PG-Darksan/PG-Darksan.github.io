@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Darksan Works — 制作ホームページ・Webアプリ一覧</title>
+  <meta name="description" content="Darksan（PG-Darksan）が制作・公開している全9サイトのポータル。HisatorNotebook公式サイト、StudyLab、IT図鑑、ふるさと図鑑、トリビアラボ、出会いレーダー、入試英単語、周辺企業マップ、制作実績を一画面から探して開けます。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://pg-darksan.github.io/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Darksan Works">
+  <meta property="og:title" content="Darksan Works — 制作ホームページ・Webアプリ一覧">
+  <meta property="og:description" content="HisatorNotebook公式サイトをはじめ、学習・図鑑・クイズ・地図Webアプリ・制作実績まで、Darksanが制作した全ホームページをまとめた総合ポータルサイト。">
+  <meta property="og:url" content="https://pg-darksan.github.io/">
+  <meta property="og:image" content="https://pg-darksan.github.io/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Darksan Works — 制作ホームページ・Webアプリ一覧">
+  <meta name="twitter:description" content="HisatorNotebook公式サイト・StudyLab・IT図鑑・ふるさと図鑑・トリビアラボ・出会いレーダー・入試英単語・周辺企業マップ・制作実績を一覧できるポータル。">
+  <meta name="twitter:image" content="https://pg-darksan.github.io/assets/og-image.jpg">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Darksan Works — 制作ホームページ・Webアプリ一覧",
+    "url": "https://pg-darksan.github.io/",
+    "description": "Darksan（PG-Darksan）が制作・公開しているホームページ・Webアプリ全9サイトの総合案内ポータル。",
+    "author": {
+      "@type": "Person",
+      "name": "Darksan",
+      "url": "https://github.com/PG-Darksan"
+    },
+    "hasPart": [
+      { "@type": "WebSite", "name": "HisatorNotebook 公式サイト", "url": "https://hisator-notebook.com/" },
+      { "@type": "WebSite", "name": "StudyLab（総合学習帳）", "url": "https://study-lab.hisator-notebook.com/" },
+      { "@type": "WebSite", "name": "IT図鑑（IT-lab）", "url": "https://it-lab.hisator-notebook.com/" },
+      { "@type": "WebSite", "name": "ふるさと図鑑", "url": "https://furusato.hisator-notebook.com/" },
+      { "@type": "WebSite", "name": "トリビアラボ（雑学チャレンジ）", "url": "https://trivia.hisator-notebook.com/" },
+      { "@type": "WebSite", "name": "出会いレーダー", "url": "https://matching.hisator-notebook.com/" },
+      { "@type": "WebSite", "name": "入試英単語", "url": "https://pg-darksan.github.io/English-words/" },
+      { "@type": "WebSite", "name": "周辺企業マップ", "url": "https://pg-darksan.github.io/nearby-companies/" },
+      { "@type": "WebSite", "name": "人権講演家 具志アンデルソン飛雄馬 公式サイト", "url": "https://jinken-gushi.com/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Darksan Works トップへ">
+        <span class="brand-mark">
+          <img src="./favicon.svg" alt="" width="34" height="34">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Darksan Works</span>
+          <span class="brand-sub">WEB ARCHIVE &amp; PORTAL</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="ページ内ナビゲーション">
+        <a class="nav-link" href="#catalog">サイト一覧</a>
+        <a class="nav-link" href="#extensions">拡張機能</a>
+        <a class="nav-link" href="#directory">URL一覧</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="ダークテーマに切り替え" aria-pressed="false">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16.5 11.7A6.8 6.8 0 0 1 8.3 3.5a6.8 6.8 0 1 0 8.2 8.2Z"/>
+          </svg>
+          <span id="theme-label">ダーク</span>
+        </button>
+        <a class="icon-btn" href="https://github.com/PG-Darksan" target="_blank" rel="noopener noreferrer" aria-label="GitHub プロフィールを開く">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M10 1.8a8.2 8.2 0 0 0-2.59 15.98c.41.08.56-.18.56-.39v-1.39c-2.28.5-2.76-1.1-2.76-1.1-.37-.95-.91-1.2-.91-1.2-.74-.51.06-.5.06-.5.82.06 1.25.85 1.25.85.73 1.25 1.91.89 2.38.68.07-.53.29-.89.52-1.1-1.82-.21-3.74-.91-3.74-4.05 0-.9.32-1.63.85-2.2-.09-.21-.37-1.04.08-2.17 0 0 .69-.22 2.26.84a7.87 7.87 0 0 1 4.12 0c1.57-1.06 2.26-.84 2.26-.84.45 1.13.17 1.96.08 2.17.53.57.85 1.3.85 2.2 0 3.15-1.92 3.84-3.75 4.04.29.25.56.75.56 1.52v2.26c0 .22.15.48.57.39A8.2 8.2 0 0 0 10 1.8Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">DARKSAN (PG-DARKSAN) — PUBLISHED WEB WORKS</p>
+          <h1 class="hero-title">制作したホームページ・<br>Webアプリ一覧</h1>
+          <p class="hero-lead">
+            これまでに制作・公開してきたホームページとWebアプリケーションを1か所にまとめた総合ポータルです。
+            フラッグシップの <strong>HisatorNotebook</strong> を中心に、登録不要で使える学習・図鑑・クイズ・地図アプリや公式ホームページ制作実績へ直接アクセスできます。
+          </p>
+          <div class="hero-stats" aria-label="公開サイト概要">
+            <div class="stat-item">
+              <span class="stat-value">09</span>
+              <span class="stat-label">公開中のホームページ</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">06</span>
+              <span class="stat-label">hisator-notebook.com 系列</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">2026.12</span>
+              <span class="stat-label">アーカイブ最新更新</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="hero-plate-frame">
+            <img
+              src="./assets/hero-plate.jpg"
+              alt="各Webサイトのテーマカラーを重ねた和モダン幾何学アートワーク"
+              width="960"
+              height="727"
+            >
+            <figcaption class="hero-plate-caption">
+              <span><strong>Darksan Web Archive</strong> — 全9作品の色彩構成</span>
+              <span class="hero-plate-meta">pg-darksan.github.io</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Spotlight -->
+    <section class="spotlight-section" aria-label="フラッグシップサイト案内">
+      <div class="container">
+        <div class="spotlight-card">
+          <div>
+            <p class="spotlight-eyebrow">FLAGSHIP ECOSYSTEM — HISATORNOTEBOOK.COM</p>
+            <h2 class="spotlight-title">HisatorNotebook と関連Webアプリ群</h2>
+            <p class="spotlight-desc">
+              Windows / Android 向け統合ノートアプリ <strong>HisatorNotebook</strong> を母体に、StudyLab・IT図鑑・ふるさと図鑑・トリビアラボ・出会いレーダーといった無料Webアプリとブラウザ拡張機能を展開しています。
+            </p>
+          </div>
+          <div class="spotlight-actions">
+            <a class="btn btn-primary" href="https://hisator-notebook.com/" target="_blank" rel="noopener noreferrer">
+              <span>HisatorNotebook へ</span>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4h5v5"/><path d="M16 4l-7 7"/><path d="M14 11v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="https://hisator-notebook.com/extensions.html" target="_blank" rel="noopener noreferrer">
+              <span>拡張機能ページ</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Site Catalog -->
+    <section class="catalog-section" id="catalog" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="catalog-heading">公開ホームページ一覧</h2>
+          <span class="section-count" id="result-count" aria-live="polite">全 9 サイト</span>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-top">
+            <div class="filter-tabs" id="filter-tabs" role="group" aria-label="カテゴリ絞り込み"></div>
+
+            <div class="toolbar-right">
+              <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="9" cy="9" r="6"/>
+                  <path d="m17 17-3.6-3.6"/>
+                </svg>
+                <label class="sr-only" for="search-input">サイトを検索</label>
+                <input
+                  id="search-input"
+                  class="search-input"
+                  type="search"
+                  placeholder="キーワード検索（例: 地図, 英語, 資格）"
+                  autocomplete="off"
+                >
+                <button type="button" class="search-clear" id="search-clear" aria-label="検索をクリア" hidden>
+                  <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M5 5l10 10M15 5L5 15"/>
+                  </svg>
+                </button>
+              </div>
+
+              <label class="sr-only" for="sort-select">並び順</label>
+              <select id="sort-select" class="sort-select">
+                <option value="recommended">おすすめ順</option>
+                <option value="updated">更新が新しい順</option>
+                <option value="created">公開が新しい順</option>
+                <option value="name">名前順</option>
+              </select>
+
+              <div class="view-toggle" role="group" aria-label="表示形式">
+                <button type="button" class="view-btn" id="view-grid-btn" aria-label="ギャラリー表示" aria-pressed="true" title="ギャラリー表示">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <rect x="3" y="3" width="6" height="6" rx="1.5"/>
+                    <rect x="11" y="3" width="6" height="6" rx="1.5"/>
+                    <rect x="3" y="11" width="6" height="6" rx="1.5"/>
+                    <rect x="11" y="11" width="6" height="6" rx="1.5"/>
+                  </svg>
+                </button>
+                <button type="button" class="view-btn" id="view-list-btn" aria-label="一覧表示" aria-pressed="false" title="一覧表示">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                    <path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sites-grid" id="sites-grid"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <h3>条件に一致するホームページが見つかりませんでした</h3>
+          <p>検索キーワードを変えるか、カテゴリを「すべて」に戻してご覧ください。</p>
+          <button type="button" class="btn btn-secondary" id="reset-filters-btn">絞り込みをリセット</button>
+        </div>
+
+        <noscript>
+          <div class="noscript-fallback">
+            <h3>公開ホームページ一覧（JavaScript 無効時）</h3>
+            <ul>
+              <li><a href="https://hisator-notebook.com/">HisatorNotebook 公式サイト</a> — https://hisator-notebook.com/</li>
+              <li><a href="https://study-lab.hisator-notebook.com/">StudyLab（総合学習帳）</a> — https://study-lab.hisator-notebook.com/</li>
+              <li><a href="https://it-lab.hisator-notebook.com/">IT図鑑（IT-lab）</a> — https://it-lab.hisator-notebook.com/</li>
+              <li><a href="https://furusato.hisator-notebook.com/">ふるさと図鑑</a> — https://furusato.hisator-notebook.com/</li>
+              <li><a href="https://trivia.hisator-notebook.com/">トリビアラボ（雑学チャレンジ）</a> — https://trivia.hisator-notebook.com/</li>
+              <li><a href="https://matching.hisator-notebook.com/">出会いレーダー</a> — https://matching.hisator-notebook.com/</li>
+              <li><a href="https://pg-darksan.github.io/English-words/">入試英単語</a> — https://pg-darksan.github.io/English-words/</li>
+              <li><a href="https://pg-darksan.github.io/nearby-companies/">周辺企業マップ</a> — https://pg-darksan.github.io/nearby-companies/</li>
+              <li><a href="https://jinken-gushi.com/">人権講演家 具志アンデルソン飛雄馬 公式サイト</a> — https://jinken-gushi.com/</li>
+            </ul>
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- Browser Extensions Showcase -->
+    <section class="secondary-section" id="extensions" aria-labelledby="extensions-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="extensions-heading">ブラウザ拡張機能・関連ページ</h2>
+          <a class="nav-link" href="https://hisator-notebook.com/extensions.html" target="_blank" rel="noopener noreferrer">一覧ページを開く ↗</a>
+        </div>
+        <p class="secondary-lead">
+          <code>hisator-notebook.com/extensions.html</code> にて公開している Chrome / Edge / Firefox 向けのブラウザ拡張機能です。
+        </p>
+        <div class="ext-grid" id="extensions-grid"></div>
+      </div>
+    </section>
+
+    <!-- Full URL Quick Directory -->
+    <section class="secondary-section" id="directory" aria-labelledby="directory-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="directory-heading">全公開URLクイック一覧</h2>
+          <span class="section-count">URLコピー・直接アクセス</span>
+        </div>
+        <p class="secondary-lead">
+          すべての公開ドメインを一覧で確認・コピーできます。ブックマークや共有用にご活用ください。
+        </p>
+        <div class="directory-list" id="directory-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-title">Darksan Works</span>
+        <span class="footer-note">便利アプリ作るクン（PG-Darksan）の制作ホームページ・Webアプリ総合ポータル</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://hisator-notebook.com/" target="_blank" rel="noopener noreferrer">HisatorNotebook</a>
+        <a href="https://github.com/PG-Darksan" target="_blank" rel="noopener noreferrer">GitHub (@PG-Darksan)</a>
+        <a href="#top">ページ上部へ ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Detail Modal -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker" id="modal-kicker"></p>
+          <h2 class="modal-title" id="modal-title"></h2>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="詳細を閉じる">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-preview" id="modal-preview"></div>
+        <p class="modal-summary" id="modal-summary"></p>
+
+        <div class="modal-url-bar">
+          <span class="modal-url-text" id="modal-url-text"></span>
+          <button type="button" class="btn btn-secondary" id="modal-copy-btn">URLコピー</button>
+        </div>
+
+        <div>
+          <h3 class="modal-features-title">主な特徴・収録内容</h3>
+          <ul class="modal-features" id="modal-features"></ul>
+        </div>
+
+        <div class="modal-meta-row" id="modal-meta"></div>
+      </div>
+
+      <div class="modal-foot">
+        <div class="modal-foot-left">
+          <a class="btn btn-ghost" id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer">GitHub リポジトリ</a>
+          <div id="modal-extra-links" hidden></div>
+        </div>
+        <div class="modal-foot-right">
+          <a class="btn btn-primary" id="modal-visit-link" href="#" target="_blank" rel="noopener noreferrer">
+            <span>このサイトを開く</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4h5v5"/><path d="M16 4l-7 7"/><path d="M14 11v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
