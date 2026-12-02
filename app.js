@@ -1,27 +1,37 @@
 /**
- * Darksan Works — インタラクティブ制御（検索・カテゴリ絞込・並替・表示切替・詳細モーダル・テーマ切替）
+ * Darksan Works — 検索・絞込・手動並び替え（ドラッグ＆矢印＋永続化）・詳細モーダル・テーマ切替
  */
 
 (function () {
   "use strict";
 
   const { categories, sites, extensions } = window.PORTAL_DATA;
+  const ORDER_KEY = "darksan-portal-order-v2";
+  const THEME_KEY = "darksan-portal-theme";
+
+  const defaultOrder = sites.map((s) => s.id);
 
   const state = {
     category: "all",
     query: "",
-    sort: "recommended",
+    sort: "custom",
     view: "grid",
+    reorderMode: false,
+    customOrder: loadOrder(),
+    dragSourceId: null,
     activeModalId: null,
     lastFocusedEl: null,
   };
 
-  // DOM refs
   const els = {
     filterTabs: document.getElementById("filter-tabs"),
     searchInput: document.getElementById("search-input"),
     searchClear: document.getElementById("search-clear"),
     sortSelect: document.getElementById("sort-select"),
+    reorderToggleBtn: document.getElementById("reorder-toggle-btn"),
+    reorderBanner: document.getElementById("reorder-banner"),
+    reorderResetBtn: document.getElementById("reorder-reset-btn"),
+    reorderDoneBtn: document.getElementById("reorder-done-btn"),
     viewGridBtn: document.getElementById("view-grid-btn"),
     viewListBtn: document.getElementById("view-list-btn"),
     sitesGrid: document.getElementById("sites-grid"),
@@ -29,7 +39,6 @@
     emptyState: document.getElementById("empty-state"),
     resetFiltersBtn: document.getElementById("reset-filters-btn"),
     extensionsGrid: document.getElementById("extensions-grid"),
-    directoryList: document.getElementById("directory-list"),
     themeToggle: document.getElementById("theme-toggle"),
     themeLabel: document.getElementById("theme-label"),
     modalBackdrop: document.getElementById("detail-modal"),
@@ -50,6 +59,33 @@
 
   let toastTimer = null;
 
+  /* ---------- Persistence ---------- */
+
+  function loadOrder() {
+    try {
+      const raw = window.localStorage.getItem(ORDER_KEY);
+      if (!raw) return [...defaultOrder];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [...defaultOrder];
+      const validIds = new Set(defaultOrder);
+      const cleaned = parsed.filter((id) => validIds.has(id));
+      for (const id of defaultOrder) {
+        if (!cleaned.includes(id)) cleaned.push(id);
+      }
+      return cleaned;
+    } catch {
+      return [...defaultOrder];
+    }
+  }
+
+  function saveOrder() {
+    try {
+      window.localStorage.setItem(ORDER_KEY, JSON.stringify(state.customOrder));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
   /* ---------- Utilities ---------- */
 
   function escapeHtml(str) {
@@ -62,8 +98,7 @@
   }
 
   function formatDate(iso) {
-    if (!iso) return "";
-    return iso.replace(/-/g, ".");
+    return iso ? iso.replace(/-/g, ".") : "";
   }
 
   function showToast(message) {
@@ -73,7 +108,7 @@
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => {
       els.toast.classList.remove("is-visible");
-    }, 2200);
+    }, 2000);
   }
 
   async function copyUrl(url, title) {
@@ -90,9 +125,9 @@
         document.execCommand("copy");
         document.body.removeChild(ta);
       }
-      showToast(`URLをコピーしました：${title}`);
+      showToast(`コピーしました：${title}`);
     } catch {
-      showToast("URLのコピーに失敗しました");
+      showToast("コピーに失敗しました");
     }
   }
 
@@ -115,7 +150,7 @@
   function initTheme() {
     let saved = null;
     try {
-      saved = window.localStorage.getItem("darksan-portal-theme");
+      saved = window.localStorage.getItem(THEME_KEY);
     } catch {
       saved = null;
     }
@@ -131,18 +166,20 @@
     }
 
     els.themeToggle?.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      const next = current === "dark" ? "light" : "dark";
+      const next =
+        document.documentElement.getAttribute("data-theme") === "dark"
+          ? "light"
+          : "dark";
       applyTheme(next);
       try {
-        window.localStorage.setItem("darksan-portal-theme", next);
+        window.localStorage.setItem(THEME_KEY, next);
       } catch {
-        // Ignore storage errors
+        // Ignore
       }
     });
   }
 
-  /* ---------- Filtering & Sorting ---------- */
+  /* ---------- Ordering & Filtering ---------- */
 
   function matchesQuery(site, rawQuery) {
     const q = rawQuery.trim().toLowerCase();
@@ -152,12 +189,10 @@
       site.title,
       site.subtitle,
       site.domain,
-      site.url,
       site.categoryLabel,
       site.summary,
       site.details,
       ...(site.metrics || []),
-      ...(site.features || []),
       ...(site.tags || []),
     ]
       .join(" ")
@@ -165,36 +200,36 @@
     return tokens.every((tok) => haystack.includes(tok));
   }
 
-  function getFilteredSites() {
-    const list = sites.filter((site) => {
-      const catOk =
-        state.category === "all" || site.category === state.category;
-      return catOk && matchesQuery(site, state.query);
-    });
+  function getOrderedSites() {
+    const orderIndex = new Map(state.customOrder.map((id, i) => [id, i]));
+    const list = state.reorderMode
+      ? [...sites]
+      : sites.filter((site) => {
+          const catOk =
+            state.category === "all" || site.category === state.category;
+          return catOk && matchesQuery(site, state.query);
+        });
 
-    const sorted = [...list];
-    switch (state.sort) {
+    const sortMode = state.reorderMode ? "custom" : state.sort;
+    switch (sortMode) {
       case "updated":
-        sorted.sort(
+        list.sort(
           (a, b) =>
-            b.updatedAt.localeCompare(a.updatedAt) || a.order - b.order
-        );
-        break;
-      case "created":
-        sorted.sort(
-          (a, b) =>
-            b.createdAt.localeCompare(a.createdAt) || a.order - b.order
+            b.updatedAt.localeCompare(a.updatedAt) ||
+            (orderIndex.get(a.id) ?? 0) - (orderIndex.get(b.id) ?? 0)
         );
         break;
       case "name":
-        sorted.sort((a, b) => a.title.localeCompare(b.title, "ja"));
+        list.sort((a, b) => a.title.localeCompare(b.title, "ja"));
         break;
-      case "recommended":
+      case "custom":
       default:
-        sorted.sort((a, b) => a.order - b.order);
+        list.sort(
+          (a, b) => (orderIndex.get(a.id) ?? 0) - (orderIndex.get(b.id) ?? 0)
+        );
         break;
     }
-    return sorted;
+    return list;
   }
 
   function countForCategory(catId) {
@@ -204,12 +239,55 @@
     }).length;
   }
 
+  function moveSite(siteId, delta) {
+    const idx = state.customOrder.indexOf(siteId);
+    const target = idx + delta;
+    if (idx < 0 || target < 0 || target >= state.customOrder.length) return;
+    const copy = [...state.customOrder];
+    const [item] = copy.splice(idx, 1);
+    copy.splice(target, 0, item);
+    state.customOrder = copy;
+    state.sort = "custom";
+    if (els.sortSelect) els.sortSelect.value = "custom";
+    saveOrder();
+    renderSites();
+  }
+
+  function moveSiteToTarget(sourceId, targetId) {
+    if (!sourceId || !targetId || sourceId === targetId) return;
+    const fromIdx = state.customOrder.indexOf(sourceId);
+    const toIdx = state.customOrder.indexOf(targetId);
+    if (fromIdx < 0 || toIdx < 0) return;
+    const copy = [...state.customOrder];
+    const [item] = copy.splice(fromIdx, 1);
+    copy.splice(toIdx, 0, item);
+    state.customOrder = copy;
+    state.sort = "custom";
+    if (els.sortSelect) els.sortSelect.value = "custom";
+    saveOrder();
+    renderSites();
+  }
+
+  function setReorderMode(enabled) {
+    state.reorderMode = enabled;
+    if (enabled) {
+      state.category = "all";
+      state.query = "";
+      state.sort = "custom";
+      if (els.searchInput) els.searchInput.value = "";
+      if (els.sortSelect) els.sortSelect.value = "custom";
+    }
+    els.reorderToggleBtn?.setAttribute("aria-pressed", String(enabled));
+    if (els.reorderBanner) els.reorderBanner.hidden = !enabled;
+    renderSites();
+  }
+
   /* ---------- Rendering ---------- */
 
   const ICONS = {
     external: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4h5v5"/><path d="M16 4l-7 7"/><path d="M14 11v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg>`,
     copy: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>`,
-    info: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5"/><circle cx="10" cy="6.2" r="0.8" fill="currentColor" stroke="none"/></svg>`,
+    grip: `<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="7" cy="5.5" r="1.4"/><circle cx="13" cy="5.5" r="1.4"/><circle cx="7" cy="10" r="1.4"/><circle cx="13" cy="10" r="1.4"/><circle cx="7" cy="14.5" r="1.4"/><circle cx="13" cy="14.5" r="1.4"/></svg>`,
   };
 
   function renderFilterTabs() {
@@ -233,66 +311,91 @@
       .join("");
   }
 
-  function renderSiteCard(site) {
+  function renderSiteCard(site, index, total) {
     const metricsHtml = site.metrics
       .map((m) => `<span class="metric-chip">${escapeHtml(m)}</span>`)
       .join("");
+    const isFirst = index === 0;
+    const isLast = index === total - 1;
+    const draggableAttr = state.reorderMode ? 'draggable="true"' : "";
 
     return `
-      <article class="site-card" data-site-id="${escapeHtml(site.id)}">
-        <a
-          class="card-preview-link"
-          href="${escapeHtml(site.url)}"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="${escapeHtml(site.title)} を新しいタブで開く"
-        >
-          ${site.previewSvg}
-          <span class="card-preview-badge">${escapeHtml(site.categoryLabel)}</span>
-        </a>
-        <div class="card-body">
-          <div class="card-domain-row">
-            <span class="card-domain" title="${escapeHtml(site.url)}">${escapeHtml(site.domain)}</span>
-            <span class="card-updated">更新 ${formatDate(site.updatedAt)}</span>
+      <article class="site-card" data-site-id="${escapeHtml(site.id)}" ${draggableAttr}>
+        <div class="card-reorder-bar">
+          <span class="reorder-handle">
+            ${ICONS.grip}
+            <span>${String(index + 1).padStart(2, "0")}</span>
+          </span>
+          <div class="reorder-arrows">
+            <button
+              type="button"
+              class="reorder-move-btn"
+              data-action="move-prev"
+              data-site-id="${escapeHtml(site.id)}"
+              aria-label="${escapeHtml(site.title)} を前へ移動"
+              title="前へ移動"
+              ${isFirst ? "disabled" : ""}
+            ><span>←</span></button>
+            <button
+              type="button"
+              class="reorder-move-btn"
+              data-action="move-next"
+              data-site-id="${escapeHtml(site.id)}"
+              aria-label="${escapeHtml(site.title)} を後ろへ移動"
+              title="後ろへ移動"
+              ${isLast ? "disabled" : ""}
+            ><span>→</span></button>
           </div>
-          <h3 class="card-title">
-            <a href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer">
-              ${escapeHtml(site.title)}
-            </a>
-          </h3>
-          <p class="card-desc">${escapeHtml(site.summary)}</p>
-          <div class="card-metrics">${metricsHtml}</div>
-          <div class="card-actions">
-            <a
-              class="btn btn-primary"
-              href="${escapeHtml(site.url)}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>サイトを開く</span>
-              ${ICONS.external}
-            </a>
-            <div class="card-actions-sub">
-              <button
-                type="button"
-                class="btn btn-ghost"
-                data-action="detail"
-                data-site-id="${escapeHtml(site.id)}"
-                aria-label="${escapeHtml(site.title)} の詳細を表示"
+        </div>
+        <div class="card-main">
+          <a
+            class="card-preview-link"
+            href="${escapeHtml(site.url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="${escapeHtml(site.title)} を開く"
+            style="background: color-mix(in srgb, ${escapeHtml(site.swatch)} 10%, var(--bg-subtle))"
+          >
+            ${site.previewSvg}
+            <span class="card-preview-badge">${escapeHtml(site.categoryLabel)}</span>
+          </a>
+          <div class="card-body">
+            <div class="card-text-group">
+              <div class="card-domain" title="${escapeHtml(site.url)}">${escapeHtml(site.domain)}</div>
+              <h2 class="card-title">
+                <a href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer">
+                  ${escapeHtml(site.title)}
+                </a>
+              </h2>
+              <p class="card-desc">${escapeHtml(site.summary)}</p>
+              <div class="card-metrics">${metricsHtml}</div>
+            </div>
+            <div class="card-actions">
+              <a
+                class="btn btn-primary"
+                href="${escapeHtml(site.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                ${ICONS.info}
-                <span>詳細</span>
-              </button>
-              <button
-                type="button"
-                class="btn btn-ghost card-action-icon"
-                data-action="copy"
-                data-site-id="${escapeHtml(site.id)}"
-                title="URLをコピー"
-                aria-label="${escapeHtml(site.title)} のURLをコピー"
-              >
-                ${ICONS.copy}
-              </button>
+                <span>開く</span>
+                ${ICONS.external}
+              </a>
+              <div class="card-actions-sub">
+                <button
+                  type="button"
+                  class="btn btn-ghost"
+                  data-action="detail"
+                  data-site-id="${escapeHtml(site.id)}"
+                >詳細</button>
+                <button
+                  type="button"
+                  class="btn btn-ghost card-action-icon"
+                  data-action="copy"
+                  data-site-id="${escapeHtml(site.id)}"
+                  title="URLコピー"
+                  aria-label="${escapeHtml(site.title)} のURLをコピー"
+                >${ICONS.copy}</button>
+              </div>
             </div>
           </div>
         </div>
@@ -300,23 +403,26 @@
   }
 
   function renderSites() {
-    const filtered = getFilteredSites();
+    const list = getOrderedSites();
     renderFilterTabs();
 
     if (els.resultCount) {
       els.resultCount.textContent =
-        filtered.length === sites.length
-          ? `全 ${sites.length} サイト`
-          : `${filtered.length} / ${sites.length} 件を表示`;
+        list.length === sites.length
+          ? `全${sites.length}サイト`
+          : `${list.length} / ${sites.length}件`;
     }
 
     if (els.sitesGrid) {
       els.sitesGrid.classList.toggle("is-list", state.view === "list");
-      els.sitesGrid.innerHTML = filtered.map(renderSiteCard).join("");
+      els.sitesGrid.classList.toggle("is-reordering", state.reorderMode);
+      els.sitesGrid.innerHTML = list
+        .map((site, i) => renderSiteCard(site, i, list.length))
+        .join("");
     }
 
     if (els.emptyState) {
-      els.emptyState.hidden = filtered.length > 0;
+      els.emptyState.hidden = list.length > 0;
     }
 
     if (els.searchClear) {
@@ -330,51 +436,14 @@
       .map(
         (ext) => `
         <a class="ext-card" href="${escapeHtml(ext.url)}" target="_blank" rel="noopener noreferrer">
-          <span class="ext-tag">${escapeHtml(ext.tag)}</span>
-          <h3 class="ext-title">${escapeHtml(ext.title)}</h3>
-          <p class="ext-desc">${escapeHtml(ext.description)}</p>
-          <span class="ext-link-row">
-            <span>紹介ページを見る</span>
-            ${ICONS.external}
-          </span>
-        </a>`
-      )
-      .join("");
-  }
-
-  function renderDirectory() {
-    if (!els.directoryList) return;
-    els.directoryList.innerHTML = sites
-      .map(
-        (site, i) => `
-        <div class="directory-row">
-          <span class="dir-index">${String(i + 1).padStart(2, "0")}</span>
-          <span class="dir-name">
-            <span class="dir-swatch" style="background:${escapeHtml(site.swatch)}"></span>
-            <span>${escapeHtml(site.title)}</span>
-          </span>
-          <a
-            class="dir-url"
-            href="${escapeHtml(site.url)}"
-            target="_blank"
-            rel="noopener noreferrer"
-          >${escapeHtml(site.url)}</a>
-          <span class="dir-cat">${escapeHtml(site.categoryLabel)}</span>
-          <div class="dir-actions">
-            <button
-              type="button"
-              class="dir-mini-btn"
-              data-action="copy"
-              data-site-id="${escapeHtml(site.id)}"
-            >コピー</button>
-            <a
-              class="dir-mini-btn"
-              href="${escapeHtml(site.url)}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >開く ↗</a>
+          <div class="ext-card-text">
+            <div class="ext-title">${escapeHtml(ext.title)}</div>
+            <div class="ext-desc">${escapeHtml(ext.description)}</div>
           </div>
-        </div>`
+          <svg class="ext-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 4h5v5"/><path d="M16 4l-7 7"/><path d="M14 11v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/>
+          </svg>
+        </a>`
       )
       .join("");
   }
@@ -399,9 +468,8 @@
       .join("");
 
     els.modalMeta.innerHTML = `
-      <span>公開日: <code>${formatDate(site.createdAt)}</code></span>
-      <span>最終更新: <code>${formatDate(site.updatedAt)}</code></span>
-      <span>ドメイン: <code>${escapeHtml(site.domain)}</code></span>`;
+      <span>公開: <code>${formatDate(site.createdAt)}</code></span>
+      <span>更新: <code>${formatDate(site.updatedAt)}</code></span>`;
 
     if (site.extraLinks && site.extraLinks.length > 0) {
       els.modalExtraLinks.innerHTML = site.extraLinks
@@ -437,54 +505,78 @@
     state.activeModalId = null;
 
     window.setTimeout(() => {
-      if (!state.activeModalId) {
-        els.modalBackdrop.hidden = true;
-      }
-    }, 200);
+      if (!state.activeModalId) els.modalBackdrop.hidden = true;
+    }, 180);
 
     if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") {
       state.lastFocusedEl.focus();
     }
   }
 
-  /* ---------- URL Sync ---------- */
+  /* ---------- Events ---------- */
 
-  function readQueryParams() {
-    const params = new URLSearchParams(window.location.search);
-    const cat = params.get("cat");
-    const q = params.get("q");
-    if (cat && categories.some((c) => c.id === cat)) {
-      state.category = cat;
-    }
-    if (q) {
-      state.query = q;
-      if (els.searchInput) els.searchInput.value = q;
-    }
+  function initDragAndDrop() {
+    if (!els.sitesGrid) return;
+
+    els.sitesGrid.addEventListener("dragstart", (e) => {
+      if (!state.reorderMode) return;
+      const card = e.target.closest(".site-card");
+      if (!card) return;
+      state.dragSourceId = card.getAttribute("data-site-id");
+      card.classList.add("is-dragging");
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer.setData("text/plain", state.dragSourceId || "");
+      }
+    });
+
+    els.sitesGrid.addEventListener("dragover", (e) => {
+      if (!state.reorderMode || !state.dragSourceId) return;
+      const card = e.target.closest(".site-card");
+      if (!card) return;
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+      const targetId = card.getAttribute("data-site-id");
+      els.sitesGrid
+        .querySelectorAll(".site-card.is-drag-over")
+        .forEach((el) => el.classList.remove("is-drag-over"));
+      if (targetId && targetId !== state.dragSourceId) {
+        card.classList.add("is-drag-over");
+      }
+    });
+
+    els.sitesGrid.addEventListener("drop", (e) => {
+      if (!state.reorderMode || !state.dragSourceId) return;
+      e.preventDefault();
+      const card = e.target.closest(".site-card");
+      const targetId = card?.getAttribute("data-site-id");
+      if (targetId && targetId !== state.dragSourceId) {
+        moveSiteToTarget(state.dragSourceId, targetId);
+        showToast("表示順を変更しました");
+      }
+      state.dragSourceId = null;
+    });
+
+    els.sitesGrid.addEventListener("dragend", () => {
+      state.dragSourceId = null;
+      els.sitesGrid
+        .querySelectorAll(".site-card.is-dragging, .site-card.is-drag-over")
+        .forEach((el) => el.classList.remove("is-dragging", "is-drag-over"));
+    });
   }
-
-  function syncQueryParams() {
-    const params = new URLSearchParams();
-    if (state.category !== "all") params.set("cat", state.category);
-    if (state.query.trim()) params.set("q", state.query.trim());
-    const qs = params.toString();
-    const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
-    window.history.replaceState(null, "", nextUrl);
-  }
-
-  /* ---------- Event Wiring ---------- */
 
   function initEvents() {
     els.filterTabs?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-category]");
       if (!btn) return;
+      if (state.reorderMode) setReorderMode(false);
       state.category = btn.getAttribute("data-category") || "all";
-      syncQueryParams();
       renderSites();
     });
 
     els.searchInput?.addEventListener("input", (e) => {
+      if (state.reorderMode) setReorderMode(false);
       state.query = e.target.value;
-      syncQueryParams();
       renderSites();
     });
 
@@ -494,13 +586,33 @@
         els.searchInput.value = "";
         els.searchInput.focus();
       }
-      syncQueryParams();
       renderSites();
     });
 
     els.sortSelect?.addEventListener("change", (e) => {
+      if (state.reorderMode && e.target.value !== "custom") {
+        setReorderMode(false);
+      }
       state.sort = e.target.value;
       renderSites();
+    });
+
+    els.reorderToggleBtn?.addEventListener("click", () => {
+      setReorderMode(!state.reorderMode);
+    });
+
+    els.reorderDoneBtn?.addEventListener("click", () => {
+      setReorderMode(false);
+      showToast("表示順を保存しました");
+    });
+
+    els.reorderResetBtn?.addEventListener("click", () => {
+      state.customOrder = [...defaultOrder];
+      state.sort = "custom";
+      if (els.sortSelect) els.sortSelect.value = "custom";
+      saveOrder();
+      renderSites();
+      showToast("初期順に戻しました");
     });
 
     els.viewGridBtn?.addEventListener("click", () => {
@@ -520,14 +632,10 @@
     els.resetFiltersBtn?.addEventListener("click", () => {
       state.category = "all";
       state.query = "";
-      state.sort = "recommended";
       if (els.searchInput) els.searchInput.value = "";
-      if (els.sortSelect) els.sortSelect.value = "recommended";
-      syncQueryParams();
       renderSites();
     });
 
-    // Delegated card & directory actions
     document.addEventListener("click", (e) => {
       const actionBtn = e.target.closest("[data-action]");
       if (!actionBtn) return;
@@ -540,10 +648,13 @@
         openModal(site.id);
       } else if (action === "copy") {
         copyUrl(site.url, site.title);
+      } else if (action === "move-prev") {
+        moveSite(site.id, -1);
+      } else if (action === "move-next") {
+        moveSite(site.id, 1);
       }
     });
 
-    // Modal controls
     els.modalClose?.addEventListener("click", closeModal);
     els.modalBackdrop?.addEventListener("click", (e) => {
       if (e.target === els.modalBackdrop) closeModal();
@@ -553,16 +664,12 @@
       if (site) copyUrl(site.url, site.title);
     });
 
-    // Global keyboard shortcuts
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (state.activeModalId) {
           closeModal();
-        } else if (document.activeElement === els.searchInput && state.query) {
-          state.query = "";
-          els.searchInput.value = "";
-          syncQueryParams();
-          renderSites();
+        } else if (state.reorderMode) {
+          setReorderMode(false);
         }
         return;
       }
@@ -571,21 +678,20 @@
         e.key === "/" &&
         !state.activeModalId &&
         document.activeElement?.tagName !== "INPUT" &&
-        document.activeElement?.tagName !== "TEXTAREA" &&
         document.activeElement?.tagName !== "SELECT"
       ) {
         e.preventDefault();
         els.searchInput?.focus();
       }
     });
+
+    initDragAndDrop();
   }
 
   /* ---------- Init ---------- */
 
   initTheme();
-  readQueryParams();
   renderSites();
   renderExtensions();
-  renderDirectory();
   initEvents();
 })();
