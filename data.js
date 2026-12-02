@@ -1,27 +1,17 @@
 /**
- * Darksan Works — 公開ホームページ・Webアプリ定義データ（全8サイト）
- * 新しいHPを追加する場合は sites 配列に1件追加するだけで反映されます。
+ * Darksan Works — Webサイト（8件）＆ ブラウザ拡張機能（3件）データ定義
  */
 
 window.PORTAL_DATA = {
-  categories: [
-    { id: "all", label: "すべて" },
-    { id: "learning", label: "学習・図鑑" },
-    { id: "explore", label: "クイズ・地図" },
-    { id: "official", label: "公式・実績" },
-  ],
-
-  sites: [
+  websites: [
     {
       id: "hisator-notebook",
-      order: 1,
       title: "HisatorNotebook",
       subtitle: "Windows / Android 統合ノートアプリ公式",
       url: "https://hisator-notebook.com/",
       domain: "hisator-notebook.com",
       repo: "https://github.com/PG-Darksan/HisatorNotebook",
-      category: "official",
-      categoryLabel: "公式",
+      badge: "公式",
       updatedAt: "2026-12-02",
       createdAt: "2026-08-03",
       swatch: "#2C6584",
@@ -33,26 +23,8 @@ window.PORTAL_DATA = {
       features: [
         "Windows / Android 版ダウンロード案内・機能紹介",
         "AI 連携（Gemini / ChatGPT / Claude・3大 AI CLI）",
-        "日本語を含む 9 言語対応（en / zh / ko / de / fr / es / pt / ru）",
+        "日本語を含む 9 言語対応",
         "ブラウザ拡張機能ページ（extensions.html）併設",
-      ],
-      tags: [
-        "HisatorNotebook",
-        "ヒサトール",
-        "ノート",
-        "マインドマップ",
-        "PDF",
-        "動画編集",
-        "Windows",
-        "Android",
-        "公式",
-        "拡張機能",
-      ],
-      extraLinks: [
-        {
-          label: "拡張機能ページ",
-          url: "https://hisator-notebook.com/extensions.html",
-        },
       ],
       previewSvg: `
         <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HisatorNotebook プレビュー">
@@ -92,14 +64,12 @@ window.PORTAL_DATA = {
     },
     {
       id: "studylab",
-      order: 2,
       title: "StudyLab",
       subtitle: "中学〜大学入試 全13教科・英単語統合",
       url: "https://study-lab.hisator-notebook.com/",
       domain: "study-lab.hisator-notebook.com",
       repo: "https://github.com/PG-Darksan/STEM-Formulas",
-      category: "learning",
-      categoryLabel: "学習・図鑑",
+      badge: "学習・図鑑",
       updatedAt: "2026-12-02",
       createdAt: "2026-11-28",
       swatch: "#2563EB",
@@ -113,24 +83,6 @@ window.PORTAL_DATA = {
         "入試英単語・熟語・群動詞 11,009語（学習カード・聞き流し・4択）を統合",
         "古典文学史年表・教科書定番作品の要点・入試対策演習を収録",
         "ログイン不要で自動保存・引き継ぎコード / JSON バックアップ対応",
-      ],
-      tags: [
-        "StudyLab",
-        "総合学習帳",
-        "STEM",
-        "勉強",
-        "受験",
-        "数学",
-        "理科",
-        "英語",
-        "英単語",
-        "国語",
-        "社会",
-        "日本史",
-        "世界史",
-        "地理",
-        "公民",
-        "情報",
       ],
       previewSvg: `
         <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="StudyLab プレビュー">
@@ -169,14 +121,12 @@ window.PORTAL_DATA = {
     },
     {
       id: "it-lab",
-      order: 3,
       title: "IT図鑑",
       subtitle: "IT用語・67資格試験・図解・演習",
       url: "https://it-lab.hisator-notebook.com/",
       domain: "it-lab.hisator-notebook.com",
       repo: "https://github.com/PG-Darksan/IT-lab",
-      category: "learning",
-      categoryLabel: "学習・図鑑",
+      badge: "学習・図鑑",
       updatedAt: "2026-12-02",
       createdAt: "2026-12-01",
       swatch: "#304CCA",
@@ -190,20 +140,6 @@ window.PORTAL_DATA = {
         "12グループ・67資格試験別の出題範囲リスト",
         "214件の図解（Mermaidソース対応）と 836件の実装例",
         "実践シナリオ文章題519問を含む全5,109問の演習機能",
-      ],
-      tags: [
-        "IT図鑑",
-        "IT-lab",
-        "資格",
-        "IPA",
-        "基本情報",
-        "応用情報",
-        "ネットワーク",
-        "クラウド",
-        "Linux",
-        "Python",
-        "Java",
-        "AI",
       ],
       previewSvg: `
         <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IT図鑑 プレビュー">
@@ -239,14 +175,12 @@ window.PORTAL_DATA = {
     },
     {
       id: "furusato",
-      order: 4,
       title: "ふるさと図鑑",
       subtitle: "47都道府県 名所・方言・郷土料理・お土産",
       url: "https://furusato.hisator-notebook.com/",
       domain: "furusato.hisator-notebook.com",
       repo: "https://github.com/PG-Darksan/furusato",
-      category: "learning",
-      categoryLabel: "学習・図鑑",
+      badge: "学習・図鑑",
       updatedAt: "2026-12-02",
       createdAt: "2026-12-01",
       swatch: "#A83C54",
@@ -260,17 +194,6 @@ window.PORTAL_DATA = {
         "名所423件（Googleマップ連携）・八地方の水彩画ギャラリー",
         "方言1,034件・郷土料理1,368件・お土産485件を収録",
         "世界遺産・名湯・名城など5テーマ横断探索＆おまかせ旅先",
-      ],
-      tags: [
-        "ふるさと図鑑",
-        "furusato",
-        "都道府県",
-        "日本地図",
-        "旅行",
-        "名所",
-        "方言",
-        "郷土料理",
-        "お土産",
       ],
       previewSvg: `
         <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ふるさと図鑑 プレビュー">
@@ -300,14 +223,12 @@ window.PORTAL_DATA = {
     },
     {
       id: "trivia",
-      order: 5,
       title: "トリビアラボ",
       subtitle: "全2,000問・6言語対応の無料4択雑学クイズ",
       url: "https://trivia.hisator-notebook.com/",
       domain: "trivia.hisator-notebook.com",
       repo: "https://github.com/PG-Darksan/Trivia",
-      category: "explore",
-      categoryLabel: "クイズ・地図",
+      badge: "クイズ",
       updatedAt: "2026-12-02",
       createdAt: "2026-11-28",
       swatch: "#D4A115",
@@ -321,15 +242,6 @@ window.PORTAL_DATA = {
         "日本語・英語・簡体字・繁体字・韓国語・スペイン語の6言語翻訳",
         "1,915問に515種の挿絵・解答後の詳しい解説付き",
         "成績・復習リストは言語切替後も共通保存",
-      ],
-      tags: [
-        "トリビアラボ",
-        "雑学",
-        "クイズ",
-        "Trivia",
-        "ひらめきラボ",
-        "4択",
-        "多言語",
       ],
       previewSvg: `
         <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="トリビアラボ プレビュー">
@@ -353,14 +265,12 @@ window.PORTAL_DATA = {
     },
     {
       id: "matching",
-      order: 6,
       title: "出会いレーダー",
       subtitle: "近くの出会いイベントを半径で探す",
       url: "https://matching.hisator-notebook.com/",
       domain: "matching.hisator-notebook.com",
       repo: "https://github.com/PG-Darksan/matching",
-      category: "explore",
-      categoryLabel: "クイズ・地図",
+      badge: "地図",
       updatedAt: "2026-12-02",
       createdAt: "2026-12-02",
       swatch: "#E45A76",
@@ -374,16 +284,6 @@ window.PORTAL_DATA = {
         "1〜100km スライダー＆ワンタップ距離切替・範囲円の地図描画",
         "近い順の番号付きピンと一覧カードの双方向連動",
         "カテゴリ・日程・並び順フィルタと条件URL共有",
-      ],
-      tags: [
-        "出会いレーダー",
-        "matching",
-        "街コン",
-        "婚活",
-        "趣味コン",
-        "イベント",
-        "地図",
-        "半径検索",
       ],
       previewSvg: `
         <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="出会いレーダー プレビュー">
@@ -411,14 +311,12 @@ window.PORTAL_DATA = {
     },
     {
       id: "nearby-companies",
-      order: 7,
       title: "周辺企業マップ",
       subtitle: "現在地から近くの企業・本社を検索",
       url: "https://pg-darksan.github.io/nearby-companies/",
       domain: "pg-darksan.github.io/nearby-companies",
       repo: "https://github.com/PG-Darksan/nearby-companies",
-      category: "explore",
-      categoryLabel: "クイズ・地図",
+      badge: "地図",
       updatedAt: "2026-11-20",
       createdAt: "2026-11-20",
       swatch: "#2563EB",
@@ -432,16 +330,6 @@ window.PORTAL_DATA = {
         "OSM ＋ Wikipedia / Wikidata 統合で上場本社・13桁法人番号を表示",
         "IT・製造・金融・士業などの業種フィルタと距離順ソート",
         "検索結果の CSV ダウンロード対応",
-      ],
-      tags: [
-        "周辺企業マップ",
-        "nearby-companies",
-        "企業",
-        "オフィス",
-        "本社",
-        "法人番号",
-        "地図",
-        "CSV",
       ],
       previewSvg: `
         <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="周辺企業マップ プレビュー">
@@ -474,14 +362,12 @@ window.PORTAL_DATA = {
     },
     {
       id: "gushihyuuma",
-      order: 8,
       title: "具志アンデルソン飛雄馬 公式",
       subtitle: "人権講演家 具志アンデルソン飛雄馬 公式サイト",
       url: "https://jinken-gushi.com/",
       domain: "jinken-gushi.com",
       repo: "https://github.com/PG-Darksan/gushihyuuma",
-      category: "official",
-      categoryLabel: "制作実績",
+      badge: "制作実績",
       updatedAt: "2026-11-25",
       createdAt: "2026-04-17",
       swatch: "#C2693A",
@@ -495,14 +381,6 @@ window.PORTAL_DATA = {
         "クリーム × テラコッタ × ティールの温かみある配色",
         "OGP・canonical・sitemap.xml などのSEO基礎実装",
         "独自ドメイン（jinken-gushi.com）運用",
-      ],
-      tags: [
-        "具志アンデルソン飛雄馬",
-        "gushihyuuma",
-        "jinken-gushi",
-        "人権講演",
-        "公式",
-        "制作実績",
       ],
       previewSvg: `
         <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="具志アンデルソン飛雄馬 公式サイト プレビュー">
@@ -528,19 +406,179 @@ window.PORTAL_DATA = {
 
   extensions: [
     {
+      id: "mouse-gesture",
       title: "マウスジェスチャー・タブ操作",
-      description: "右ドラッグでタブ操作を高速化",
+      subtitle: "Mouse Gestures – Tab Control",
       url: "https://hisator-notebook.com/extensions.html#mouse-gesture",
+      domain: "Chrome / Edge / Firefox",
+      repo: "https://github.com/PG-Darksan/mouse-gesture-tab",
+      badge: "拡張機能",
+      updatedAt: "2026-11-21",
+      createdAt: "2026-11-21",
+      swatch: "#2563EB",
+      summary:
+        "右ドラッグで上下左右に描くだけでタブ切替・閉じる・戻る/進むを実行。",
+      details:
+        "右ボタンを押したまま全12種類の形を描くだけで、タブの切替・新規作成・閉じる・復元・戻る/進む・再読み込みなどを素早く実行。青い軌跡と操作ガイドを表示し、外部送信ゼロで軽快に動作します。",
+      metrics: ["12種×13操作", "外部送信ゼロ"],
+      features: [
+        "上下左右4方向＋1回曲がる8種の計12形状に13種の操作を自由割当",
+        "描画中に青い軌跡と実行操作名をガイド表示（Escで中止可能）",
+        "Chrome / Edge / Firefox 対応・完全ローカル動作＆外部送信ゼロ",
+      ],
+      previewSvg: `
+        <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="マウスジェスチャー・タブ操作 プレビュー">
+          <rect width="480" height="300" fill="#EFF4FB"/>
+          <!-- Browser window -->
+          <rect x="26" y="22" width="428" height="256" rx="12" fill="#FFFFFF" stroke="#CBD8EA" stroke-width="1.5"/>
+          <!-- Browser tabs bar -->
+          <rect x="26" y="22" width="428" height="36" rx="12" fill="#E3ECF7"/>
+          <rect x="26" y="46" width="428" height="12" fill="#E3ECF7"/>
+          <rect x="40" y="30" width="96" height="28" rx="7" fill="#FFFFFF"/>
+          <rect x="54" y="40" width="54" height="6" rx="3" fill="#2563EB"/>
+          <rect x="142" y="32" width="84" height="24" rx="6" fill="#D5E2F2"/>
+          <rect x="156" y="41" width="48" height="5" rx="2.5" fill="#64748B" fill-opacity="0.6"/>
+          <rect x="232" y="32" width="84" height="24" rx="6" fill="#D5E2F2"/>
+          <rect x="246" y="41" width="44" height="5" rx="2.5" fill="#64748B" fill-opacity="0.5"/>
+          <!-- Faint webpage skeleton -->
+          <rect x="52" y="78" width="160" height="10" rx="4" fill="#E2E8F0"/>
+          <rect x="52" y="98" width="376" height="8" rx="4" fill="#EEF2F6"/>
+          <rect x="52" y="116" width="330" height="8" rx="4" fill="#EEF2F6"/>
+          <rect x="52" y="198" width="170" height="56" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+          <rect x="238" y="198" width="190" height="56" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+          <!-- Blue mouse gesture L-trail -->
+          <path d="M168 106 L168 206 L314 206" fill="none" stroke="#2563EB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="168" cy="106" r="6" fill="#2563EB" fill-opacity="0.3"/>
+          <circle cx="168" cy="106" r="3.5" fill="#2563EB"/>
+          <polygon points="326,206 308,196 308,216" fill="#2563EB"/>
+          <!-- Action HUD badge -->
+          <rect x="184" y="132" width="144" height="38" rx="19" fill="#172554" fill-opacity="0.92"/>
+          <text x="256" y="156" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="13" fill="#FFFFFF">↓→ タブを閉じる</text>
+        </svg>`,
     },
     {
-      title: "Tempo（動画再生速度変更）",
-      description: "Web動画の再生速度を自在に調整",
+      id: "tempo-speed",
+      title: "動画再生速度変更 (Tempo)",
+      subtitle: "Tempo – Video Playback Speed",
       url: "https://hisator-notebook.com/extensions.html#tempo-speed",
+      domain: "Chrome / Edge / Firefox",
+      repo: "https://github.com/PG-Darksan/tempo-video-playback-speed",
+      badge: "拡張機能",
+      updatedAt: "2026-11-21",
+      createdAt: "2026-11-21",
+      swatch: "#0D9488",
+      summary:
+        "Web動画の再生速度を 0.25〜16倍まで 0.01単位で自在に変更できる拡張機能。",
+      details:
+        "HTML5動画の再生速度を 0.25倍〜16倍まで 0.01倍刻みで調整可能。1/2/4/8/16倍プリセット、動画上の折りたたみパネル、速度の自動記憶、12言語UIに対応しています。",
+      metrics: ["0.25〜16倍", "0.01単位・12言語"],
+      features: [
+        "0.25倍〜最大16倍を 0.01倍単位で微調整＆1・2・4・8・16倍ワンタップ",
+        "ツールバー一括操作と動画上の小さな折りたたみパネルの両対応",
+        "サイト別の速度記憶・キーボード操作・12言語対応・外部送信ゼロ",
+      ],
+      previewSvg: `
+        <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="動画再生速度変更 Tempo プレビュー">
+          <rect width="480" height="300" fill="#EDF6F5"/>
+          <!-- Video player frame -->
+          <rect x="26" y="22" width="428" height="256" rx="12" fill="#132229" stroke="#99D1CA" stroke-width="1.5"/>
+          <!-- Subtle video cinema vignette -->
+          <circle cx="150" cy="138" r="46" fill="#FFFFFF" fill-opacity="0.08"/>
+          <polygon points="140,118 174,138 140,158" fill="#FFFFFF" fill-opacity="0.88"/>
+          <!-- Video scrub bar -->
+          <rect x="46" y="246" width="388" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.18"/>
+          <rect x="46" y="246" width="218" height="6" rx="3" fill="#14B8A6"/>
+          <circle cx="264" cy="249" r="6" fill="#FFFFFF"/>
+          <!-- Floating Tempo control popup panel -->
+          <rect x="234" y="42" width="200" height="176" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <rect x="250" y="58" width="54" height="18" rx="9" fill="#CCFBF1"/>
+          <text x="277" y="71" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="10" fill="#0F766E">TEMPO</text>
+          <text x="416" y="75" text-anchor="end" font-family="monospace" font-weight="700" font-size="22" fill="#0F172A">2.50×</text>
+          <!-- Speed slider -->
+          <rect x="250" y="96" width="168" height="6" rx="3" fill="#E2E8F0"/>
+          <rect x="250" y="96" width="96" height="6" rx="3" fill="#0D9488"/>
+          <circle cx="346" cy="99" r="7" fill="#0D9488" stroke="#FFFFFF" stroke-width="2"/>
+          <!-- Preset chips 1x 2x 4x 8x 16x -->
+          <rect x="250" y="122" width="30" height="24" rx="6" fill="#F1F5F9"/>
+          <rect x="284" y="122" width="30" height="24" rx="6" fill="#0D9488"/>
+          <rect x="318" y="122" width="30" height="24" rx="6" fill="#F1F5F9"/>
+          <rect x="352" y="122" width="30" height="24" rx="6" fill="#F1F5F9"/>
+          <rect x="386" y="122" width="32" height="24" rx="6" fill="#F1F5F9"/>
+          <text x="265" y="138" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">1×</text>
+          <text x="299" y="138" text-anchor="middle" font-family="monospace" font-weight="700" font-size="10" fill="#FFFFFF">2×</text>
+          <text x="333" y="138" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">4×</text>
+          <text x="367" y="138" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">8×</text>
+          <text x="402" y="138" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">16×</text>
+          <!-- Reset / OFF bar -->
+          <rect x="250" y="160" width="168" height="24" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+          <rect x="298" y="169" width="72" height="6" rx="3" fill="#64748B" fill-opacity="0.55"/>
+          <rect x="250" y="194" width="84" height="6" rx="3" fill="#94A3B8" fill-opacity="0.45"/>
+        </svg>`,
     },
     {
-      title: "Side Memo",
-      description: "サイドパネルにそのままメモ",
-      url: "https://hisator-notebook.com/extensions.html",
+      id: "side-memo",
+      title: "Side Memo（サイドメモ）",
+      subtitle: "サイドパネルに引用元つきメモ＆AI入力",
+      url: "https://hisator-notebook.com/extensions.html#side-memo",
+      domain: "Edge / Firefox（Chrome準備中）",
+      repo: null,
+      badge: "拡張機能",
+      updatedAt: "2026-11-22",
+      createdAt: "2026-11-21",
+      swatch: "#B85A34",
+      summary:
+        "Webページを見ながらサイドパネルにメモ保存。フォルダー整理・AI入力対応。",
+      details:
+        "ページの文章・リンク・画像をドラッグ＆右クリックで引用元URLつき保存。最大16階層のフォルダー整理、複数選択での一括検索、ChatGPT / Gemini / Claude 入力欄への書き込みに対応しています。",
+      metrics: ["16階層整理", "AI入力対応"],
+      features: [
+        "ドラッグ＆右クリックで文章・リンク・画像を引用元URLつきで保存",
+        "最大16階層のフォルダー整理・TXT / Markdown / JSON 書き出し",
+        "選んだメモを ChatGPT / Gemini / Claude の入力欄へワンクリック記入",
+      ],
+      previewSvg: `
+        <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Side Memo サイドメモ プレビュー">
+          <rect width="480" height="300" fill="#F7F1EC"/>
+          <rect x="26" y="22" width="428" height="256" rx="12" fill="#FFFFFF" stroke="#E2D6CC" stroke-width="1.5"/>
+          <!-- Left webpage area -->
+          <rect x="26" y="22" width="248" height="28" rx="12" fill="#F3EDE7"/>
+          <rect x="26" y="38" width="248" height="12" fill="#F3EDE7"/>
+          <circle cx="44" cy="36" r="4" fill="#C4B5A7"/>
+          <circle cx="58" cy="36" r="4" fill="#C4B5A7"/>
+          <rect x="46" y="70" width="144" height="12" rx="4" fill="#2B2521" fill-opacity="0.82"/>
+          <rect x="46" y="94" width="204" height="7" rx="3.5" fill="#9A8B7E" fill-opacity="0.5"/>
+          <rect x="46" y="110" width="192" height="7" rx="3.5" fill="#9A8B7E" fill-opacity="0.45"/>
+          <!-- Highlighted selected quote dragged to side panel -->
+          <rect x="42" y="130" width="206" height="30" rx="6" fill="#FCE7DC" stroke="#B85A34" stroke-dasharray="4 3"/>
+          <rect x="52" y="141" width="166" height="7" rx="3.5" fill="#B85A34"/>
+          <path d="M250 145 L286 145" stroke="#B85A34" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="292,145 284,140 284,150" fill="#B85A34"/>
+          <rect x="46" y="176" width="188" height="7" rx="3.5" fill="#9A8B7E" fill-opacity="0.4"/>
+          <rect x="46" y="192" width="160" height="7" rx="3.5" fill="#9A8B7E" fill-opacity="0.35"/>
+          <rect x="46" y="214" width="196" height="42" rx="8" fill="#FAF6F2" stroke="#E8DDD3"/>
+          <!-- Right docked Side Memo panel -->
+          <rect x="274" y="22" width="180" height="256" rx="12" fill="#1D232A"/>
+          <rect x="274" y="22" width="14" height="256" fill="#1D232A"/>
+          <rect x="290" y="38" width="84" height="10" rx="4" fill="#FFFFFF"/>
+          <circle cx="430" cy="43" r="6" fill="#B85A34"/>
+          <!-- Folder pills -->
+          <rect x="290" y="62" width="54" height="18" rx="9" fill="#B85A34"/>
+          <rect x="350" y="62" width="48" height="18" rx="9" fill="#2E3843"/>
+          <rect x="404" y="62" width="34" height="18" rx="9" fill="#2E3843"/>
+          <!-- Saved memo cards -->
+          <rect x="290" y="92" width="148" height="48" rx="8" fill="#26303A" stroke="#3B4856"/>
+          <rect x="300" y="103" width="96" height="6" rx="3" fill="#F1F5F9"/>
+          <rect x="300" y="116" width="122" height="5" rx="2.5" fill="#94A3B8"/>
+          <rect x="300" y="126" width="66" height="4" rx="2" fill="#DE8A65"/>
+          <rect x="290" y="148" width="148" height="48" rx="8" fill="#26303A" stroke="#B85A34" stroke-width="1.4"/>
+          <rect x="300" y="159" width="112" height="6" rx="3" fill="#F1F5F9"/>
+          <rect x="300" y="172" width="104" height="5" rx="2.5" fill="#94A3B8"/>
+          <rect x="300" y="182" width="76" height="4" rx="2" fill="#68A9C9"/>
+          <!-- Bottom AI send / search bar -->
+          <rect x="290" y="218" width="148" height="42" rx="8" fill="#26303A"/>
+          <rect x="300" y="229" width="62" height="20" rx="5" fill="#B85A34"/>
+          <rect x="368" y="229" width="60" height="20" rx="5" fill="#334155"/>
+        </svg>`,
     },
   ],
 };

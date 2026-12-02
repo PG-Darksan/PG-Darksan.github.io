@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Darksan Works — 制作サイト一覧</title>
-  <meta name="description" content="Darksan（PG-Darksan）が制作・公開している全8サイトのポータル。HisatorNotebook、StudyLab、IT図鑑、ふるさと図鑑、トリビアラボ、出会いレーダー、周辺企業マップ、公式サイト制作実績。">
+  <title>Darksan Works — Webサイト・ブラウザ拡張機能一覧</title>
+  <meta name="description" content="Darksan（PG-Darksan）が制作・公開しているWebサイト（8件）とブラウザ拡張機能（3件）をまとめたポータルサイト。">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://pg-darksan.github.io/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -12,15 +12,15 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="Darksan Works">
-  <meta property="og:title" content="Darksan Works — 制作サイト一覧">
-  <meta property="og:description" content="HisatorNotebook・StudyLab・IT図鑑・ふるさと図鑑・トリビアラボ・出会いレーダー・周辺企業マップ・制作実績をまとめたポータル。">
+  <meta property="og:title" content="Darksan Works — Webサイト・ブラウザ拡張機能一覧">
+  <meta property="og:description" content="Darksanが制作したWebサイト8件とブラウザ拡張機能3件をまとめたポータル。">
   <meta property="og:url" content="https://pg-darksan.github.io/">
   <meta property="og:image" content="https://pg-darksan.github.io/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Darksan Works — 制作サイト一覧">
-  <meta name="twitter:description" content="Darksanが制作・公開している全8サイトのポータル。">
+  <meta name="twitter:title" content="Darksan Works — Webサイト・ブラウザ拡張機能一覧">
+  <meta name="twitter:description" content="Darksanが制作したWebサイト8件とブラウザ拡張機能3件のポータル。">
   <meta name="twitter:image" content="https://pg-darksan.github.io/assets/og-image.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,7 @@
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Darksan Works — 制作サイト一覧",
+    "name": "Darksan Works — Webサイト・ブラウザ拡張機能一覧",
     "url": "https://pg-darksan.github.io/",
     "author": {
       "@type": "Person",
@@ -56,11 +56,11 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top">
+      <a class="brand" href="#websites">
         <span class="brand-mark">
           <img src="./favicon.svg" alt="" width="30" height="30">
         </span>
-        <span class="brand-name">Darksan Works</span>
+        <h1 class="brand-name">Darksan Works</h1>
       </a>
 
       <div class="header-actions">
@@ -80,64 +80,41 @@
     </div>
   </header>
 
-  <main id="top">
-    <section class="top-band">
-      <div class="container top-band-row">
-        <h1 class="page-title">制作サイト一覧</h1>
-        <span class="page-meta" id="result-count" aria-live="polite">全8サイト</span>
-      </div>
-    </section>
-
-    <section class="catalog-section" aria-label="公開サイト一覧">
+  <main>
+    <section class="catalog-section" aria-label="制作物一覧">
       <div class="container">
-        <div class="toolbar">
-          <div class="filter-tabs" id="filter-tabs" role="group" aria-label="カテゴリ絞り込み"></div>
-
-          <div class="toolbar-controls">
-            <div class="search-box">
-              <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="9" cy="9" r="6"/>
-                <path d="m17 17-3.6-3.6"/>
-              </svg>
-              <label class="sr-only" for="search-input">検索</label>
-              <input id="search-input" class="search-input" type="search" placeholder="検索..." autocomplete="off">
-              <button type="button" class="search-clear" id="search-clear" aria-label="クリア" hidden>
-                <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                  <path d="M5 5l10 10M15 5L5 15"/>
-                </svg>
-              </button>
-            </div>
-
-            <label class="sr-only" for="sort-select">並び順</label>
-            <select id="sort-select" class="sort-select">
-              <option value="custom">カスタム順</option>
-              <option value="updated">更新順</option>
-              <option value="name">名前順</option>
-            </select>
-
-            <button type="button" class="reorder-toggle-btn" id="reorder-toggle-btn" aria-pressed="false">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 4v12M6 4L3.5 6.5M6 4l2.5 2.5M14 16V4M14 16l-2.5-2.5M14 16l2.5-2.5"/>
-              </svg>
-              <span>並び替え</span>
+        <div class="top-bar">
+          <div class="primary-tabs" role="tablist" aria-label="種別切替">
+            <button
+              type="button"
+              class="primary-tab"
+              id="tab-websites"
+              role="tab"
+              aria-selected="true"
+              aria-controls="sites-grid"
+            >
+              <span>Webサイト</span>
+              <span class="tab-count" id="count-websites">8</span>
             </button>
-
-            <div class="view-toggle" role="group" aria-label="表示切替">
-              <button type="button" class="view-btn" id="view-grid-btn" aria-label="カード表示" aria-pressed="true" title="カード表示">
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                  <rect x="3" y="3" width="6" height="6" rx="1.5"/>
-                  <rect x="11" y="3" width="6" height="6" rx="1.5"/>
-                  <rect x="3" y="11" width="6" height="6" rx="1.5"/>
-                  <rect x="11" y="11" width="6" height="6" rx="1.5"/>
-                </svg>
-              </button>
-              <button type="button" class="view-btn" id="view-list-btn" aria-label="一覧表示" aria-pressed="false" title="一覧表示">
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-                  <path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/>
-                </svg>
-              </button>
-            </div>
+            <button
+              type="button"
+              class="primary-tab"
+              id="tab-extensions"
+              role="tab"
+              aria-selected="false"
+              aria-controls="sites-grid"
+            >
+              <span>ブラウザ拡張機能</span>
+              <span class="tab-count" id="count-extensions">3</span>
+            </button>
           </div>
+
+          <button type="button" class="reorder-toggle-btn" id="reorder-toggle-btn" aria-pressed="false">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 4v12M6 4L3.5 6.5M6 4l2.5 2.5M14 16V4M14 16l-2.5-2.5M14 16l2.5-2.5"/>
+            </svg>
+            <span>並び替え</span>
+          </button>
         </div>
 
         <div class="reorder-banner" id="reorder-banner" hidden>
@@ -148,12 +125,7 @@
           </div>
         </div>
 
-        <div class="sites-grid" id="sites-grid"></div>
-
-        <div class="empty-state" id="empty-state" hidden>
-          <p>一致するサイトがありません</p>
-          <button type="button" class="btn btn-secondary" id="reset-filters-btn">リセット</button>
-        </div>
+        <div class="sites-grid" id="sites-grid" role="tabpanel" aria-labelledby="tab-websites"></div>
 
         <noscript>
           <div class="noscript-fallback">
@@ -166,19 +138,12 @@
               <li><a href="https://matching.hisator-notebook.com/">出会いレーダー</a></li>
               <li><a href="https://pg-darksan.github.io/nearby-companies/">周辺企業マップ</a></li>
               <li><a href="https://jinken-gushi.com/">具志アンデルソン飛雄馬 公式サイト</a></li>
+              <li><a href="https://hisator-notebook.com/extensions.html#mouse-gesture">マウスジェスチャー・タブ操作</a></li>
+              <li><a href="https://hisator-notebook.com/extensions.html#tempo-speed">動画再生速度変更 (Tempo)</a></li>
+              <li><a href="https://hisator-notebook.com/extensions.html#side-memo">Side Memo（サイドメモ）</a></li>
             </ul>
           </div>
         </noscript>
-      </div>
-    </section>
-
-    <section class="ext-section" aria-labelledby="ext-heading">
-      <div class="container">
-        <div class="ext-head">
-          <h2 class="ext-heading" id="ext-heading">ブラウザ拡張機能</h2>
-          <a class="ext-more" href="https://hisator-notebook.com/extensions.html" target="_blank" rel="noopener noreferrer">一覧 ↗</a>
-        </div>
-        <div class="ext-grid" id="extensions-grid"></div>
       </div>
     </section>
   </main>
@@ -224,7 +189,6 @@
       <div class="modal-foot">
         <div class="modal-foot-left">
           <a class="btn btn-ghost" id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <div id="modal-extra-links" hidden></div>
         </div>
         <div class="modal-foot-right">
           <a class="btn btn-primary" id="modal-visit-link" href="#" target="_blank" rel="noopener noreferrer">

@@ -1,44 +1,36 @@
 /**
- * Darksan Works — 検索・絞込・手動並び替え（ドラッグ＆矢印＋永続化）・詳細モーダル・テーマ切替
+ * Darksan Works — Webサイト / ブラウザ拡張機能 2タブ切替・手動並び替え（永続化）・詳細モーダル
  */
 
 (function () {
   "use strict";
 
-  const { categories, sites, extensions } = window.PORTAL_DATA;
-  const ORDER_KEY = "darksan-portal-order-v2";
+  const DATA = window.PORTAL_DATA;
+  const ORDER_KEY_PREFIX = "darksan-portal-order-v3-";
   const THEME_KEY = "darksan-portal-theme";
 
-  const defaultOrder = sites.map((s) => s.id);
-
   const state = {
-    category: "all",
-    query: "",
-    sort: "custom",
-    view: "grid",
+    activeTab: window.location.hash === "#extensions" ? "extensions" : "websites",
     reorderMode: false,
-    customOrder: loadOrder(),
+    orders: {
+      websites: loadOrder("websites"),
+      extensions: loadOrder("extensions"),
+    },
     dragSourceId: null,
     activeModalId: null,
     lastFocusedEl: null,
   };
 
   const els = {
-    filterTabs: document.getElementById("filter-tabs"),
-    searchInput: document.getElementById("search-input"),
-    searchClear: document.getElementById("search-clear"),
-    sortSelect: document.getElementById("sort-select"),
+    tabWebsites: document.getElementById("tab-websites"),
+    tabExtensions: document.getElementById("tab-extensions"),
+    countWebsites: document.getElementById("count-websites"),
+    countExtensions: document.getElementById("count-extensions"),
     reorderToggleBtn: document.getElementById("reorder-toggle-btn"),
     reorderBanner: document.getElementById("reorder-banner"),
     reorderResetBtn: document.getElementById("reorder-reset-btn"),
     reorderDoneBtn: document.getElementById("reorder-done-btn"),
-    viewGridBtn: document.getElementById("view-grid-btn"),
-    viewListBtn: document.getElementById("view-list-btn"),
     sitesGrid: document.getElementById("sites-grid"),
-    resultCount: document.getElementById("result-count"),
-    emptyState: document.getElementById("empty-state"),
-    resetFiltersBtn: document.getElementById("reset-filters-btn"),
-    extensionsGrid: document.getElementById("extensions-grid"),
     themeToggle: document.getElementById("theme-toggle"),
     themeLabel: document.getElementById("theme-label"),
     modalBackdrop: document.getElementById("detail-modal"),
@@ -51,7 +43,6 @@
     modalCopyBtn: document.getElementById("modal-copy-btn"),
     modalFeatures: document.getElementById("modal-features"),
     modalMeta: document.getElementById("modal-meta"),
-    modalExtraLinks: document.getElementById("modal-extra-links"),
     modalRepoLink: document.getElementById("modal-repo-link"),
     modalVisitLink: document.getElementById("modal-visit-link"),
     toast: document.getElementById("toast"),
@@ -61,28 +52,36 @@
 
   /* ---------- Persistence ---------- */
 
-  function loadOrder() {
+  function getDefaultOrder(tab) {
+    return (DATA[tab] || []).map((item) => item.id);
+  }
+
+  function loadOrder(tab) {
+    const def = getDefaultOrder(tab);
     try {
-      const raw = window.localStorage.getItem(ORDER_KEY);
-      if (!raw) return [...defaultOrder];
+      const raw = window.localStorage.getItem(ORDER_KEY_PREFIX + tab);
+      if (!raw) return [...def];
       const parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed)) return [...defaultOrder];
-      const validIds = new Set(defaultOrder);
-      const cleaned = parsed.filter((id) => validIds.has(id));
-      for (const id of defaultOrder) {
+      if (!Array.isArray(parsed)) return [...def];
+      const valid = new Set(def);
+      const cleaned = parsed.filter((id) => valid.has(id));
+      for (const id of def) {
         if (!cleaned.includes(id)) cleaned.push(id);
       }
       return cleaned;
     } catch {
-      return [...defaultOrder];
+      return [...def];
     }
   }
 
-  function saveOrder() {
+  function saveOrder(tab) {
     try {
-      window.localStorage.setItem(ORDER_KEY, JSON.stringify(state.customOrder));
+      window.localStorage.setItem(
+        ORDER_KEY_PREFIX + tab,
+        JSON.stringify(state.orders[tab])
+      );
     } catch {
-      // Ignore storage quota errors
+      // Ignore storage errors
     }
   }
 
@@ -179,107 +178,68 @@
     });
   }
 
-  /* ---------- Ordering & Filtering ---------- */
+  /* ---------- Data & Ordering ---------- */
 
-  function matchesQuery(site, rawQuery) {
-    const q = rawQuery.trim().toLowerCase();
-    if (!q) return true;
-    const tokens = q.split(/\s+/).filter(Boolean);
-    const haystack = [
-      site.title,
-      site.subtitle,
-      site.domain,
-      site.categoryLabel,
-      site.summary,
-      site.details,
-      ...(site.metrics || []),
-      ...(site.tags || []),
-    ]
-      .join(" ")
-      .toLowerCase();
-    return tokens.every((tok) => haystack.includes(tok));
+  function getActiveItems() {
+    const tab = state.activeTab;
+    const items = DATA[tab] || [];
+    const order = state.orders[tab] || [];
+    const orderMap = new Map(order.map((id, i) => [id, i]));
+    return [...items].sort(
+      (a, b) => (orderMap.get(a.id) ?? 0) - (orderMap.get(b.id) ?? 0)
+    );
   }
 
-  function getOrderedSites() {
-    const orderIndex = new Map(state.customOrder.map((id, i) => [id, i]));
-    const list = state.reorderMode
-      ? [...sites]
-      : sites.filter((site) => {
-          const catOk =
-            state.category === "all" || site.category === state.category;
-          return catOk && matchesQuery(site, state.query);
-        });
-
-    const sortMode = state.reorderMode ? "custom" : state.sort;
-    switch (sortMode) {
-      case "updated":
-        list.sort(
-          (a, b) =>
-            b.updatedAt.localeCompare(a.updatedAt) ||
-            (orderIndex.get(a.id) ?? 0) - (orderIndex.get(b.id) ?? 0)
-        );
-        break;
-      case "name":
-        list.sort((a, b) => a.title.localeCompare(b.title, "ja"));
-        break;
-      case "custom":
-      default:
-        list.sort(
-          (a, b) => (orderIndex.get(a.id) ?? 0) - (orderIndex.get(b.id) ?? 0)
-        );
-        break;
-    }
-    return list;
+  function findItemById(id) {
+    return (
+      DATA.websites.find((x) => x.id === id) ||
+      DATA.extensions.find((x) => x.id === id) ||
+      null
+    );
   }
 
-  function countForCategory(catId) {
-    return sites.filter((site) => {
-      const catOk = catId === "all" || site.category === catId;
-      return catOk && matchesQuery(site, state.query);
-    }).length;
-  }
-
-  function moveSite(siteId, delta) {
-    const idx = state.customOrder.indexOf(siteId);
+  function moveItem(id, delta) {
+    const tab = state.activeTab;
+    const order = [...state.orders[tab]];
+    const idx = order.indexOf(id);
     const target = idx + delta;
-    if (idx < 0 || target < 0 || target >= state.customOrder.length) return;
-    const copy = [...state.customOrder];
-    const [item] = copy.splice(idx, 1);
-    copy.splice(target, 0, item);
-    state.customOrder = copy;
-    state.sort = "custom";
-    if (els.sortSelect) els.sortSelect.value = "custom";
-    saveOrder();
-    renderSites();
+    if (idx < 0 || target < 0 || target >= order.length) return;
+    const [moved] = order.splice(idx, 1);
+    order.splice(target, 0, moved);
+    state.orders[tab] = order;
+    saveOrder(tab);
+    render();
   }
 
-  function moveSiteToTarget(sourceId, targetId) {
+  function moveItemToTarget(sourceId, targetId) {
     if (!sourceId || !targetId || sourceId === targetId) return;
-    const fromIdx = state.customOrder.indexOf(sourceId);
-    const toIdx = state.customOrder.indexOf(targetId);
+    const tab = state.activeTab;
+    const order = [...state.orders[tab]];
+    const fromIdx = order.indexOf(sourceId);
+    const toIdx = order.indexOf(targetId);
     if (fromIdx < 0 || toIdx < 0) return;
-    const copy = [...state.customOrder];
-    const [item] = copy.splice(fromIdx, 1);
-    copy.splice(toIdx, 0, item);
-    state.customOrder = copy;
-    state.sort = "custom";
-    if (els.sortSelect) els.sortSelect.value = "custom";
-    saveOrder();
-    renderSites();
+    const [moved] = order.splice(fromIdx, 1);
+    order.splice(toIdx, 0, moved);
+    state.orders[tab] = order;
+    saveOrder(tab);
+    render();
   }
 
   function setReorderMode(enabled) {
     state.reorderMode = enabled;
-    if (enabled) {
-      state.category = "all";
-      state.query = "";
-      state.sort = "custom";
-      if (els.searchInput) els.searchInput.value = "";
-      if (els.sortSelect) els.sortSelect.value = "custom";
-    }
     els.reorderToggleBtn?.setAttribute("aria-pressed", String(enabled));
     if (els.reorderBanner) els.reorderBanner.hidden = !enabled;
-    renderSites();
+    render();
+  }
+
+  function setActiveTab(tab) {
+    if (tab !== "websites" && tab !== "extensions") return;
+    state.activeTab = tab;
+    if (window.history && window.history.replaceState) {
+      const hash = tab === "extensions" ? "#extensions" : "#websites";
+      window.history.replaceState(null, "", hash);
+    }
+    render();
   }
 
   /* ---------- Rendering ---------- */
@@ -290,29 +250,8 @@
     grip: `<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="7" cy="5.5" r="1.4"/><circle cx="13" cy="5.5" r="1.4"/><circle cx="7" cy="10" r="1.4"/><circle cx="13" cy="10" r="1.4"/><circle cx="7" cy="14.5" r="1.4"/><circle cx="13" cy="14.5" r="1.4"/></svg>`,
   };
 
-  function renderFilterTabs() {
-    if (!els.filterTabs) return;
-    els.filterTabs.innerHTML = categories
-      .map((cat) => {
-        const count = countForCategory(cat.id);
-        const pressed = state.category === cat.id;
-        return `
-          <button
-            type="button"
-            class="filter-tab"
-            id="cat-tab-${cat.id}"
-            data-category="${cat.id}"
-            aria-pressed="${pressed}"
-          >
-            <span>${escapeHtml(cat.label)}</span>
-            <span class="filter-tab-count">${count}</span>
-          </button>`;
-      })
-      .join("");
-  }
-
-  function renderSiteCard(site, index, total) {
-    const metricsHtml = site.metrics
+  function renderCard(item, index, total) {
+    const metricsHtml = item.metrics
       .map((m) => `<span class="metric-chip">${escapeHtml(m)}</span>`)
       .join("");
     const isFirst = index === 0;
@@ -320,7 +259,7 @@
     const draggableAttr = state.reorderMode ? 'draggable="true"' : "";
 
     return `
-      <article class="site-card" data-site-id="${escapeHtml(site.id)}" ${draggableAttr}>
+      <article class="site-card" data-item-id="${escapeHtml(item.id)}" ${draggableAttr}>
         <div class="card-reorder-bar">
           <span class="reorder-handle">
             ${ICONS.grip}
@@ -331,8 +270,8 @@
               type="button"
               class="reorder-move-btn"
               data-action="move-prev"
-              data-site-id="${escapeHtml(site.id)}"
-              aria-label="${escapeHtml(site.title)} を前へ移動"
+              data-item-id="${escapeHtml(item.id)}"
+              aria-label="${escapeHtml(item.title)} を前へ移動"
               title="前へ移動"
               ${isFirst ? "disabled" : ""}
             ><span>←</span></button>
@@ -340,8 +279,8 @@
               type="button"
               class="reorder-move-btn"
               data-action="move-next"
-              data-site-id="${escapeHtml(site.id)}"
-              aria-label="${escapeHtml(site.title)} を後ろへ移動"
+              data-item-id="${escapeHtml(item.id)}"
+              aria-label="${escapeHtml(item.title)} を後ろへ移動"
               title="後ろへ移動"
               ${isLast ? "disabled" : ""}
             ><span>→</span></button>
@@ -350,30 +289,28 @@
         <div class="card-main">
           <a
             class="card-preview-link"
-            href="${escapeHtml(site.url)}"
+            href="${escapeHtml(item.url)}"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="${escapeHtml(site.title)} を開く"
-            style="background: color-mix(in srgb, ${escapeHtml(site.swatch)} 10%, var(--bg-subtle))"
+            aria-label="${escapeHtml(item.title)} を開く"
+            style="background: color-mix(in srgb, ${escapeHtml(item.swatch)} 10%, var(--bg-subtle))"
           >
-            ${site.previewSvg}
-            <span class="card-preview-badge">${escapeHtml(site.categoryLabel)}</span>
+            ${item.previewSvg}
+            <span class="card-preview-badge">${escapeHtml(item.badge)}</span>
           </a>
           <div class="card-body">
-            <div class="card-text-group">
-              <div class="card-domain" title="${escapeHtml(site.url)}">${escapeHtml(site.domain)}</div>
-              <h2 class="card-title">
-                <a href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer">
-                  ${escapeHtml(site.title)}
-                </a>
-              </h2>
-              <p class="card-desc">${escapeHtml(site.summary)}</p>
-              <div class="card-metrics">${metricsHtml}</div>
-            </div>
+            <div class="card-domain" title="${escapeHtml(item.url)}">${escapeHtml(item.domain)}</div>
+            <h2 class="card-title">
+              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+                ${escapeHtml(item.title)}
+              </a>
+            </h2>
+            <p class="card-desc">${escapeHtml(item.summary)}</p>
+            <div class="card-metrics">${metricsHtml}</div>
             <div class="card-actions">
               <a
                 class="btn btn-primary"
-                href="${escapeHtml(site.url)}"
+                href="${escapeHtml(item.url)}"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -385,15 +322,15 @@
                   type="button"
                   class="btn btn-ghost"
                   data-action="detail"
-                  data-site-id="${escapeHtml(site.id)}"
+                  data-item-id="${escapeHtml(item.id)}"
                 >詳細</button>
                 <button
                   type="button"
                   class="btn btn-ghost card-action-icon"
                   data-action="copy"
-                  data-site-id="${escapeHtml(site.id)}"
+                  data-item-id="${escapeHtml(item.id)}"
                   title="URLコピー"
-                  aria-label="${escapeHtml(site.title)} のURLをコピー"
+                  aria-label="${escapeHtml(item.title)} のURLをコピー"
                 >${ICONS.copy}</button>
               </div>
             </div>
@@ -402,93 +339,58 @@
       </article>`;
   }
 
-  function renderSites() {
-    const list = getOrderedSites();
-    renderFilterTabs();
+  function render() {
+    const isExt = state.activeTab === "extensions";
+    els.tabWebsites?.setAttribute("aria-selected", String(!isExt));
+    els.tabExtensions?.setAttribute("aria-selected", String(isExt));
+    if (els.countWebsites) els.countWebsites.textContent = String(DATA.websites.length);
+    if (els.countExtensions) els.countExtensions.textContent = String(DATA.extensions.length);
 
-    if (els.resultCount) {
-      els.resultCount.textContent =
-        list.length === sites.length
-          ? `全${sites.length}サイト`
-          : `${list.length} / ${sites.length}件`;
-    }
-
+    const list = getActiveItems();
     if (els.sitesGrid) {
-      els.sitesGrid.classList.toggle("is-list", state.view === "list");
+      els.sitesGrid.classList.toggle("is-ext", isExt);
       els.sitesGrid.classList.toggle("is-reordering", state.reorderMode);
+      els.sitesGrid.setAttribute(
+        "aria-labelledby",
+        isExt ? "tab-extensions" : "tab-websites"
+      );
       els.sitesGrid.innerHTML = list
-        .map((site, i) => renderSiteCard(site, i, list.length))
+        .map((item, i) => renderCard(item, i, list.length))
         .join("");
     }
-
-    if (els.emptyState) {
-      els.emptyState.hidden = list.length > 0;
-    }
-
-    if (els.searchClear) {
-      els.searchClear.hidden = state.query.length === 0;
-    }
-  }
-
-  function renderExtensions() {
-    if (!els.extensionsGrid) return;
-    els.extensionsGrid.innerHTML = extensions
-      .map(
-        (ext) => `
-        <a class="ext-card" href="${escapeHtml(ext.url)}" target="_blank" rel="noopener noreferrer">
-          <div class="ext-card-text">
-            <div class="ext-title">${escapeHtml(ext.title)}</div>
-            <div class="ext-desc">${escapeHtml(ext.description)}</div>
-          </div>
-          <svg class="ext-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M11 4h5v5"/><path d="M16 4l-7 7"/><path d="M14 11v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/>
-          </svg>
-        </a>`
-      )
-      .join("");
   }
 
   /* ---------- Detail Modal ---------- */
 
-  function openModal(siteId) {
-    const site = sites.find((s) => s.id === siteId);
-    if (!site || !els.modalBackdrop) return;
+  function openModal(id) {
+    const item = findItemById(id);
+    if (!item || !els.modalBackdrop) return;
 
-    state.activeModalId = siteId;
+    state.activeModalId = id;
     state.lastFocusedEl = document.activeElement;
 
-    els.modalKicker.textContent = `${site.categoryLabel} — ${site.subtitle}`;
-    els.modalTitle.textContent = site.title;
-    els.modalPreview.innerHTML = site.previewSvg;
-    els.modalSummary.textContent = site.details;
-    els.modalUrlText.textContent = site.url;
+    els.modalKicker.textContent = `${item.badge} — ${item.subtitle}`;
+    els.modalTitle.textContent = item.title;
+    els.modalPreview.innerHTML = item.previewSvg;
+    els.modalSummary.textContent = item.details;
+    els.modalUrlText.textContent = item.url;
 
-    els.modalFeatures.innerHTML = site.features
+    els.modalFeatures.innerHTML = item.features
       .map((f) => `<li>${escapeHtml(f)}</li>`)
       .join("");
 
     els.modalMeta.innerHTML = `
-      <span>公開: <code>${formatDate(site.createdAt)}</code></span>
-      <span>更新: <code>${formatDate(site.updatedAt)}</code></span>`;
+      <span>公開: <code>${formatDate(item.createdAt)}</code></span>
+      <span>更新: <code>${formatDate(item.updatedAt)}</code></span>`;
 
-    if (site.extraLinks && site.extraLinks.length > 0) {
-      els.modalExtraLinks.innerHTML = site.extraLinks
-        .map(
-          (link) => `
-          <a class="btn btn-secondary" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">
-            <span>${escapeHtml(link.label)}</span>
-            ${ICONS.external}
-          </a>`
-        )
-        .join("");
-      els.modalExtraLinks.hidden = false;
+    if (item.repo) {
+      els.modalRepoLink.href = item.repo;
+      els.modalRepoLink.hidden = false;
     } else {
-      els.modalExtraLinks.innerHTML = "";
-      els.modalExtraLinks.hidden = true;
+      els.modalRepoLink.hidden = true;
     }
 
-    els.modalRepoLink.href = site.repo;
-    els.modalVisitLink.href = site.url;
+    els.modalVisitLink.href = item.url;
 
     els.modalBackdrop.hidden = false;
     document.body.style.overflow = "hidden";
@@ -513,7 +415,7 @@
     }
   }
 
-  /* ---------- Events ---------- */
+  /* ---------- Drag & Drop ---------- */
 
   function initDragAndDrop() {
     if (!els.sitesGrid) return;
@@ -522,7 +424,7 @@
       if (!state.reorderMode) return;
       const card = e.target.closest(".site-card");
       if (!card) return;
-      state.dragSourceId = card.getAttribute("data-site-id");
+      state.dragSourceId = card.getAttribute("data-item-id");
       card.classList.add("is-dragging");
       if (e.dataTransfer) {
         e.dataTransfer.effectAllowed = "move";
@@ -536,7 +438,7 @@
       if (!card) return;
       e.preventDefault();
       if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
-      const targetId = card.getAttribute("data-site-id");
+      const targetId = card.getAttribute("data-item-id");
       els.sitesGrid
         .querySelectorAll(".site-card.is-drag-over")
         .forEach((el) => el.classList.remove("is-drag-over"));
@@ -549,9 +451,9 @@
       if (!state.reorderMode || !state.dragSourceId) return;
       e.preventDefault();
       const card = e.target.closest(".site-card");
-      const targetId = card?.getAttribute("data-site-id");
+      const targetId = card?.getAttribute("data-item-id");
       if (targetId && targetId !== state.dragSourceId) {
-        moveSiteToTarget(state.dragSourceId, targetId);
+        moveItemToTarget(state.dragSourceId, targetId);
         showToast("表示順を変更しました");
       }
       state.dragSourceId = null;
@@ -565,37 +467,11 @@
     });
   }
 
+  /* ---------- Events ---------- */
+
   function initEvents() {
-    els.filterTabs?.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-category]");
-      if (!btn) return;
-      if (state.reorderMode) setReorderMode(false);
-      state.category = btn.getAttribute("data-category") || "all";
-      renderSites();
-    });
-
-    els.searchInput?.addEventListener("input", (e) => {
-      if (state.reorderMode) setReorderMode(false);
-      state.query = e.target.value;
-      renderSites();
-    });
-
-    els.searchClear?.addEventListener("click", () => {
-      state.query = "";
-      if (els.searchInput) {
-        els.searchInput.value = "";
-        els.searchInput.focus();
-      }
-      renderSites();
-    });
-
-    els.sortSelect?.addEventListener("change", (e) => {
-      if (state.reorderMode && e.target.value !== "custom") {
-        setReorderMode(false);
-      }
-      state.sort = e.target.value;
-      renderSites();
-    });
+    els.tabWebsites?.addEventListener("click", () => setActiveTab("websites"));
+    els.tabExtensions?.addEventListener("click", () => setActiveTab("extensions"));
 
     els.reorderToggleBtn?.addEventListener("click", () => {
       setReorderMode(!state.reorderMode);
@@ -607,51 +483,29 @@
     });
 
     els.reorderResetBtn?.addEventListener("click", () => {
-      state.customOrder = [...defaultOrder];
-      state.sort = "custom";
-      if (els.sortSelect) els.sortSelect.value = "custom";
-      saveOrder();
-      renderSites();
+      const tab = state.activeTab;
+      state.orders[tab] = getDefaultOrder(tab);
+      saveOrder(tab);
+      render();
       showToast("初期順に戻しました");
-    });
-
-    els.viewGridBtn?.addEventListener("click", () => {
-      state.view = "grid";
-      els.viewGridBtn.setAttribute("aria-pressed", "true");
-      els.viewListBtn?.setAttribute("aria-pressed", "false");
-      renderSites();
-    });
-
-    els.viewListBtn?.addEventListener("click", () => {
-      state.view = "list";
-      els.viewListBtn.setAttribute("aria-pressed", "true");
-      els.viewGridBtn?.setAttribute("aria-pressed", "false");
-      renderSites();
-    });
-
-    els.resetFiltersBtn?.addEventListener("click", () => {
-      state.category = "all";
-      state.query = "";
-      if (els.searchInput) els.searchInput.value = "";
-      renderSites();
     });
 
     document.addEventListener("click", (e) => {
       const actionBtn = e.target.closest("[data-action]");
       if (!actionBtn) return;
       const action = actionBtn.getAttribute("data-action");
-      const siteId = actionBtn.getAttribute("data-site-id");
-      const site = sites.find((s) => s.id === siteId);
-      if (!site) return;
+      const id = actionBtn.getAttribute("data-item-id");
+      const item = findItemById(id);
+      if (!item) return;
 
       if (action === "detail") {
-        openModal(site.id);
+        openModal(item.id);
       } else if (action === "copy") {
-        copyUrl(site.url, site.title);
+        copyUrl(item.url, item.title);
       } else if (action === "move-prev") {
-        moveSite(site.id, -1);
+        moveItem(item.id, -1);
       } else if (action === "move-next") {
-        moveSite(site.id, 1);
+        moveItem(item.id, 1);
       }
     });
 
@@ -660,8 +514,8 @@
       if (e.target === els.modalBackdrop) closeModal();
     });
     els.modalCopyBtn?.addEventListener("click", () => {
-      const site = sites.find((s) => s.id === state.activeModalId);
-      if (site) copyUrl(site.url, site.title);
+      const item = findItemById(state.activeModalId);
+      if (item) copyUrl(item.url, item.title);
     });
 
     document.addEventListener("keydown", (e) => {
@@ -671,17 +525,6 @@
         } else if (state.reorderMode) {
           setReorderMode(false);
         }
-        return;
-      }
-
-      if (
-        e.key === "/" &&
-        !state.activeModalId &&
-        document.activeElement?.tagName !== "INPUT" &&
-        document.activeElement?.tagName !== "SELECT"
-      ) {
-        e.preventDefault();
-        els.searchInput?.focus();
       }
     });
 
@@ -691,7 +534,6 @@
   /* ---------- Init ---------- */
 
   initTheme();
-  renderSites();
-  renderExtensions();
+  render();
   initEvents();
 })();
