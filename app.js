@@ -1,31 +1,62 @@
 /**
- * Darksan Works — Webサイト / ブラウザ拡張機能 2タブ切替・手動並び替え（永続化）・詳細モーダル
+ * Darksan Works — Webサイト / ブラウザ拡張機能 2タブ切替・GitHub Pages 自動検出・手動並び替え
+ *
+ * 新しいリポジトリが GitHub Pages で公開された場合、ソースコードを変更しなくても
+ * GitHub 公開 API ＋ raw.githubusercontent.com から URL / タイトル / 説明を自動取得し、
+ * 専用サムネイル付きで一覧に追加表示します。
  */
 
 (function () {
   "use strict";
 
   const DATA = window.PORTAL_DATA;
-  const ORDER_KEY_PREFIX = "darksan-portal-order-v3-";
+  const GITHUB_USER = DATA.githubUser || "PG-Darksan";
+  const EXCLUDED = new Set(
+    (DATA.excludedRepos || []).map((name) => name.toLowerCase())
+  );
+
+  const ORDER_KEY_PREFIX = "darksan-portal-order-v4-";
+  const AUTO_CACHE_KEY = "darksan-portal-auto-sites-v1";
+  const AUTO_CACHE_TTL_MS = 2 * 60 * 1000; // 2分キャッシュ（更新ボタンで即再取得可能）
   const THEME_KEY = "darksan-portal-theme";
+
+  const AUTO_PALETTES = [
+    { bg: "#EEF3F8", accent: "#245B77", soft: "#DCE9F2" },
+    { bg: "#EEF6F2", accent: "#1D7A5F", soft: "#D7EFE5" },
+    { bg: "#F7F2EC", accent: "#A85632", soft: "#F0DFD3" },
+    { bg: "#F2F3FA", accent: "#3B52B5", soft: "#DFE4F8" },
+    { bg: "#F8F3F5", accent: "#9E3B59", soft: "#F1DFE5" },
+    { bg: "#F6F5EC", accent: "#8C6D1F", soft: "#EDE7CE" },
+  ];
+
+  // 既知サイト + キャッシュ済み自動検出サイトを結合した実行時リスト
+  const runtime = {
+    websites: mergeWebsites(DATA.websites, loadCachedAutoSites().items),
+    extensions: [...DATA.extensions],
+  };
 
   const state = {
     activeTab: window.location.hash === "#extensions" ? "extensions" : "websites",
     reorderMode: false,
+    syncing: false,
     orders: {
-      websites: loadOrder("websites"),
-      extensions: loadOrder("extensions"),
+      websites: [],
+      extensions: [],
     },
     dragSourceId: null,
     activeModalId: null,
     lastFocusedEl: null,
   };
 
+  state.orders.websites = loadOrder("websites");
+  state.orders.extensions = loadOrder("extensions");
+
   const els = {
     tabWebsites: document.getElementById("tab-websites"),
     tabExtensions: document.getElementById("tab-extensions"),
     countWebsites: document.getElementById("count-websites"),
     countExtensions: document.getElementById("count-extensions"),
+    syncBtn: document.getElementById("sync-btn"),
     reorderToggleBtn: document.getElementById("reorder-toggle-btn"),
     reorderBanner: document.getElementById("reorder-banner"),
     reorderResetBtn: document.getElementById("reorder-reset-btn"),
@@ -50,41 +81,6 @@
 
   let toastTimer = null;
 
-  /* ---------- Persistence ---------- */
-
-  function getDefaultOrder(tab) {
-    return (DATA[tab] || []).map((item) => item.id);
-  }
-
-  function loadOrder(tab) {
-    const def = getDefaultOrder(tab);
-    try {
-      const raw = window.localStorage.getItem(ORDER_KEY_PREFIX + tab);
-      if (!raw) return [...def];
-      const parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed)) return [...def];
-      const valid = new Set(def);
-      const cleaned = parsed.filter((id) => valid.has(id));
-      for (const id of def) {
-        if (!cleaned.includes(id)) cleaned.push(id);
-      }
-      return cleaned;
-    } catch {
-      return [...def];
-    }
-  }
-
-  function saveOrder(tab) {
-    try {
-      window.localStorage.setItem(
-        ORDER_KEY_PREFIX + tab,
-        JSON.stringify(state.orders[tab])
-      );
-    } catch {
-      // Ignore storage errors
-    }
-  }
-
   /* ---------- Utilities ---------- */
 
   function escapeHtml(str) {
@@ -96,8 +92,22 @@
       .replace(/'/g, "&#39;");
   }
 
+  function decodeHtmlEntities(str) {
+    const el = document.createElement("textarea");
+    el.innerHTML = str;
+    return el.value;
+  }
+
   function formatDate(iso) {
-    return iso ? iso.replace(/-/g, ".") : "";
+    return iso ? String(iso).slice(0, 10).replace(/-/g, ".") : "";
+  }
+
+  function hashString(str) {
+    let h = 0;
+    for (let i = 0; i < str.length; i++) {
+      h = (h * 31 + str.charCodeAt(i)) >>> 0;
+    }
+    return h;
   }
 
   function showToast(message) {
@@ -107,7 +117,7 @@
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => {
       els.toast.classList.remove("is-visible");
-    }, 2000);
+    }, 2200);
   }
 
   async function copyUrl(url, title) {
@@ -127,6 +137,361 @@
       showToast(`コピーしました：${title}`);
     } catch {
       showToast("コピーに失敗しました");
+    }
+  }
+
+  /* ---------- Auto-Discovered Site Helpers ---------- */
+
+  function buildAutoPreviewSvg(site) {
+    const palette = AUTO_PALETTES[hashString(site.repoName || site.id) % AUTO_PALETTES.length];
+    const shortTitle =
+      site.title.length > 16 ? `${site.title.slice(0, 15)}…` : site.title;
+    const shortDomain =
+      site.domain.length > 34 ? `${site.domain.slice(0, 33)}…` : site.domain;
+
+    return `
+      <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(site.title)} プレビュー">
+        <rect width="480" height="300" fill="${palette.bg}"/>
+        <circle cx="404" cy="242" r="110" fill="${palette.accent}" fill-opacity="0.09"/>
+        <rect x="26" y="22" width="428" height="256" rx="12" fill="#FFFFFF" stroke="${palette.accent}" stroke-opacity="0.22" stroke-width="1.5"/>
+        <rect x="26" y="22" width="428" height="34" rx="12" fill="${palette.soft}"/>
+        <rect x="26" y="44" width="428" height="12" fill="${palette.soft}"/>
+        <circle cx="44" cy="39" r="4" fill="${palette.accent}" fill-opacity="0.45"/>
+        <circle cx="58" cy="39" r="4" fill="${palette.accent}" fill-opacity="0.3"/>
+        <circle cx="72" cy="39" r="4" fill="${palette.accent}" fill-opacity="0.2"/>
+        <rect x="120" y="31" width="240" height="16" rx="8" fill="#FFFFFF"/>
+        <text x="240" y="42.5" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#475569">${escapeHtml(shortDomain)}</text>
+        <rect x="46" y="76" width="68" height="18" rx="9" fill="${palette.soft}"/>
+        <rect x="58" y="83" width="44" height="4" rx="2" fill="${palette.accent}"/>
+        <text x="46" y="126" font-family="sans-serif" font-weight="700" font-size="22" fill="#152028">${escapeHtml(shortTitle)}</text>
+        <rect x="46" y="142" width="240" height="7" rx="3.5" fill="#64748B" fill-opacity="0.42"/>
+        <rect x="46" y="156" width="188" height="7" rx="3.5" fill="#64748B" fill-opacity="0.30"/>
+        <rect x="46" y="182" width="122" height="74" rx="9" fill="${palette.bg}" stroke="${palette.accent}" stroke-opacity="0.22"/>
+        <rect x="179" y="182" width="122" height="74" rx="9" fill="${palette.bg}" stroke="${palette.accent}" stroke-opacity="0.22"/>
+        <rect x="312" y="182" width="122" height="74" rx="9" fill="${palette.accent}" fill-opacity="0.12" stroke="${palette.accent}" stroke-opacity="0.3"/>
+        <rect x="60" y="198" width="54" height="7" rx="3.5" fill="${palette.accent}"/>
+        <rect x="60" y="214" width="92" height="5" rx="2.5" fill="#64748B" fill-opacity="0.45"/>
+        <rect x="193" y="198" width="62" height="7" rx="3.5" fill="${palette.accent}"/>
+        <rect x="193" y="214" width="88" height="5" rx="2.5" fill="#64748B" fill-opacity="0.45"/>
+        <rect x="326" y="198" width="56" height="7" rx="3.5" fill="${palette.accent}"/>
+        <rect x="326" y="214" width="90" height="5" rx="2.5" fill="#64748B" fill-opacity="0.45"/>
+      </svg>`;
+  }
+
+  function hydrateAutoItem(raw) {
+    const palette = AUTO_PALETTES[hashString(raw.repoName || raw.id) % AUTO_PALETTES.length];
+    const item = {
+      id: raw.id,
+      repoName: raw.repoName,
+      title: raw.title || raw.repoName,
+      subtitle: raw.subtitle || "GitHub Pages 公開サイト",
+      url: raw.url,
+      domain: raw.domain,
+      repo: raw.repo,
+      badge: raw.badge || "Webサイト",
+      updatedAt: raw.updatedAt || "",
+      createdAt: raw.createdAt || "",
+      swatch: raw.swatch || palette.accent,
+      summary: raw.summary || `${raw.title || raw.repoName}（GitHub Pages 公開サイト）`,
+      details: raw.details || raw.summary || `${raw.title || raw.repoName} の公開ページです。`,
+      metrics: Array.isArray(raw.metrics) && raw.metrics.length > 0 ? raw.metrics : ["自動取得", "GitHub Pages"],
+      features:
+        Array.isArray(raw.features) && raw.features.length > 0
+          ? raw.features
+          : ["GitHub Pages の公開リポジトリから自動で検出・掲載されました"],
+      autoDiscovered: true,
+    };
+    item.previewSvg = buildAutoPreviewSvg(item);
+    return item;
+  }
+
+  function mergeWebsites(staticList, autoRawList) {
+    const knownRepoNames = new Set(
+      staticList.map((s) => (s.repoName || s.id).toLowerCase())
+    );
+    const extras = [];
+    for (const raw of autoRawList || []) {
+      const key = (raw.repoName || raw.id || "").toLowerCase();
+      if (!key || knownRepoNames.has(key) || EXCLUDED.has(key)) continue;
+      knownRepoNames.add(key);
+      extras.push(hydrateAutoItem(raw));
+    }
+    // 新しく自動追加されたサイトを先頭に配置して気付きやすくする（並び替えで自由に移動可）
+    return [...extras, ...staticList];
+  }
+
+  function loadCachedAutoSites() {
+    try {
+      const raw = window.localStorage.getItem(AUTO_CACHE_KEY);
+      if (!raw) return { fetchedAt: 0, items: [] };
+      const parsed = JSON.parse(raw);
+      return {
+        fetchedAt: Number(parsed.fetchedAt) || 0,
+        items: Array.isArray(parsed.items) ? parsed.items : [],
+      };
+    } catch {
+      return { fetchedAt: 0, items: [] };
+    }
+  }
+
+  function saveCachedAutoSites(items) {
+    try {
+      window.localStorage.setItem(
+        AUTO_CACHE_KEY,
+        JSON.stringify({ fetchedAt: Date.now(), items })
+      );
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  async function fetchTextSafe(url) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) return null;
+      return await res.text();
+    } catch {
+      return null;
+    }
+  }
+
+  function parseTitleParts(rawTitle, fallback) {
+    const clean = decodeHtmlEntities(rawTitle || "").replace(/\s+/g, " ").trim();
+    if (!clean) return { title: fallback, subtitle: "GitHub Pages 公開サイト" };
+    const parts = clean.split(/\s*[—–|｜]\s*|\s+-\s+/);
+    if (parts.length >= 2) {
+      return {
+        title: parts[0].trim() || fallback,
+        subtitle: parts.slice(1).join(" / ").trim(),
+      };
+    }
+    return { title: clean, subtitle: "GitHub Pages 公開サイト" };
+  }
+
+  function extractHtmlMeta(html) {
+    if (!html) return null;
+    const isNoIndex = /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(
+      html
+    ) || /<meta[^>]+content=["'][^"']*noindex[^"']*["'][^>]+name=["']robots["']/i.test(html);
+
+    const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const descMatch =
+      html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i) ||
+      html.match(/<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["']/i);
+
+    return {
+      isNoIndex,
+      title: titleMatch ? titleMatch[1].trim() : "",
+      description: descMatch ? decodeHtmlEntities(descMatch[1]).trim() : "",
+    };
+  }
+
+  function toDomainLabel(url) {
+    try {
+      const u = new URL(url);
+      const path = u.pathname.replace(/\/$/, "");
+      return path && path !== "/" ? `${u.host}${path}` : u.host;
+    } catch {
+      return url;
+    }
+  }
+
+  async function enrichNewRepo(repo) {
+    const branch = repo.default_branch || "main";
+    const rawBase = `https://raw.githubusercontent.com/${encodeURIComponent(
+      GITHUB_USER
+    )}/${encodeURIComponent(repo.name)}/${encodeURIComponent(branch)}`;
+
+    // CNAME と index.html を並行プローブ（raw.githubusercontent.com は API レート制限なし）
+    const [cnameRoot, cnameDist, htmlRoot, htmlDist, htmlDocs] = await Promise.all([
+      fetchTextSafe(`${rawBase}/CNAME`),
+      fetchTextSafe(`${rawBase}/dist/CNAME`),
+      fetchTextSafe(`${rawBase}/index.html`),
+      fetchTextSafe(`${rawBase}/dist/index.html`),
+      fetchTextSafe(`${rawBase}/docs/index.html`),
+    ]);
+
+    const htmlMeta = extractHtmlMeta(htmlRoot || htmlDist || htmlDocs);
+    if (htmlMeta && htmlMeta.isNoIndex) {
+      return null; // 閲覧制限 / noindex ページは自動除外
+    }
+
+    const cname = (cnameRoot || cnameDist || "").trim().split(/\s+/)[0];
+    let liveUrl = "";
+    if (cname && /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(cname)) {
+      liveUrl = `https://${cname}/`;
+    } else if (repo.homepage && /^https?:\/\//i.test(repo.homepage.trim())) {
+      liveUrl = repo.homepage.trim();
+    } else {
+      liveUrl = `https://${GITHUB_USER.toLowerCase()}.github.io/${repo.name}/`;
+    }
+
+    const parsed = parseTitleParts(
+      (htmlMeta && htmlMeta.title) || "",
+      repo.name
+    );
+    const desc =
+      (htmlMeta && htmlMeta.description) ||
+      (repo.description || "").trim() ||
+      `${parsed.title} の公開ページです。`;
+    const shortSummary = desc.length > 72 ? `${desc.slice(0, 71)}…` : desc;
+
+    const palette = AUTO_PALETTES[hashString(repo.name) % AUTO_PALETTES.length];
+
+    return {
+      id: `auto-${repo.name.toLowerCase()}`,
+      repoName: repo.name,
+      title: parsed.title,
+      subtitle: parsed.subtitle,
+      url: liveUrl,
+      domain: toDomainLabel(liveUrl),
+      repo: repo.html_url,
+      badge: "NEW",
+      updatedAt: (repo.pushed_at || "").slice(0, 10),
+      createdAt: (repo.created_at || "").slice(0, 10),
+      swatch: palette.accent,
+      summary: shortSummary,
+      details: desc,
+      metrics: ["自動検出", repo.language || "Web"],
+      features: [
+        `GitHub リポジトリ（${repo.name}）の GitHub Pages 公開を自動検出して表示`,
+        `公開URL: ${liveUrl}`,
+      ],
+    };
+  }
+
+  async function syncFromGitHub(forceRefresh = false) {
+    if (state.syncing) return;
+
+    const cached = loadCachedAutoSites();
+    if (!forceRefresh && Date.now() - cached.fetchedAt < AUTO_CACHE_TTL_MS) {
+      return;
+    }
+
+    state.syncing = true;
+    els.syncBtn?.classList.add("is-spinning");
+    if (els.syncBtn) els.syncBtn.disabled = true;
+
+    try {
+      const repos = [];
+      for (let page = 1; page <= 3; page++) {
+        const res = await fetch(
+          `https://api.github.com/users/${encodeURIComponent(
+            GITHUB_USER
+          )}/repos?per_page=100&sort=pushed&page=${page}`,
+          { headers: { Accept: "application/vnd.github+json" } }
+        );
+        if (!res.ok) throw new Error(`GitHub API HTTP ${res.status}`);
+        const batch = await res.json();
+        if (!Array.isArray(batch) || batch.length === 0) break;
+        repos.push(...batch);
+        if (batch.length < 100) break;
+      }
+
+      const knownByRepo = new Map(
+        DATA.websites.map((s) => [(s.repoName || s.id).toLowerCase(), s])
+      );
+      const prevAutoIds = new Set(
+        runtime.websites.filter((s) => s.autoDiscovered).map((s) => s.id)
+      );
+
+      const candidates = [];
+      for (const repo of repos) {
+        if (!repo.has_pages || repo.archived) continue;
+        const key = repo.name.toLowerCase();
+        if (EXCLUDED.has(key)) continue;
+
+        const existing = knownByRepo.get(key);
+        if (existing) {
+          if (repo.pushed_at) {
+            existing.updatedAt = repo.pushed_at.slice(0, 10);
+          }
+          continue;
+        }
+        candidates.push(repo);
+      }
+
+      const enrichedResults = await Promise.all(candidates.map(enrichNewRepo));
+      const discovered = enrichedResults.filter(Boolean);
+
+      saveCachedAutoSites(discovered);
+
+      runtime.websites = mergeWebsites(DATA.websites, discovered);
+      reconcileOrder("websites");
+      render();
+
+      if (forceRefresh) {
+        const newlyAdded = discovered.filter((d) => !prevAutoIds.has(d.id)).length;
+        showToast(
+          newlyAdded > 0
+            ? `新しい公開ページを ${newlyAdded} 件追加しました`
+            : `最新です（全 ${runtime.websites.length} サイト）`
+        );
+      }
+    } catch {
+      if (forceRefresh) {
+        showToast("GitHub からの最新取得に失敗しました");
+      }
+    } finally {
+      state.syncing = false;
+      els.syncBtn?.classList.remove("is-spinning");
+      if (els.syncBtn) els.syncBtn.disabled = false;
+    }
+  }
+
+  /* ---------- Order Persistence ---------- */
+
+  function getDefaultOrder(tab) {
+    return (runtime[tab] || []).map((item) => item.id);
+  }
+
+  function loadOrder(tab) {
+    const def = getDefaultOrder(tab);
+    try {
+      const raw = window.localStorage.getItem(ORDER_KEY_PREFIX + tab);
+      if (!raw) return [...def];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [...def];
+      const valid = new Set(def);
+      const cleaned = parsed.filter((id) => valid.has(id));
+      // 自動追加された新規サイトは先頭へ、既知の未登録項目は末尾へ補完
+      const autoFront = [];
+      const tail = [];
+      for (const item of runtime[tab] || []) {
+        if (!cleaned.includes(item.id)) {
+          if (item.autoDiscovered) autoFront.push(item.id);
+          else tail.push(item.id);
+        }
+      }
+      return [...autoFront, ...cleaned, ...tail];
+    } catch {
+      return [...def];
+    }
+  }
+
+  function reconcileOrder(tab) {
+    const items = runtime[tab] || [];
+    const valid = new Set(items.map((x) => x.id));
+    const current = (state.orders[tab] || []).filter((id) => valid.has(id));
+    const newAuto = [];
+    const missingStatic = [];
+    for (const item of items) {
+      if (!current.includes(item.id)) {
+        if (item.autoDiscovered) newAuto.push(item.id);
+        else missingStatic.push(item.id);
+      }
+    }
+    state.orders[tab] = [...newAuto, ...current, ...missingStatic];
+  }
+
+  function saveOrder(tab) {
+    try {
+      window.localStorage.setItem(
+        ORDER_KEY_PREFIX + tab,
+        JSON.stringify(state.orders[tab])
+      );
+    } catch {
+      // Ignore storage errors
     }
   }
 
@@ -178,11 +543,11 @@
     });
   }
 
-  /* ---------- Data & Ordering ---------- */
+  /* ---------- Data & Reordering ---------- */
 
   function getActiveItems() {
     const tab = state.activeTab;
-    const items = DATA[tab] || [];
+    const items = runtime[tab] || [];
     const order = state.orders[tab] || [];
     const orderMap = new Map(order.map((id, i) => [id, i]));
     return [...items].sort(
@@ -192,8 +557,8 @@
 
   function findItemById(id) {
     return (
-      DATA.websites.find((x) => x.id === id) ||
-      DATA.extensions.find((x) => x.id === id) ||
+      runtime.websites.find((x) => x.id === id) ||
+      runtime.extensions.find((x) => x.id === id) ||
       null
     );
   }
@@ -343,8 +708,12 @@
     const isExt = state.activeTab === "extensions";
     els.tabWebsites?.setAttribute("aria-selected", String(!isExt));
     els.tabExtensions?.setAttribute("aria-selected", String(isExt));
-    if (els.countWebsites) els.countWebsites.textContent = String(DATA.websites.length);
-    if (els.countExtensions) els.countExtensions.textContent = String(DATA.extensions.length);
+    if (els.countWebsites) {
+      els.countWebsites.textContent = String(runtime.websites.length);
+    }
+    if (els.countExtensions) {
+      els.countExtensions.textContent = String(runtime.extensions.length);
+    }
 
     const list = getActiveItems();
     if (els.sitesGrid) {
@@ -473,6 +842,10 @@
     els.tabWebsites?.addEventListener("click", () => setActiveTab("websites"));
     els.tabExtensions?.addEventListener("click", () => setActiveTab("extensions"));
 
+    els.syncBtn?.addEventListener("click", () => {
+      syncFromGitHub(true);
+    });
+
     els.reorderToggleBtn?.addEventListener("click", () => {
       setReorderMode(!state.reorderMode);
     });
@@ -536,4 +909,6 @@
   initTheme();
   render();
   initEvents();
+  // 起動時にバックグラウンドで GitHub の最新公開ページを自動確認
+  syncFromGitHub(false);
 })();

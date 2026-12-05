@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Darksan Works — Webサイト・ブラウザ拡張機能一覧</title>
-  <meta name="description" content="Darksan（PG-Darksan）が制作・公開しているWebサイト（8件）とブラウザ拡張機能（3件）をまとめたポータルサイト。">
+  <meta name="description" content="Darksan（PG-Darksan）が制作・公開している全Webサイトとブラウザ拡張機能をまとめたポータルサイト。新しく GitHub Pages で公開したページも自動で表示されます。">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://pg-darksan.github.io/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -13,14 +13,14 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="Darksan Works">
   <meta property="og:title" content="Darksan Works — Webサイト・ブラウザ拡張機能一覧">
-  <meta property="og:description" content="Darksanが制作したWebサイト8件とブラウザ拡張機能3件をまとめたポータル。">
+  <meta property="og:description" content="Darksanが制作・公開している全Webサイトとブラウザ拡張機能をまとめたポータル。">
   <meta property="og:url" content="https://pg-darksan.github.io/">
   <meta property="og:image" content="https://pg-darksan.github.io/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Darksan Works — Webサイト・ブラウザ拡張機能一覧">
-  <meta name="twitter:description" content="Darksanが制作したWebサイト8件とブラウザ拡張機能3件のポータル。">
+  <meta name="twitter:description" content="Darksanが制作・公開している全Webサイトとブラウザ拡張機能のポータル。">
   <meta name="twitter:image" content="https://pg-darksan.github.io/assets/og-image.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,6 +47,14 @@
       { "@type": "WebSite", "name": "ふるさと図鑑", "url": "https://furusato.hisator-notebook.com/" },
       { "@type": "WebSite", "name": "トリビアラボ", "url": "https://trivia.hisator-notebook.com/" },
       { "@type": "WebSite", "name": "出会いレーダー", "url": "https://matching.hisator-notebook.com/" },
+      { "@type": "WebSite", "name": "ボランティアレーダー", "url": "https://pg-darksan.github.io/volunteer/" },
+      { "@type": "WebSite", "name": "神話と聖書の書庫", "url": "https://myth-bible.hisator-notebook.com/" },
+      { "@type": "WebSite", "name": "企業歴史図鑑", "url": "https://pg-darksan.github.io/company-history/" },
+      { "@type": "WebSite", "name": "違い図鑑", "url": "https://pg-darksan.github.io/chigai-zukan/" },
+      { "@type": "WebSite", "name": "適性検査ラボ", "url": "https://pg-darksan.github.io/aptitude-test-prep/" },
+      { "@type": "WebSite", "name": "AI Coding CLI リファレンス", "url": "https://pg-darksan.github.io/ai-coding-cli-guide/" },
+      { "@type": "WebSite", "name": "Trade Atlas", "url": "https://pg-darksan.github.io/trade-guide/" },
+      { "@type": "WebSite", "name": "SNS Signup Hub", "url": "https://pg-darksan.github.io/sns-signup-hub/" },
       { "@type": "WebSite", "name": "周辺企業マップ", "url": "https://pg-darksan.github.io/nearby-companies/" },
       { "@type": "WebSite", "name": "具志アンデルソン飛雄馬 公式サイト", "url": "https://jinken-gushi.com/" }
     ]
@@ -94,7 +102,7 @@
               aria-controls="sites-grid"
             >
               <span>Webサイト</span>
-              <span class="tab-count" id="count-websites">8</span>
+              <span class="tab-count" id="count-websites">16</span>
             </button>
             <button
               type="button"
@@ -109,12 +117,27 @@
             </button>
           </div>
 
-          <button type="button" class="reorder-toggle-btn" id="reorder-toggle-btn" aria-pressed="false">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 4v12M6 4L3.5 6.5M6 4l2.5 2.5M14 16V4M14 16l-2.5-2.5M14 16l2.5-2.5"/>
-            </svg>
-            <span>並び替え</span>
-          </button>
+          <div class="top-bar-actions">
+            <button
+              type="button"
+              class="sync-btn"
+              id="sync-btn"
+              title="GitHub から最新公開サイトを再取得"
+              aria-label="GitHub から最新公開サイトを再取得"
+            >
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16.2 10a6.2 6.2 0 1 1-1.6-4.1"/>
+                <path d="M16.2 3.8v2.8h-2.8"/>
+              </svg>
+            </button>
+
+            <button type="button" class="reorder-toggle-btn" id="reorder-toggle-btn" aria-pressed="false">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 4v12M6 4L3.5 6.5M6 4l2.5 2.5M14 16V4M14 16l-2.5-2.5M14 16l2.5-2.5"/>
+              </svg>
+              <span>並び替え</span>
+            </button>
+          </div>
         </div>
 
         <div class="reorder-banner" id="reorder-banner" hidden>
@@ -136,6 +159,14 @@
               <li><a href="https://furusato.hisator-notebook.com/">ふるさと図鑑</a></li>
               <li><a href="https://trivia.hisator-notebook.com/">トリビアラボ</a></li>
               <li><a href="https://matching.hisator-notebook.com/">出会いレーダー</a></li>
+              <li><a href="https://pg-darksan.github.io/volunteer/">ボランティアレーダー</a></li>
+              <li><a href="https://myth-bible.hisator-notebook.com/">神話と聖書の書庫</a></li>
+              <li><a href="https://pg-darksan.github.io/company-history/">企業歴史図鑑</a></li>
+              <li><a href="https://pg-darksan.github.io/chigai-zukan/">違い図鑑</a></li>
+              <li><a href="https://pg-darksan.github.io/aptitude-test-prep/">適性検査ラボ</a></li>
+              <li><a href="https://pg-darksan.github.io/ai-coding-cli-guide/">AI Coding CLI リファレンス</a></li>
+              <li><a href="https://pg-darksan.github.io/trade-guide/">Trade Atlas</a></li>
+              <li><a href="https://pg-darksan.github.io/sns-signup-hub/">SNS Signup Hub</a></li>
               <li><a href="https://pg-darksan.github.io/nearby-companies/">周辺企業マップ</a></li>
               <li><a href="https://jinken-gushi.com/">具志アンデルソン飛雄馬 公式サイト</a></li>
               <li><a href="https://hisator-notebook.com/extensions.html#mouse-gesture">マウスジェスチャー・タブ操作</a></li>

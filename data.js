@@ -1,18 +1,30 @@
 /**
- * Darksan Works — Webサイト（8件）＆ ブラウザ拡張機能（3件）データ定義
+ * Darksan Works — 公開Webサイト（既知16件＋GitHub自動取得）＆ ブラウザ拡張機能（3件）
+ * 新しく GitHub Pages で公開したリポジトリは、このファイルを編集しなくても自動的に検出・表示されます。
  */
 
 window.PORTAL_DATA = {
+  githubUser: "PG-Darksan",
+
+  // 自動取得時に除外するリポジトリ（このポータル自身・旧版・StudyLab統合済み・閲覧認証/noindex）
+  excludedRepos: [
+    "PG-Darksan.github.io",
+    "Kamispec",
+    "English-words",
+    "gunpla-recognition-report",
+  ],
+
   websites: [
     {
       id: "hisator-notebook",
+      repoName: "HisatorNotebook",
       title: "HisatorNotebook",
       subtitle: "Windows / Android 統合ノートアプリ公式",
       url: "https://hisator-notebook.com/",
       domain: "hisator-notebook.com",
       repo: "https://github.com/PG-Darksan/HisatorNotebook",
       badge: "公式",
-      updatedAt: "2026-12-02",
+      updatedAt: "2026-12-03",
       createdAt: "2026-08-03",
       swatch: "#2C6584",
       summary:
@@ -56,27 +68,24 @@ window.PORTAL_DATA = {
           <rect x="364" y="102" width="54" height="24" rx="6" fill="#FFFFFF" stroke="#4E8F7C" stroke-width="1.5"/>
           <rect x="238" y="200" width="54" height="24" rx="6" fill="#FFFFFF" stroke="#5E8CA6" stroke-width="1.5"/>
           <rect x="364" y="200" width="54" height="24" rx="6" fill="#FFFFFF" stroke="#93A7B4" stroke-width="1.5"/>
-          <rect x="249" y="111" width="32" height="5" rx="2.5" fill="#2C6584" fill-opacity="0.7"/>
-          <rect x="375" y="111" width="32" height="5" rx="2.5" fill="#4E8F7C" fill-opacity="0.75"/>
-          <rect x="249" y="209" width="32" height="5" rx="2.5" fill="#5E8CA6" fill-opacity="0.75"/>
-          <rect x="375" y="209" width="32" height="5" rx="2.5" fill="#5E7787" fill-opacity="0.65"/>
         </svg>`,
     },
     {
       id: "studylab",
+      repoName: "STEM-Formulas",
       title: "StudyLab",
       subtitle: "中学〜大学入試 全13教科・英単語統合",
       url: "https://study-lab.hisator-notebook.com/",
       domain: "study-lab.hisator-notebook.com",
       repo: "https://github.com/PG-Darksan/STEM-Formulas",
       badge: "学習・図鑑",
-      updatedAt: "2026-12-02",
+      updatedAt: "2026-12-03",
       createdAt: "2026-11-28",
       swatch: "#2563EB",
       summary:
         "中学〜大学入試の全13教科を全件図解・要点・演習・英単語11,009語で学ぶ総合学習アプリ。",
       details:
-        "数学・理科・英語・国語・中学社会・日本史・世界史・地理・公民・情報Ⅰの全13教科を網羅。1,005項目の専用図解・古典文学史年表・入試英単語11,009語（カード・聞き流し・4択）を1つに統合しています。",
+        "数学・理科・英語・国語・中学社会・日本史・世界史・地理・公民・情報Ⅰの全13教科を網羅。1,005項目の専用図解・古典文学史年表・入試英単語11,009語を1つに統合しています。",
       metrics: ["全13教科", "英単語11,009語"],
       features: [
         "中学〜高校の全13教科・1,005項目すべてに専用 Canvas 図解付き",
@@ -97,7 +106,6 @@ window.PORTAL_DATA = {
           <rect x="48" y="104" width="60" height="6" rx="3" fill="#64748B" fill-opacity="0.6"/>
           <rect x="48" y="124" width="48" height="6" rx="3" fill="#64748B" fill-opacity="0.45"/>
           <rect x="48" y="144" width="68" height="6" rx="3" fill="#64748B" fill-opacity="0.45"/>
-          <rect x="48" y="164" width="54" height="6" rx="3" fill="#64748B" fill-opacity="0.45"/>
           <circle cx="48" cy="236" r="5" fill="#2563EB"/>
           <circle cx="64" cy="236" r="5" fill="#0D9488"/>
           <circle cx="80" cy="236" r="5" fill="#D97706"/>
@@ -114,20 +122,20 @@ window.PORTAL_DATA = {
           <circle cx="258" cy="175" r="4.5" fill="#D97706"/>
           <line x1="204" y1="148" x2="314" y2="148" stroke="#0D9488" stroke-width="1.4" stroke-dasharray="4 4"/>
           <rect x="350" y="100" width="66" height="12" rx="4" fill="#0F172A" fill-opacity="0.82"/>
-          <rect x="350" y="120" width="58" height="7" rx="3.5" fill="#64748B" fill-opacity="0.5"/>
           <rect x="350" y="160" width="66" height="26" rx="6" fill="#2563EB" fill-opacity="0.12" stroke="#2563EB" stroke-opacity="0.35"/>
           <rect x="350" y="196" width="66" height="26" rx="6" fill="#0D9488" fill-opacity="0.12" stroke="#0D9488" stroke-opacity="0.35"/>
         </svg>`,
     },
     {
       id: "it-lab",
+      repoName: "IT-lab",
       title: "IT図鑑",
       subtitle: "IT用語・67資格試験・図解・演習",
       url: "https://it-lab.hisator-notebook.com/",
       domain: "it-lab.hisator-notebook.com",
       repo: "https://github.com/PG-Darksan/IT-lab",
       badge: "学習・図鑑",
-      updatedAt: "2026-12-02",
+      updatedAt: "2026-12-03",
       createdAt: "2026-12-01",
       swatch: "#304CCA",
       summary:
@@ -175,13 +183,14 @@ window.PORTAL_DATA = {
     },
     {
       id: "furusato",
+      repoName: "furusato",
       title: "ふるさと図鑑",
       subtitle: "47都道府県 名所・方言・郷土料理・お土産",
       url: "https://furusato.hisator-notebook.com/",
       domain: "furusato.hisator-notebook.com",
       repo: "https://github.com/PG-Darksan/furusato",
       badge: "学習・図鑑",
-      updatedAt: "2026-12-02",
+      updatedAt: "2026-12-03",
       createdAt: "2026-12-01",
       swatch: "#A83C54",
       summary:
@@ -223,13 +232,14 @@ window.PORTAL_DATA = {
     },
     {
       id: "trivia",
+      repoName: "Trivia",
       title: "トリビアラボ",
       subtitle: "全2,000問・6言語対応の無料4択雑学クイズ",
       url: "https://trivia.hisator-notebook.com/",
       domain: "trivia.hisator-notebook.com",
       repo: "https://github.com/PG-Darksan/Trivia",
       badge: "クイズ",
-      updatedAt: "2026-12-02",
+      updatedAt: "2026-12-04",
       createdAt: "2026-11-28",
       swatch: "#D4A115",
       summary:
@@ -265,13 +275,14 @@ window.PORTAL_DATA = {
     },
     {
       id: "matching",
+      repoName: "matching",
       title: "出会いレーダー",
       subtitle: "近くの出会いイベントを半径で探す",
       url: "https://matching.hisator-notebook.com/",
       domain: "matching.hisator-notebook.com",
       repo: "https://github.com/PG-Darksan/matching",
       badge: "地図",
-      updatedAt: "2026-12-02",
+      updatedAt: "2026-12-05",
       createdAt: "2026-12-02",
       swatch: "#E45A76",
       summary:
@@ -310,7 +321,409 @@ window.PORTAL_DATA = {
         </svg>`,
     },
     {
+      id: "volunteer",
+      repoName: "volunteer",
+      title: "ボランティアレーダー",
+      subtitle: "近くのボランティア開催地を半径で探す",
+      url: "https://pg-darksan.github.io/volunteer/",
+      domain: "pg-darksan.github.io/volunteer",
+      repo: "https://github.com/PG-Darksan/volunteer",
+      badge: "地図",
+      updatedAt: "2026-12-05",
+      createdAt: "2026-12-04",
+      swatch: "#149E6C",
+      summary:
+        "現在地や指定地点から半径◯km以内のボランティア開催地を地図と一覧でまとめて検索。",
+      details:
+        "環境・清掃、子ども・教育、福祉、地域、スポーツ、災害支援、動物愛護などのボランティア募集を複数情報源からまとめて地図と一覧で探せる登録不要・無料のWebアプリです。",
+      metrics: ["半径検索", "地図×一覧"],
+      features: [
+        "現在地・駅名・地図タップから半径指定で近くのボランティアを検索",
+        "環境・教育・福祉・災害支援・動物愛護など分野別に絞り込み",
+        "地図の番号付きピンと一覧カードが双方向連動",
+      ],
+      previewSvg: `
+        <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ボランティアレーダー プレビュー">
+          <rect width="480" height="300" fill="#F7F6F2"/>
+          <rect x="30" y="26" width="424" height="252" rx="14" fill="#24231F"/>
+          <rect x="26" y="22" width="424" height="252" rx="14" fill="#FFFFFF" stroke="#24231F" stroke-width="2"/>
+          <rect x="40" y="36" width="238" height="224" rx="10" fill="#EEF7F1" stroke="#DDD9CE"/>
+          <path d="M40 116 L278 100 M40 192 L278 206 M120 36 L134 260 M216 36 L200 260" stroke="#DCE9DF" stroke-width="3" fill="none"/>
+          <circle cx="158" cy="148" r="82" fill="#38D399" fill-opacity="0.16" stroke="#149E6C" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <circle cx="158" cy="148" r="46" fill="#38D399" fill-opacity="0.14" stroke="#149E6C" stroke-width="1.2" stroke-opacity="0.55"/>
+          <circle cx="158" cy="148" r="6" fill="#1C56B5" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="192" cy="114" r="11" fill="#38D399" stroke="#24231F" stroke-width="1.5"/>
+          <text x="192" y="118" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="10" fill="#24231F">1</text>
+          <circle cx="118" cy="140" r="11" fill="#38D399" stroke="#24231F" stroke-width="1.5"/>
+          <text x="118" y="144" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="10" fill="#24231F">2</text>
+          <circle cx="176" cy="190" r="11" fill="#A7F3D0" stroke="#24231F" stroke-width="1.5"/>
+          <text x="176" y="194" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="10" fill="#24231F">3</text>
+          <rect x="292" y="38" width="144" height="22" rx="11" fill="#E6F9F0" stroke="#149E6C"/>
+          <rect x="292" y="72" width="144" height="54" rx="9" fill="#FFFFFF" stroke="#24231F" stroke-width="1.5"/>
+          <rect x="304" y="84" width="44" height="12" rx="6" fill="#38D399"/>
+          <rect x="304" y="103" width="108" height="7" rx="3.5" fill="#24231F" fill-opacity="0.8"/>
+          <rect x="292" y="136" width="144" height="54" rx="9" fill="#FFFFFF" stroke="#DDD9CE" stroke-width="1.5"/>
+          <rect x="292" y="200" width="144" height="54" rx="9" fill="#FFFFFF" stroke="#DDD9CE" stroke-width="1.5"/>
+        </svg>`,
+    },
+    {
+      id: "myth-bible",
+      repoName: "myth-bible",
+      title: "神話と聖書の書庫",
+      subtitle: "聖書・世界神話 全30篇の要約事典",
+      url: "https://myth-bible.hisator-notebook.com/",
+      domain: "myth-bible.hisator-notebook.com",
+      repo: "https://github.com/PG-Darksan/myth-bible",
+      badge: "学習・図鑑",
+      updatedAt: "2026-12-05",
+      createdAt: "2026-12-04",
+      swatch: "#9A7638",
+      summary:
+        "旧約・新約聖書とギリシャ・北欧・エジプト・日本など世界神話30篇の要約事典。",
+      details:
+        "旧約・新約聖書やギリシャ・北欧・エジプト・メソポタミア・ケルト・日本神話まで全30篇を30秒要点と章立て要約で解説。人物辞典・クロス比較・年表・教養クイズも収録しています。",
+      metrics: ["全30篇収録", "人物辞典・クイズ"],
+      features: [
+        "旧約・新約聖書および世界各地の神話 全30篇を30秒要点＆章立て要約",
+        "登場人物辞典・神話同士のクロス比較・時系列タイムライン",
+        "理解を深める教養クイズ機能付き",
+      ],
+      previewSvg: `
+        <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="神話と聖書の書庫 プレビュー">
+          <rect width="480" height="300" fill="#F8F4EB"/>
+          <rect x="26" y="22" width="428" height="256" rx="12" fill="#FDFBF6" stroke="#DFD4C0" stroke-width="1.5"/>
+          <!-- Open manuscript book spread -->
+          <rect x="44" y="42" width="186" height="216" rx="8" fill="#FFFFFF" stroke="#E2D6C1"/>
+          <rect x="250" y="42" width="186" height="216" rx="8" fill="#FFFFFF" stroke="#E2D6C1"/>
+          <line x1="240" y1="42" x2="240" y2="258" stroke="#9A7638" stroke-opacity="0.35" stroke-width="2"/>
+          <!-- Left classical arch illustration -->
+          <path d="M88 186 V112 A49 49 0 0 1 186 112 V186 Z" fill="#F8F4EB" stroke="#9A7638" stroke-width="1.8"/>
+          <circle cx="137" cy="118" r="20" fill="#9A7638" fill-opacity="0.22" stroke="#9A7638" stroke-width="1.4"/>
+          <path d="M137 90 V146 M109 118 H165" stroke="#9A7638" stroke-width="1.2" stroke-opacity="0.65"/>
+          <rect x="74" y="206" width="126" height="9" rx="4" fill="#1F1B17" fill-opacity="0.82"/>
+          <rect x="92" y="224" width="90" height="6" rx="3" fill="#7C7165" fill-opacity="0.5"/>
+          <!-- Right chapter lines & gold badge -->
+          <rect x="268" y="62" width="62" height="16" rx="8" fill="#F0E9DA" stroke="#9A7638" stroke-opacity="0.4"/>
+          <rect x="268" y="92" width="142" height="11" rx="4" fill="#1F1B17"/>
+          <rect x="268" y="114" width="150" height="6" rx="3" fill="#7C7165" fill-opacity="0.55"/>
+          <rect x="268" y="128" width="136" height="6" rx="3" fill="#7C7165" fill-opacity="0.45"/>
+          <rect x="268" y="142" width="144" height="6" rx="3" fill="#7C7165" fill-opacity="0.45"/>
+          <rect x="268" y="170" width="150" height="32" rx="7" fill="#F8F4EB" stroke="#DFD4C0"/>
+          <rect x="268" y="210" width="150" height="32" rx="7" fill="#F8F4EB" stroke="#DFD4C0"/>
+        </svg>`,
+    },
+    {
+      id: "company-history",
+      repoName: "company-history",
+      title: "企業歴史図鑑",
+      subtitle: "日本・世界の有名企業・老舗企業32社の沿革",
+      url: "https://pg-darksan.github.io/company-history/",
+      domain: "pg-darksan.github.io/company-history",
+      repo: "https://github.com/PG-Darksan/company-history",
+      badge: "学習・図鑑",
+      updatedAt: "2026-12-05",
+      createdAt: "2026-12-04",
+      swatch: "#17325C",
+      summary:
+        "金剛組・任天堂・トヨタから Apple・NVIDIA まで日米欧32社の創業背景と沿革年表。",
+      details:
+        "西暦578年の世界最古企業・金剛組から最新テック企業まで、日本16社・世界16社の創業背景・社名の由来・沿革年表・公式YouTube映像・4択クイズをまとめたアーカイブサイトです。",
+      metrics: ["日本16＋世界16社", "年表・クイズ"],
+      features: [
+        "日本16社・世界16社の計32社を創業年・業界別にアーカイブ",
+        "社名の由来・転換点・沿革年表・公式YouTube埋め込み映像",
+        "企業史の知識を試せる4択クイズ付き",
+      ],
+      previewSvg: `
+        <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="企業歴史図鑑 プレビュー">
+          <rect width="480" height="300" fill="#F7F3EB"/>
+          <rect x="26" y="22" width="428" height="256" rx="12" fill="#FFFFFF" stroke="#E0D8C8" stroke-width="1.5"/>
+          <!-- Deep indigo archive header -->
+          <rect x="26" y="22" width="428" height="44" rx="12" fill="#17325C"/>
+          <rect x="26" y="52" width="428" height="14" fill="#17325C"/>
+          <rect x="46" y="38" width="96" height="10" rx="4" fill="#FFFFFF"/>
+          <!-- Vermilion hanko seal -->
+          <rect x="412" y="32" width="24" height="24" rx="4" fill="#A63A2B"/>
+          <rect x="418" y="38" width="12" height="12" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+          <!-- Horizontal historical timeline -->
+          <line x1="56" y1="128" x2="424" y2="128" stroke="#17325C" stroke-width="2" stroke-opacity="0.35"/>
+          <circle cx="92" cy="128" r="7" fill="#A63A2B"/>
+          <circle cx="192" cy="128" r="7" fill="#17325C"/>
+          <circle cx="292" cy="128" r="7" fill="#17325C"/>
+          <circle cx="388" cy="128" r="7" fill="#17325C"/>
+          <text x="92" y="108" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#A63A2B">578</text>
+          <text x="192" y="108" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#17325C">1889</text>
+          <text x="292" y="108" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#17325C">1937</text>
+          <text x="388" y="108" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#17325C">1993</text>
+          <!-- Company cards -->
+          <rect x="46" y="154" width="120" height="104" rx="8" fill="#FCFAF5" stroke="#E0D8C8"/>
+          <rect x="180" y="154" width="120" height="104" rx="8" fill="#EAF0F8" stroke="#17325C" stroke-opacity="0.35"/>
+          <rect x="314" y="154" width="120" height="104" rx="8" fill="#FCFAF5" stroke="#E0D8C8"/>
+          <rect x="58" y="170" width="66" height="9" rx="4" fill="#1A1D24"/>
+          <rect x="192" y="170" width="76" height="9" rx="4" fill="#17325C"/>
+          <rect x="326" y="170" width="64" height="9" rx="4" fill="#1A1D24"/>
+          <rect x="58" y="190" width="92" height="6" rx="3" fill="#6C7280" fill-opacity="0.5"/>
+          <rect x="192" y="190" width="96" height="6" rx="3" fill="#4C5261" fill-opacity="0.55"/>
+          <rect x="326" y="190" width="90" height="6" rx="3" fill="#6C7280" fill-opacity="0.5"/>
+        </svg>`,
+    },
+    {
+      id: "chigai-zukan",
+      repoName: "chigai-zukan",
+      title: "違い図鑑",
+      subtitle: "似ているもの60テーマを図解と比較表で整理",
+      url: "https://pg-darksan.github.io/chigai-zukan/",
+      domain: "pg-darksan.github.io/chigai-zukan",
+      repo: "https://github.com/PG-Darksan/chigai-zukan",
+      badge: "学習・図鑑",
+      updatedAt: "2026-12-04",
+      createdAt: "2026-12-04",
+      swatch: "#224A8B",
+      summary:
+        "くらし・言葉・生き物・お金・ITなど似ているもの60テーマを図解・比較表・180問クイズで解説。",
+      details:
+        "「意外と説明できない似ているものの違い」60テーマを要点・図解・比較表でひと目でわかるように整理した図鑑サイト。全180問の確認クイズも収録しています。",
+      metrics: ["60テーマ", "全180問クイズ"],
+      features: [
+        "くらし・言葉・生き物・社会・お金・ITの60テーマを比較解説",
+        "ひと目で違いがわかる要点・図解・比較表レイアウト",
+        "知識を定着させる全180問の確認クイズ付き",
+      ],
+      previewSvg: `
+        <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="違い図鑑 プレビュー">
+          <rect width="480" height="300" fill="#F8F7F4"/>
+          <rect x="26" y="22" width="428" height="256" rx="12" fill="#FFFFFF" stroke="#E3DFD7" stroke-width="1.5"/>
+          <!-- Side-by-side A vs B comparison cards -->
+          <rect x="46" y="46" width="174" height="208" rx="10" fill="#EEF3FC" stroke="#224A8B" stroke-opacity="0.35"/>
+          <rect x="260" y="46" width="174" height="208" rx="10" fill="#ECF7F3" stroke="#2B6E57" stroke-opacity="0.35"/>
+          <circle cx="240" cy="148" r="18" fill="#1E293B"/>
+          <text x="240" y="153" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="11" fill="#FFFFFF">VS</text>
+          <rect x="64" y="66" width="42" height="20" rx="10" fill="#224A8B"/>
+          <rect x="278" y="66" width="42" height="20" rx="10" fill="#2B6E57"/>
+          <rect x="64" y="100" width="118" height="11" rx="4" fill="#1E293B"/>
+          <rect x="278" y="100" width="118" height="11" rx="4" fill="#1E293B"/>
+          <rect x="64" y="126" width="136" height="26" rx="6" fill="#FFFFFF"/>
+          <rect x="64" y="160" width="136" height="26" rx="6" fill="#FFFFFF"/>
+          <rect x="64" y="194" width="136" height="26" rx="6" fill="#FFFFFF"/>
+          <rect x="278" y="126" width="136" height="26" rx="6" fill="#FFFFFF"/>
+          <rect x="278" y="160" width="136" height="26" rx="6" fill="#FFFFFF"/>
+          <rect x="278" y="194" width="136" height="26" rx="6" fill="#FFFFFF"/>
+        </svg>`,
+    },
+    {
+      id: "aptitude-test-prep",
+      repoName: "aptitude-test-prep",
+      title: "適性検査ラボ",
+      subtitle: "SPI・玉手箱・TG-WEB・CAB・GAB・SCOA",
+      url: "https://pg-darksan.github.io/aptitude-test-prep/",
+      domain: "pg-darksan.github.io/aptitude-test-prep",
+      repo: "https://github.com/PG-Darksan/aptitude-test-prep",
+      badge: "学習・図鑑",
+      updatedAt: "2026-12-03",
+      createdAt: "2026-12-03",
+      swatch: "#1E3FA3",
+      summary:
+        "SPI・玉手箱・TG-WEB・CAB・GAB・SCOA 完全オリジナル280問＆6軸性格診断。",
+      details:
+        "就職・転職の主要6種類の適性検査に対応したオリジナル精選280問・模擬テスト・6軸性格診断を備えた対策Webアプリです。",
+      metrics: ["6種280問", "6軸性格診断"],
+      features: [
+        "SPI・玉手箱・TG-WEB・CAB・GAB・SCOA の6方式に対応",
+        "完全オリジナル精選280問の演習と時間計測付き模擬テスト",
+        "レーダーチャートで傾向を可視化する6軸性格診断",
+      ],
+      previewSvg: `
+        <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="適性検査ラボ プレビュー">
+          <rect width="480" height="300" fill="#F8F6F1"/>
+          <rect x="26" y="22" width="428" height="256" rx="12" fill="#FFFFFF" stroke="#E0DBD0" stroke-width="1.5"/>
+          <!-- Left quiz panel -->
+          <rect x="44" y="42" width="204" height="216" rx="10" fill="#F9F8F4" stroke="#E0DBD0"/>
+          <rect x="58" y="56" width="58" height="18" rx="9" fill="#1E3FA3"/>
+          <rect x="58" y="88" width="168" height="10" rx="4" fill="#1B2738"/>
+          <rect x="58" y="106" width="140" height="7" rx="3.5" fill="#5A6778" fill-opacity="0.5"/>
+          <rect x="58" y="132" width="176" height="28" rx="6" fill="#FFFFFF" stroke="#D5D0C5"/>
+          <rect x="58" y="168" width="176" height="28" rx="6" fill="#EEF2FD" stroke="#1E3FA3" stroke-width="1.6"/>
+          <rect x="58" y="204" width="176" height="28" rx="6" fill="#FFFFFF" stroke="#D5D0C5"/>
+          <!-- Right 6-axis hexagon radar chart -->
+          <rect x="264" y="42" width="172" height="216" rx="10" fill="#FFFFFF" stroke="#E0DBD0"/>
+          <polygon points="350,82 404,113 404,175 350,206 296,175 296,113" fill="none" stroke="#D5DCE8" stroke-width="1.4"/>
+          <polygon points="350,104 385,124 385,164 350,184 315,164 315,124" fill="none" stroke="#E5E9F2" stroke-width="1.2"/>
+          <polygon points="350,92 396,120 388,168 350,192 310,162 308,118" fill="#1E3FA3" fill-opacity="0.20" stroke="#1E3FA3" stroke-width="2"/>
+          <circle cx="350" cy="92" r="3.5" fill="#1E3FA3"/>
+          <circle cx="396" cy="120" r="3.5" fill="#1E3FA3"/>
+          <circle cx="388" cy="168" r="3.5" fill="#1E3FA3"/>
+          <circle cx="350" cy="192" r="3.5" fill="#1E3FA3"/>
+          <circle cx="310" cy="162" r="3.5" fill="#1E3FA3"/>
+          <circle cx="308" cy="118" r="3.5" fill="#1E3FA3"/>
+          <rect x="308" y="226" width="84" height="10" rx="5" fill="#EEF2FD"/>
+        </svg>`,
+    },
+    {
+      id: "ai-coding-cli-guide",
+      repoName: "ai-coding-cli-guide",
+      title: "AI Coding CLI リファレンス",
+      subtitle: "Codex・Claude Code・Antigravity 完全解説",
+      url: "https://pg-darksan.github.io/ai-coding-cli-guide/",
+      domain: "pg-darksan.github.io/ai-coding-cli-guide",
+      repo: "https://github.com/PG-Darksan/ai-coding-cli-guide",
+      badge: "リファレンス",
+      updatedAt: "2026-12-05",
+      createdAt: "2026-12-04",
+      swatch: "#1F2937",
+      summary:
+        "Codex・Claude Code・Antigravity のコマンド・MCP・Hooks・Skills 網羅ガイド。",
+      details:
+        "OpenAI Codex CLI・Anthropic Claude Code・Google Antigravity のスラッシュコマンド、MCPツール、内蔵ツール、Hooks、Agent Skills、CLIフラグを横断解説する日本語リファレンスです。",
+      metrics: ["3大AI CLI比較", "MCP・Skills網羅"],
+      features: [
+        "Codex CLI・Claude Code・Antigravity を横断比較できる日本語リファレンス",
+        "スラッシュコマンド・MCPツール・内蔵ツール・Hooks・Agent Skills を体系整理",
+        "CLIフラグ・ショートカット・設定例のクイック参照",
+      ],
+      previewSvg: `
+        <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI Coding CLI リファレンス プレビュー">
+          <rect width="480" height="300" fill="#FAF8F3"/>
+          <rect x="26" y="22" width="428" height="256" rx="12" fill="#FFFFFF" stroke="#E2DFD6" stroke-width="1.5"/>
+          <!-- Terminal header block -->
+          <rect x="44" y="40" width="392" height="96" rx="10" fill="#18191D"/>
+          <circle cx="62" cy="56" r="4" fill="#EF4444"/>
+          <circle cx="76" cy="56" r="4" fill="#F59E0B"/>
+          <circle cx="90" cy="56" r="4" fill="#22C55E"/>
+          <text x="62" y="88" font-family="monospace" font-size="13" fill="#86EFAC">$ /mcp  /skills  /hooks</text>
+          <rect x="62" y="102" width="210" height="7" rx="3.5" fill="#94A3B8" fill-opacity="0.55"/>
+          <rect x="62" y="116" width="150" height="6" rx="3" fill="#60A5FA" fill-opacity="0.7"/>
+          <!-- 3 CLI comparison columns -->
+          <rect x="44" y="150" width="122" height="110" rx="8" fill="#FAF8F3" stroke="#E2DFD6"/>
+          <rect x="179" y="150" width="122" height="110" rx="8" fill="#FAF8F3" stroke="#E2DFD6"/>
+          <rect x="314" y="150" width="122" height="110" rx="8" fill="#FAF8F3" stroke="#E2DFD6"/>
+          <rect x="56" y="164" width="54" height="16" rx="8" fill="#151619"/>
+          <rect x="191" y="164" width="76" height="16" rx="8" fill="#B85A34"/>
+          <rect x="326" y="164" width="76" height="16" rx="8" fill="#2563EB"/>
+          <rect x="56" y="192" width="96" height="6" rx="3" fill="#484B54" fill-opacity="0.45"/>
+          <rect x="56" y="208" width="84" height="6" rx="3" fill="#484B54" fill-opacity="0.35"/>
+          <rect x="191" y="192" width="96" height="6" rx="3" fill="#484B54" fill-opacity="0.45"/>
+          <rect x="191" y="208" width="84" height="6" rx="3" fill="#484B54" fill-opacity="0.35"/>
+          <rect x="326" y="192" width="96" height="6" rx="3" fill="#484B54" fill-opacity="0.45"/>
+          <rect x="326" y="208" width="84" height="6" rx="3" fill="#484B54" fill-opacity="0.35"/>
+        </svg>`,
+    },
+    {
+      id: "trade-guide",
+      repoName: "trade-guide",
+      title: "Trade Atlas",
+      subtitle: "株・FX・仮想通貨のトレード手法と指標ガイド",
+      url: "https://pg-darksan.github.io/trade-guide/",
+      domain: "pg-darksan.github.io/trade-guide",
+      repo: "https://github.com/PG-Darksan/trade-guide",
+      badge: "学習・図鑑",
+      updatedAt: "2026-12-05",
+      createdAt: "2026-12-04",
+      swatch: "#205A45",
+      summary:
+        "株・FX・仮想通貨のトレード手法、PBR・PER・ROE、チャート分析を図解と計算ツールで学ぶ。",
+      details:
+        "株式・FX・仮想通貨のトレード手法、PBR・PER・ROEなどファンダメンタルズ指標の正しい見方、テクニカル分析、資金管理を図解と計算シミュレーターで体系整理した学習リファレンスです。",
+      metrics: ["図解×計算ツール", "株・FX・暗号資産"],
+      features: [
+        "PBR・PER・ROE など指標の見方とバリュートラップ回避法",
+        "チャート分析・トレード手法・資金管理を体系的に図解",
+        "リスク管理・ポジションサイズ計算シミュレーター内蔵",
+      ],
+      previewSvg: `
+        <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trade Atlas プレビュー">
+          <rect width="480" height="300" fill="#FAF7F1"/>
+          <rect x="26" y="22" width="428" height="256" rx="12" fill="#FFFFFF" stroke="#E5DFD2" stroke-width="1.5"/>
+          <!-- Dark ink chart panel -->
+          <rect x="44" y="40" width="268" height="156" rx="10" fill="#1A222E"/>
+          <!-- Moving average curve -->
+          <path d="M62 154 Q118 142, 162 118 T296 76" fill="none" stroke="#E8C75A" stroke-width="2" stroke-dasharray="4 3"/>
+          <!-- Candlesticks -->
+          <line x1="78" y1="138" x2="78" y2="174" stroke="#34D399" stroke-width="1.5"/>
+          <rect x="72" y="146" width="12" height="20" rx="2" fill="#34D399"/>
+          <line x1="108" y1="126" x2="108" y2="164" stroke="#F87171" stroke-width="1.5"/>
+          <rect x="102" y="134" width="12" height="18" rx="2" fill="#F87171"/>
+          <line x1="138" y1="112" x2="138" y2="152" stroke="#34D399" stroke-width="1.5"/>
+          <rect x="132" y="120" width="12" height="24" rx="2" fill="#34D399"/>
+          <line x1="168" y1="98" x2="168" y2="138" stroke="#34D399" stroke-width="1.5"/>
+          <rect x="162" y="106" width="12" height="22" rx="2" fill="#34D399"/>
+          <line x1="198" y1="104" x2="198" y2="138" stroke="#F87171" stroke-width="1.5"/>
+          <rect x="192" y="110" width="12" height="16" rx="2" fill="#F87171"/>
+          <line x1="228" y1="82" x2="228" y2="124" stroke="#34D399" stroke-width="1.5"/>
+          <rect x="222" y="90" width="12" height="24" rx="2" fill="#34D399"/>
+          <line x1="258" y1="68" x2="258" y2="108" stroke="#34D399" stroke-width="1.5"/>
+          <rect x="252" y="76" width="12" height="22" rx="2" fill="#34D399"/>
+          <!-- Right KPI / calculator panel -->
+          <rect x="326" y="40" width="110" height="46" rx="8" fill="#E9F4EF" stroke="#205A45" stroke-opacity="0.3"/>
+          <text x="340" y="60" font-family="monospace" font-size="10" fill="#205A45">PBR / PER</text>
+          <rect x="340" y="68" width="64" height="7" rx="3.5" fill="#205A45"/>
+          <rect x="326" y="96" width="110" height="46" rx="8" fill="#FAF7F1" stroke="#E5DFD2"/>
+          <text x="340" y="116" font-family="monospace" font-size="10" fill="#475569">ROE %</text>
+          <rect x="340" y="124" width="54" height="7" rx="3.5" fill="#1A222E" fill-opacity="0.7"/>
+          <rect x="326" y="152" width="110" height="44" rx="8" fill="#FAF7F1" stroke="#E5DFD2"/>
+          <!-- Bottom indicator pills -->
+          <rect x="44" y="212" width="124" height="46" rx="8" fill="#FAF7F1" stroke="#E5DFD2"/>
+          <rect x="180" y="212" width="124" height="46" rx="8" fill="#FAF7F1" stroke="#E5DFD2"/>
+          <rect x="316" y="212" width="120" height="46" rx="8" fill="#205A45"/>
+        </svg>`,
+    },
+    {
+      id: "sns-signup-hub",
+      repoName: "sns-signup-hub",
+      title: "SNS Signup Hub",
+      subtitle: "100以上のSNSアカウント作成ページポータル",
+      url: "https://pg-darksan.github.io/sns-signup-hub/",
+      domain: "pg-darksan.github.io/sns-signup-hub",
+      repo: "https://github.com/PG-Darksan/sns-signup-hub",
+      badge: "ポータル",
+      updatedAt: "2026-12-05",
+      createdAt: "2026-12-04",
+      swatch: "#1B56C6",
+      summary:
+        "国内外100以上のSNS・発信プラットフォームの公式登録ページへ一発アクセス。",
+      details:
+        "X・Instagram・TikTok・YouTube・Bluesky・Threads・LINE・Discord・GitHub など100以上の公式アカウント作成ページを集約。作成済みチェック・お気に入り一括起動・用途別パックに対応しています。",
+      metrics: ["100+ プラットフォーム", "一括起動・管理"],
+      features: [
+        "国内外100以上のSNS・コミュニティ公式登録ページをカテゴリ整理",
+        "作成済みチェックマーク・お気に入り登録＆一括オープン機能",
+        "用途別パックで必要な発信アカウントをまとめて開設",
+      ],
+      previewSvg: `
+        <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SNS Signup Hub プレビュー">
+          <rect width="480" height="300" fill="#F7F5F0"/>
+          <rect x="26" y="22" width="428" height="256" rx="12" fill="#FFFFFF" stroke="#E5E0D6" stroke-width="1.5"/>
+          <!-- Header pills -->
+          <rect x="44" y="40" width="94" height="22" rx="11" fill="#1B56C6"/>
+          <rect x="146" y="40" width="76" height="22" rx="11" fill="#EFECE6"/>
+          <rect x="230" y="40" width="76" height="22" rx="11" fill="#EFECE6"/>
+          <rect x="364" y="40" width="72" height="22" rx="11" fill="#E8F5EE"/>
+          <!-- 3x2 platform signup grid -->
+          <rect x="44" y="78" width="122" height="84" rx="10" fill="#FCFBF8" stroke="#E5E0D6"/>
+          <rect x="179" y="78" width="122" height="84" rx="10" fill="#EEF4FF" stroke="#1B56C6" stroke-opacity="0.45"/>
+          <rect x="314" y="78" width="122" height="84" rx="10" fill="#FCFBF8" stroke="#E5E0D6"/>
+          <rect x="44" y="174" width="122" height="84" rx="10" fill="#FCFBF8" stroke="#E5E0D6"/>
+          <rect x="179" y="174" width="122" height="84" rx="10" fill="#FCFBF8" stroke="#E5E0D6"/>
+          <rect x="314" y="174" width="122" height="84" rx="10" fill="#FCFBF8" stroke="#E5E0D6"/>
+          <!-- Platform badges + checkmarks -->
+          <circle cx="68" cy="104" r="11" fill="#18181B"/>
+          <circle cx="146" cy="96" r="8" fill="#16A34A"/>
+          <circle cx="203" cy="104" r="11" fill="#1B56C6"/>
+          <circle cx="281" cy="96" r="8" fill="#16A34A"/>
+          <circle cx="338" cy="104" r="11" fill="#DC2626"/>
+          <circle cx="68" cy="200" r="11" fill="#0284C7"/>
+          <circle cx="203" cy="200" r="11" fill="#059669"/>
+          <circle cx="338" cy="200" r="11" fill="#4F46E5"/>
+          <rect x="58" y="132" width="90" height="8" rx="4" fill="#1F2937" fill-opacity="0.72"/>
+          <rect x="193" y="132" width="90" height="8" rx="4" fill="#1B56C6"/>
+          <rect x="328" y="132" width="90" height="8" rx="4" fill="#1F2937" fill-opacity="0.72"/>
+          <rect x="58" y="228" width="90" height="8" rx="4" fill="#1F2937" fill-opacity="0.65"/>
+          <rect x="193" y="228" width="90" height="8" rx="4" fill="#1F2937" fill-opacity="0.65"/>
+          <rect x="328" y="228" width="90" height="8" rx="4" fill="#1F2937" fill-opacity="0.65"/>
+        </svg>`,
+    },
+    {
       id: "nearby-companies",
+      repoName: "nearby-companies",
       title: "周辺企業マップ",
       subtitle: "現在地から近くの企業・本社を検索",
       url: "https://pg-darksan.github.io/nearby-companies/",
@@ -362,6 +775,7 @@ window.PORTAL_DATA = {
     },
     {
       id: "gushihyuuma",
+      repoName: "gushihyuuma",
       title: "具志アンデルソン飛雄馬 公式",
       subtitle: "人権講演家 具志アンデルソン飛雄馬 公式サイト",
       url: "https://jinken-gushi.com/",
@@ -429,29 +843,21 @@ window.PORTAL_DATA = {
       previewSvg: `
         <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="マウスジェスチャー・タブ操作 プレビュー">
           <rect width="480" height="300" fill="#EFF4FB"/>
-          <!-- Browser window -->
           <rect x="26" y="22" width="428" height="256" rx="12" fill="#FFFFFF" stroke="#CBD8EA" stroke-width="1.5"/>
-          <!-- Browser tabs bar -->
           <rect x="26" y="22" width="428" height="36" rx="12" fill="#E3ECF7"/>
           <rect x="26" y="46" width="428" height="12" fill="#E3ECF7"/>
           <rect x="40" y="30" width="96" height="28" rx="7" fill="#FFFFFF"/>
           <rect x="54" y="40" width="54" height="6" rx="3" fill="#2563EB"/>
           <rect x="142" y="32" width="84" height="24" rx="6" fill="#D5E2F2"/>
-          <rect x="156" y="41" width="48" height="5" rx="2.5" fill="#64748B" fill-opacity="0.6"/>
           <rect x="232" y="32" width="84" height="24" rx="6" fill="#D5E2F2"/>
-          <rect x="246" y="41" width="44" height="5" rx="2.5" fill="#64748B" fill-opacity="0.5"/>
-          <!-- Faint webpage skeleton -->
           <rect x="52" y="78" width="160" height="10" rx="4" fill="#E2E8F0"/>
           <rect x="52" y="98" width="376" height="8" rx="4" fill="#EEF2F6"/>
-          <rect x="52" y="116" width="330" height="8" rx="4" fill="#EEF2F6"/>
           <rect x="52" y="198" width="170" height="56" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
           <rect x="238" y="198" width="190" height="56" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
-          <!-- Blue mouse gesture L-trail -->
           <path d="M168 106 L168 206 L314 206" fill="none" stroke="#2563EB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="168" cy="106" r="6" fill="#2563EB" fill-opacity="0.3"/>
           <circle cx="168" cy="106" r="3.5" fill="#2563EB"/>
           <polygon points="326,206 308,196 308,216" fill="#2563EB"/>
-          <!-- Action HUD badge -->
           <rect x="184" y="132" width="144" height="38" rx="19" fill="#172554" fill-opacity="0.92"/>
           <text x="256" y="156" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="13" fill="#FFFFFF">↓→ タブを閉じる</text>
         </svg>`,
@@ -480,25 +886,19 @@ window.PORTAL_DATA = {
       previewSvg: `
         <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="動画再生速度変更 Tempo プレビュー">
           <rect width="480" height="300" fill="#EDF6F5"/>
-          <!-- Video player frame -->
           <rect x="26" y="22" width="428" height="256" rx="12" fill="#132229" stroke="#99D1CA" stroke-width="1.5"/>
-          <!-- Subtle video cinema vignette -->
           <circle cx="150" cy="138" r="46" fill="#FFFFFF" fill-opacity="0.08"/>
           <polygon points="140,118 174,138 140,158" fill="#FFFFFF" fill-opacity="0.88"/>
-          <!-- Video scrub bar -->
           <rect x="46" y="246" width="388" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.18"/>
           <rect x="46" y="246" width="218" height="6" rx="3" fill="#14B8A6"/>
           <circle cx="264" cy="249" r="6" fill="#FFFFFF"/>
-          <!-- Floating Tempo control popup panel -->
           <rect x="234" y="42" width="200" height="176" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
           <rect x="250" y="58" width="54" height="18" rx="9" fill="#CCFBF1"/>
           <text x="277" y="71" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="10" fill="#0F766E">TEMPO</text>
           <text x="416" y="75" text-anchor="end" font-family="monospace" font-weight="700" font-size="22" fill="#0F172A">2.50×</text>
-          <!-- Speed slider -->
           <rect x="250" y="96" width="168" height="6" rx="3" fill="#E2E8F0"/>
           <rect x="250" y="96" width="96" height="6" rx="3" fill="#0D9488"/>
           <circle cx="346" cy="99" r="7" fill="#0D9488" stroke="#FFFFFF" stroke-width="2"/>
-          <!-- Preset chips 1x 2x 4x 8x 16x -->
           <rect x="250" y="122" width="30" height="24" rx="6" fill="#F1F5F9"/>
           <rect x="284" y="122" width="30" height="24" rx="6" fill="#0D9488"/>
           <rect x="318" y="122" width="30" height="24" rx="6" fill="#F1F5F9"/>
@@ -509,10 +909,7 @@ window.PORTAL_DATA = {
           <text x="333" y="138" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">4×</text>
           <text x="367" y="138" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">8×</text>
           <text x="402" y="138" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">16×</text>
-          <!-- Reset / OFF bar -->
           <rect x="250" y="160" width="168" height="24" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
-          <rect x="298" y="169" width="72" height="6" rx="3" fill="#64748B" fill-opacity="0.55"/>
-          <rect x="250" y="194" width="84" height="6" rx="3" fill="#94A3B8" fill-opacity="0.45"/>
         </svg>`,
     },
     {
@@ -540,41 +937,25 @@ window.PORTAL_DATA = {
         <svg class="card-preview-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Side Memo サイドメモ プレビュー">
           <rect width="480" height="300" fill="#F7F1EC"/>
           <rect x="26" y="22" width="428" height="256" rx="12" fill="#FFFFFF" stroke="#E2D6CC" stroke-width="1.5"/>
-          <!-- Left webpage area -->
           <rect x="26" y="22" width="248" height="28" rx="12" fill="#F3EDE7"/>
           <rect x="26" y="38" width="248" height="12" fill="#F3EDE7"/>
           <circle cx="44" cy="36" r="4" fill="#C4B5A7"/>
           <circle cx="58" cy="36" r="4" fill="#C4B5A7"/>
           <rect x="46" y="70" width="144" height="12" rx="4" fill="#2B2521" fill-opacity="0.82"/>
           <rect x="46" y="94" width="204" height="7" rx="3.5" fill="#9A8B7E" fill-opacity="0.5"/>
-          <rect x="46" y="110" width="192" height="7" rx="3.5" fill="#9A8B7E" fill-opacity="0.45"/>
-          <!-- Highlighted selected quote dragged to side panel -->
           <rect x="42" y="130" width="206" height="30" rx="6" fill="#FCE7DC" stroke="#B85A34" stroke-dasharray="4 3"/>
           <rect x="52" y="141" width="166" height="7" rx="3.5" fill="#B85A34"/>
           <path d="M250 145 L286 145" stroke="#B85A34" stroke-width="2.2" stroke-linecap="round"/>
           <polygon points="292,145 284,140 284,150" fill="#B85A34"/>
-          <rect x="46" y="176" width="188" height="7" rx="3.5" fill="#9A8B7E" fill-opacity="0.4"/>
-          <rect x="46" y="192" width="160" height="7" rx="3.5" fill="#9A8B7E" fill-opacity="0.35"/>
           <rect x="46" y="214" width="196" height="42" rx="8" fill="#FAF6F2" stroke="#E8DDD3"/>
-          <!-- Right docked Side Memo panel -->
           <rect x="274" y="22" width="180" height="256" rx="12" fill="#1D232A"/>
           <rect x="274" y="22" width="14" height="256" fill="#1D232A"/>
           <rect x="290" y="38" width="84" height="10" rx="4" fill="#FFFFFF"/>
           <circle cx="430" cy="43" r="6" fill="#B85A34"/>
-          <!-- Folder pills -->
           <rect x="290" y="62" width="54" height="18" rx="9" fill="#B85A34"/>
           <rect x="350" y="62" width="48" height="18" rx="9" fill="#2E3843"/>
-          <rect x="404" y="62" width="34" height="18" rx="9" fill="#2E3843"/>
-          <!-- Saved memo cards -->
           <rect x="290" y="92" width="148" height="48" rx="8" fill="#26303A" stroke="#3B4856"/>
-          <rect x="300" y="103" width="96" height="6" rx="3" fill="#F1F5F9"/>
-          <rect x="300" y="116" width="122" height="5" rx="2.5" fill="#94A3B8"/>
-          <rect x="300" y="126" width="66" height="4" rx="2" fill="#DE8A65"/>
           <rect x="290" y="148" width="148" height="48" rx="8" fill="#26303A" stroke="#B85A34" stroke-width="1.4"/>
-          <rect x="300" y="159" width="112" height="6" rx="3" fill="#F1F5F9"/>
-          <rect x="300" y="172" width="104" height="5" rx="2.5" fill="#94A3B8"/>
-          <rect x="300" y="182" width="76" height="4" rx="2" fill="#68A9C9"/>
-          <!-- Bottom AI send / search bar -->
           <rect x="290" y="218" width="148" height="42" rx="8" fill="#26303A"/>
           <rect x="300" y="229" width="62" height="20" rx="5" fill="#B85A34"/>
           <rect x="368" y="229" width="60" height="20" rx="5" fill="#334155"/>

@@ -288,6 +288,52 @@ button {
   color: var(--accent);
 }
 
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sync-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  flex-shrink: 0;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.sync-btn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+.sync-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.sync-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sync-btn.is-spinning svg {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .reorder-toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -936,18 +982,18 @@ button {
   }
 
   .primary-tabs {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     min-width: 0;
     padding: 3px;
-    gap: 3px;
+    gap: 2px;
   }
 
   .primary-tab {
-    flex: 1;
+    flex: 0 1 auto;
     justify-content: center;
-    padding: 0 7px;
+    padding: 0 8px;
     height: 32px;
-    font-size: 0.77rem;
+    font-size: 0.75rem;
     gap: 4px;
   }
 
@@ -956,10 +1002,19 @@ button {
     padding: 0 5px;
   }
 
+  .top-bar-actions {
+    gap: 5px;
+  }
+
+  .sync-btn {
+    width: 34px;
+    height: 38px;
+  }
+
   .reorder-toggle-btn {
     height: 38px;
-    padding: 0 9px;
-    font-size: 0.76rem;
+    padding: 0 8px;
+    font-size: 0.74rem;
     gap: 4px;
   }
 
