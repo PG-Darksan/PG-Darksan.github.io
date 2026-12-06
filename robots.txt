@@ -24,7 +24,6 @@ Sitemap: https://pg-darksan.github.io/electrical-engineering/sitemap.xml
 Sitemap: https://pg-darksan.github.io/English-words/sitemap.xml
 Sitemap: https://pg-darksan.github.io/famous-artists/sitemap.xml
 Sitemap: https://pg-darksan.github.io/fisheries-science/sitemap.xml
-Sitemap: https://pg-darksan.github.io/gunpla-recognition-report/sitemap.xml
 Sitemap: https://pg-darksan.github.io/igo/sitemap.xml
 Sitemap: https://pg-darksan.github.io/japan-campus-map/sitemap.xml
 Sitemap: https://pg-darksan.github.io/japan-political-parties/sitemap.xml
