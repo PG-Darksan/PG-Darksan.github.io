@@ -136,7 +136,7 @@
       }
       showToast(`コピーしました：${title}`);
     } catch {
-      showToast("コピーに失敗しました");
+      showToast("コピー失敗");
     }
   }
 
@@ -193,7 +193,7 @@
       createdAt: raw.createdAt || "",
       swatch: raw.swatch || palette.accent,
       summary: raw.summary || `${raw.title || raw.repoName}（GitHub Pages 公開サイト）`,
-      details: raw.details || raw.summary || `${raw.title || raw.repoName} の公開ページです。`,
+      details: raw.details || raw.summary || `${raw.title || raw.repoName} の公開ページ`,
       metrics: Array.isArray(raw.metrics) && raw.metrics.length > 0 ? raw.metrics : ["自動取得", "GitHub Pages"],
       features:
         Array.isArray(raw.features) && raw.features.length > 0
@@ -333,7 +333,7 @@
     const desc =
       (htmlMeta && htmlMeta.description) ||
       (repo.description || "").trim() ||
-      `${parsed.title} の公開ページです。`;
+      `${parsed.title} の公開ページ`;
     const shortSummary = desc.length > 72 ? `${desc.slice(0, 71)}…` : desc;
 
     const palette = AUTO_PALETTES[hashString(repo.name) % AUTO_PALETTES.length];
