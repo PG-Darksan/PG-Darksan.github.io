@@ -23,7 +23,7 @@ Darksan（[@PG-Darksan](https://github.com/PG-Darksan)）が制作・公開し�
 | 4 | ふるさと図鑑 | https://furusato.hisator-notebook.com/ |
 | 5 | トリビアラボ | https://trivia.hisator-notebook.com/ |
 | 6 | 出会いレーダー | https://matching.hisator-notebook.com/ |
-| 7 | ボランティアレーダー | https://pg-darksan.github.io/volunteer/ |
+| 7 | ボランティアレーダー | https://volunteer.hisator-notebook.com/ |
 | 8 | 神話と聖書の書庫 | https://myth-bible.hisator-notebook.com/ |
 | 9 | 企業歴史図鑑 | https://pg-darksan.github.io/company-history/ |
 | 10 | 違い図鑑 | https://pg-darksan.github.io/chigai-zukan/ |
