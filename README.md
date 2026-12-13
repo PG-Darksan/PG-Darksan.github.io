@@ -25,13 +25,13 @@ Darksan（[@PG-Darksan](https://github.com/PG-Darksan)）が制作・公開し�
 | 6 | 出会いレーダー | https://matching.hisator-notebook.com/ |
 | 7 | ボランティアレーダー | https://volunteer.hisator-notebook.com/ |
 | 8 | 神話と聖書の書庫 | https://myth-bible.hisator-notebook.com/ |
-| 9 | 企業歴史図鑑 | https://pg-darksan.github.io/company-history/ |
-| 10 | 違い図鑑 | https://pg-darksan.github.io/chigai-zukan/ |
-| 11 | 適性検査ラボ | https://pg-darksan.github.io/aptitude-test-prep/ |
-| 12 | AI Coding CLI リファレンス | https://pg-darksan.github.io/ai-coding-cli-guide/ |
-| 13 | Trade Atlas | https://pg-darksan.github.io/trade-guide/ |
-| 14 | SNS Signup Hub | https://pg-darksan.github.io/sns-signup-hub/ |
-| 15 | 周辺企業マップ | https://pg-darksan.github.io/nearby-companies/ |
+| 9 | 企業歴史図鑑 | https://company-history.hisator-notebook.com/ |
+| 10 | 違い図鑑 | https://chigai-zukan.hisator-notebook.com/ |
+| 11 | 適性検査ラボ | https://aptitude-test-prep.hisator-notebook.com/ |
+| 12 | AI Coding CLI リファレンス | https://ai-coding-cli-guide.hisator-notebook.com/ |
+| 13 | Trade Atlas | https://trade-guide.hisator-notebook.com/ |
+| 14 | SNS Signup Hub | https://sns-signup-hub.hisator-notebook.com/ |
+| 15 | 周辺企業マップ | https://nearby-companies.hisator-notebook.com/ |
 | 16 | 具志アンデルソン飛雄馬 公式 | https://jinken-gushi.com/ |
 
 ## ブラウザ拡張機能（3件）
