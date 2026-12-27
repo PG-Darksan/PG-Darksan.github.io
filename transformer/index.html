@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Transformerを数式で読む｜約9分の解説動画</title>
-<meta name="description" content="Transformerの数式を、「猫が鳴く」という例文で一つずつ計算していく解説動画。Attentionの式、√dで割る理由、マルチヘッド、位置符号化、残差接続、損失と勾配まで。">
+<title>AIモデルのしくみを、数式と図で読む｜解説動画</title>
+<meta name="description" content="MLP・CNN・RNN・Transformer・SSM・GNNの違い、Transformerの数式、ViTやSigLIPなど画像モデルの内部構造を、三本の動画と表で解説。">
 <link rel="canonical" href="https://pg-darksan.github.io/transformer/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" content="#fbfcfe">
-<meta property="og:type" content="video.other">
-<meta property="og:title" content="Transformerを数式で読む">
-<meta property="og:description" content="入力から注意機構、出力と学習まで。数式を一つずつ計算していく、約9分の解説動画。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AIモデルのしくみを、数式と図で読む">
+<meta property="og:description" content="MLP・CNN・RNN・Transformer・SSM・GNNの違い、Transformerの数式、ViTやSigLIPなど画像モデルの内部構造を、三本の動画と表で解説。">
 <meta property="og:url" content="https://pg-darksan.github.io/transformer/">
 <meta property="og:image" content="https://pg-darksan.github.io/transformer/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,14 +20,38 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "VideoObject",
-  "name": "Transformerを数式で読む",
-  "description": "Transformerの数式を、入力から注意機構、出力と学習まで一つずつ計算していく解説動画。",
-  "thumbnailUrl": "https://pg-darksan.github.io/transformer/poster.jpg",
-  "contentUrl": "https://pg-darksan.github.io/transformer/transformer.mp4",
-  "uploadDate": "2026-12-27T20:00:00+09:00",
-  "duration": "PT9M13S",
-  "inLanguage": "ja"
+  "@graph": [
+    {
+      "@type": "VideoObject",
+      "name": "モデルの種類と組み立て方",
+      "description": "MLP、CNN、RNN、Transformer、SSM、GNNの違いと、encoder・decoderという組み立て方を、二つの軸で整理する解説動画。",
+      "thumbnailUrl": "https://pg-darksan.github.io/transformer/poster-types.jpg",
+      "contentUrl": "https://pg-darksan.github.io/transformer/types.mp4",
+      "uploadDate": "2026-12-27T22:30:00+09:00",
+      "duration": "PT7M22S",
+      "inLanguage": "ja"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Transformerを数式で読む",
+      "description": "Transformerの数式を、入力から注意機構、出力と学習まで一つずつ計算していく解説動画。",
+      "thumbnailUrl": "https://pg-darksan.github.io/transformer/poster.jpg",
+      "contentUrl": "https://pg-darksan.github.io/transformer/transformer.mp4",
+      "uploadDate": "2026-12-27T20:00:00+09:00",
+      "duration": "PT9M13S",
+      "inLanguage": "ja"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "画像モデルの中身を見比べる",
+      "description": "ViT、CLIP、SigLIP、SigLIP 2、DINOv2、DINOv3、Swin、SAMの内部構造を見比べる解説動画。",
+      "thumbnailUrl": "https://pg-darksan.github.io/transformer/poster-models.jpg",
+      "contentUrl": "https://pg-darksan.github.io/transformer/models.mp4",
+      "uploadDate": "2026-12-27T22:30:00+09:00",
+      "duration": "PT9M12S",
+      "inLanguage": "ja"
+    }
+  ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,14 +78,15 @@ a { color: var(--link); text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
 
-.sheet {
+.top, .sheet {
   background-color: var(--paper);
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: var(--cell) var(--cell);
   background-position: center top;
   border-bottom: 1px solid var(--rule);
-  padding: 40px 0 56px;
 }
+.top { padding: 40px 0 48px; border-bottom: 0; }
+.sheet { padding: 48px 0 56px; border-top: 1px solid var(--rule); }
 h1 { margin: 0; font: 600 clamp(1.7rem, 5.6vw, 3.4rem)/1.3 var(--hand); }
 .lead { margin: 8px 0 28px; max-width: 38em; }
 
@@ -70,7 +95,14 @@ video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--pap
 .under p { margin: 0; }
 
 .formula { margin-top: 48px; }
-.formula h2, .list h2 { margin: 0; font: 600 clamp(1.3rem, 3vw, 1.75rem)/1.4 var(--hand); }
+.sheet h2 { margin: 0; font: 600 clamp(1.55rem, 4.4vw, 2.5rem)/1.35 var(--hand); }
+.index { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.index a { display: block; height: 100%; color: inherit; text-decoration: none; background: #fff; border: 1px solid var(--ink); }
+.index img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--ink); }
+.index span { display: block; padding: 0 16px 14px; line-height: 1.7; }
+.index b { display: block; padding: 12px 16px 2px; font-weight: 700; line-height: 1.5; }
+.index a:hover b { text-decoration: underline; text-underline-offset: .25em; }
+.formula h3, .list h3, .notes h3 { margin: 0; font: 600 clamp(1.3rem, 3vw, 1.75rem)/1.4 var(--hand); }
 .formula > p { margin: 4px 0 24px; }
 .eq { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 14px; }
 .eq > img { width: min(486px, 74vw); height: auto; }
@@ -88,6 +120,20 @@ video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--pap
 .steps .on span { color: var(--ink); }
 
 .list { padding: 56px 0 40px; }
+.notes { padding: 56px 0 0; }
+.notes p { max-width: 44em; margin: 6px 0 0; }
+.notes h3 + p { margin-top: 4px; }
+.notes .scroll + p { margin-top: 18px; }
+h1, h2, .index b { text-wrap: balance; word-break: auto-phrase; }
+.notes h3:not(:first-child) { margin-top: 44px; }
+.scroll { overflow-x: auto; margin: 18px 0 0; border: 1px solid var(--ink); }
+table { width: 100%; border-collapse: separate; border-spacing: 0; line-height: 1.55; }
+th, td { padding: 11px 14px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+tbody tr:last-child > * { border-bottom: 0; }
+thead th { background: var(--paper); border-bottom: 1px solid var(--ink); font-weight: 700; white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; background: #fff; }
+td + td, th + td, thead th + th { border-left: 1px solid var(--rule); }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .list > p { margin: 4px 0 20px; }
 .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
 .rows a { display: grid; grid-template-columns: 4.2rem 17rem 1fr; gap: 2px 20px; align-items: center; padding: 16px 12px; border-bottom: 1px solid var(--rule); color: inherit; text-decoration: none; }
@@ -105,7 +151,17 @@ footer p { margin: 0 0 6px; max-width: 60em; }
 
 @media (max-width: 760px) {
   :root { --cell: 28px; }
-  .sheet { padding: 28px 0 40px; }
+  .top { padding: 28px 0 32px; }
+  .sheet { padding: 32px 0 40px; }
+  .index { grid-template-columns: 1fr; gap: 14px; }
+  .index a { display: grid; grid-template-columns: 42% 1fr; grid-template-rows: auto 1fr; }
+  .index img { grid-row: 1 / 3; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .index b { padding: 10px 12px 0; }
+  .index span { padding: 0 12px 10px; font-size: .92rem; line-height: 1.6; }
+  .notes { padding-top: 40px; }
+  th, td { padding: 9px 11px; }
+  .scroll td { min-width: 9.5rem; }
+  .scroll tbody th, .scroll thead th:first-child { position: sticky; left: 0; border-right: 1px solid var(--rule); }
   .lead { margin-bottom: 20px; }
   .video-box { margin-inline: -20px; }
   video { border-inline: 0; }
@@ -122,13 +178,92 @@ footer p { margin: 0 0 6px; max-width: 60em; }
 </style>
 </head>
 <body>
+<header class="top">
+  <div class="wrap">
+    <h1>AIモデルのしくみを、数式と図で読む</h1>
+    <p class="lead">日本語の音声と字幕が付いた、三本の解説動画です。モデルの分類、Transformerの数式、公開されている画像モデルの中身を扱います。</p>
+    <ol class="index">
+      <li><a href="#types"><img src="poster-types.jpg" width="1280" height="720" alt=""><b>1. モデルの種類と組み立て方</b><span>約7分。RNNやCNN、Transformerの違いと、encoder・decoder</span></a></li>
+      <li><a href="#math"><img src="poster.jpg" width="1280" height="720" alt=""><b>2. Transformerを数式で読む</b><span>約9分。注意機構の式を、一つずつ計算する</span></a></li>
+      <li><a href="#models"><img src="poster-models.jpg" width="1280" height="720" alt=""><b>3. 画像モデルの中身を見比べる</b><span>約9分。ViT、CLIP、SigLIP、DINO、Swin、SAM</span></a></li>
+    </ol>
+  </div>
+</header>
 <main>
+<section id="types" data-video="types" aria-labelledby="h-types">
   <div class="sheet">
     <div class="wrap">
-      <h1>Transformerを数式で読む</h1>
-      <p class="lead">「猫が鳴く」という短い文を例に、入力から学習までの数式を順に計算していく動画です。長さは約9分で、日本語の音声と字幕が付いています。</p>
+      <h2 id="h-types">1. モデルの種類と組み立て方</h2>
+      <p class="lead">「RNN、CNN、Transformer」と「encoder-decoder」は、同じ並びの分類ではありません。部品の種類と、組み立て方という、二つの軸に分けて整理します。</p>
       <div class="video-box">
-        <video id="v" controls playsinline preload="metadata" poster="poster.jpg" src="transformer.mp4">
+        <video id="v-types" controls playsinline preload="none" poster="poster-types.jpg" src="types.mp4">
+          <a href="types.mp4">動画を開く</a>
+        </video>
+      </div>
+      <div class="under">
+        <p>再生中の章は、下の一覧に色が付きます。</p>
+        <p><a href="types.mp4" download="モデルの種類と組み立て方.mp4">動画をダウンロード（19 MB）</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="notes wrap">
+    <h3>部品の種類：情報をどう処理するか</h3>
+    <p>RNN、CNN、Transformerが代表的ですが、これで全部ではありません。最も基本的なMLP、グラフを扱うGNN、Mambaなどの状態空間モデル（SSM）もあります。</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="部品の種類の比較">
+        <table>
+          <thead><tr><th scope="col">部品</th><th scope="col">つなぎ方</th><th scope="col">計算の進め方</th><th scope="col">計算の量</th><th scope="col">主な使い道</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">MLP（全結合）</th><td>全部と全部</td><td>一度に</td><td>入力の数×出力の数</td><td>表のデータ、ほかのモデルの部品</td></tr>
+          <tr><th scope="row">CNN</th><td>近所だけを、同じ重みで</td><td>一度に</td><td>画素の数に比例</td><td>画像、音声</td></tr>
+          <tr><th scope="row">RNN（LSTMなど）</th><td>前の状態から次へ</td><td>一つずつ、順番に</td><td>長さに比例</td><td>文章、時系列</td></tr>
+          <tr><th scope="row">Transformer</th><td>全部の組を、内積で重み付け</td><td>一度に</td><td>長さの2乗</td><td>文章、画像、音声</td></tr>
+          <tr><th scope="row">SSM（Mambaなど）</th><td>前の状態から次へ。活性化関数を挟まない</td><td>学習はまとめて、文章を作る時は順番に</td><td>長さに比例</td><td>長い文章や信号</td></tr>
+          <tr><th scope="row">GNN</th><td>線でつながる相手</td><td>一度に</td><td>線の数に比例</td><td>分子、人のつながり</td></tr>
+          </tbody>
+        </table>
+      </div>
+    <h3>組み立て方：全体をどう構成するか</h3>
+    <p>encoderは入力を内部の表現に変換し、decoderはそこから出力を作ります。中身の部品はどれでもよいので、次のように組み合わせられます。</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="部品と組み立て方の組み合わせ">
+        <table>
+          <thead><tr><th scope="col">部品</th><th scope="col">encoderのみ</th><th scope="col">decoderのみ</th><th scope="col">encoder-decoder</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">RNN</th><td>LSTMでの文章分類</td><td>RNN言語モデル</td><td>初期の機械翻訳（seq2seq）</td></tr>
+          <tr><th scope="row">CNN</th><td>ResNet（画像分類）</td><td>DCGANの生成器</td><td>U-Net（領域分割）</td></tr>
+          <tr><th scope="row">Transformer</th><td>BERT</td><td>GPT</td><td>初代Transformer、T5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    <p>「画像はCNNで読み、説明文はRNNで書く」のように、encoderとdecoderで部品を変えることもできます。</p>
+    <h3>混同しやすい理由</h3>
+    <p>2017年の最初のTransformerは、翻訳用のencoder-decoderでした。そのため、部品の名前と組み立て方が一緒に覚えられやすかったのだと思われます。翌年には、片側だけを使うBERTとGPTが登場しました。今の文章生成AIの多くは、decoderだけの構成です。</p>
+  </div>
+  <div class="list wrap">
+    <h3>章と、出てくる式</h3>
+    <p>章を押すと、そこから再生します。</p>
+    <ol class="rows">
+      <li><a href="#types-t=0" data-t="0.08"><span class="time">0:00</span><span class="name">はじめに</span><span class="what">部品の種類と、組み立て方。二つの軸で整理する。</span></a></li>
+      <li><a href="#types-t=30" data-t="30.11"><span class="time">0:30</span><span class="name">1. MLP</span><span class="what"><span class="eqs"><img src="eq/k1.svg" width="205" height="33" alt="y = σ(xW + b)" loading="lazy"></span>全部の入力と全部の出力をつなぐ、最も基本的な部品。</span></a></li>
+      <li><a href="#types-t=68" data-t="68.11"><span class="time">1:08</span><span class="name">2. CNN</span><span class="what"><span class="eqs"><img src="eq/k2.svg" width="246" height="72" alt="y_ij は、w_ab と x_{i+a, j+b} の積の和" loading="lazy"></span>近所だけを、どの場所でも同じ重みで見る。</span></a></li>
+      <li><a href="#types-t=105" data-t="105.78"><span class="time">1:45</span><span class="name">3. RNN</span><span class="what"><span class="eqs"><img src="eq/k3.svg" width="375" height="32" alt="h_t = tanh(W h_{t-1} + U x_t + b)" loading="lazy"></span>前から順に読み、状態を更新する。遠い過去は薄れやすい。</span></a></li>
+      <li><a href="#types-t=145" data-t="145.75"><span class="time">2:25</span><span class="name">4. Transformer</span><span class="what"><span class="eqs"><img src="eq/k4.svg" width="240" height="107" alt="softmax(QKの転置 ÷ ルートd_k) V" loading="lazy"></span>全部の単語が、全部の単語を直接見る。計算の量は長さの2乗。</span></a></li>
+      <li><a href="#types-t=178" data-t="178.98"><span class="time">2:58</span><span class="name">5. SSM（Mamba）</span><span class="what"><span class="eqs"><img src="eq/k5a.svg" width="229" height="32" alt="h_t = A h_{t-1} + B x_t" loading="lazy"><img src="eq/k5b.svg" width="118" height="33" alt="y_t = C h_t" loading="lazy"></span>RNNに似た形で、活性化関数を挟まない。長さに比例する計算量で、並行して学習できる。</span></a></li>
+      <li><a href="#types-t=222" data-t="223.01"><span class="time">3:42</span><span class="name">6. GNN</span><span class="what"><span class="eqs"><img src="eq/k6.svg" width="326" height="72" alt="h_v&#x27; = φ(h_v, 隣の点の ψ(h_u) の和)" loading="lazy"></span>点と線のデータを扱い、線でつながる相手から情報を受け取る。</span></a></li>
+      <li><a href="#types-t=257" data-t="257.15"><span class="time">4:17</span><span class="name">7. 六つを並べる</span><span class="what">誰が誰の情報を受け取るかを、六つの表で見比べる。</span></a></li>
+      <li><a href="#types-t=299" data-t="299.78"><span class="time">4:59</span><span class="name">8. encoderとdecoder</span><span class="what">読む側と、書く側。Transformerでは、注意を向ける範囲の違いになる。</span></a></li>
+      <li><a href="#types-t=352" data-t="352.08"><span class="time">5:52</span><span class="name">9. 組み合わせと歴史</span><span class="what">ResNetやGPTなど、見慣れた名前を表に当てはめる。混同しやすい理由も。</span></a></li>
+      <li><a href="#types-t=412" data-t="413.01"><span class="time">6:52</span><span class="name">まとめ</span><span class="what">ViT、CLIP、SAMを、部品と組み立て方に分けてみる。</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section id="math" data-video="math" aria-labelledby="h-math">
+  <div class="sheet">
+    <div class="wrap">
+      <h2 id="h-math">2. Transformerを数式で読む</h2>
+      <p class="lead">「猫が鳴く」という短い文を例に、入力から学習までの数式を順に計算していきます。</p>
+      <div class="video-box">
+        <video id="v-math" controls playsinline preload="none" poster="poster.jpg" src="transformer.mp4">
           <a href="transformer.mp4">動画を開く</a>
         </video>
       </div>
@@ -136,9 +271,8 @@ footer p { margin: 0 0 6px; max-width: 60em; }
         <p>再生中の章は、下の一覧に色が付きます。</p>
         <p><a href="transformer.mp4" download="Transformerを数式で読む.mp4">動画をダウンロード（22 MB）</a></p>
       </div>
-
-      <section class="formula" aria-labelledby="f">
-        <h2 id="f">注意機構の式</h2>
+      <div class="formula">
+        <h3>注意機構の式</h3>
         <p>気になる部分を押すと、その説明から再生します。</p>
         <div class="eq">
           <img src="eq/lhs.svg" width="389" height="142" alt="Attention(Q, K, V) =">
@@ -156,86 +290,150 @@ footer p { margin: 0 0 6px; max-width: 60em; }
           <li><button type="button" data-part="3"><b>softmax</b>割合に直す<span>3:49 から</span></button></li>
           <li><button type="button" data-part="4"><b>V</b>中身を混ぜる<span>4:08 から</span></button></li>
         </ol>
-      </section>
+      </div>
     </div>
   </div>
-
-  <section class="list wrap" aria-labelledby="c">
-    <h2 id="c">章と、出てくる式</h2>
+  <div class="list wrap">
+    <h3>章と、出てくる式</h3>
     <p>章を押すと、そこから再生します。</p>
     <ol class="rows">
-      <li><a href="#t=0" data-t="0"><span class="time">0:00</span><span class="name">はじめに</span><span class="what">全体の流れと、中心になる注意機構の式。</span></a></li>
-      <li><a href="#t=27" data-t="27.5"><span class="time">0:27</span><span class="name">1. 入力を行列にする</span><span class="what"><img src="eq/1.svg" width="129" height="31" alt="X は n 行 d 列の行列">単語を埋め込み行列の行に置き換えて、縦に積む。画像なら単語の代わりに区画を使う。</span></a></li>
-      <li><a href="#t=72" data-t="72.9"><span class="time">1:12</span><span class="name">2. 三つの行列 Q、K、V を作る</span><span class="what"><span class="eqs"><img src="eq/2a.svg" width="134" height="35" alt="Q = X W_Q"><img src="eq/2b.svg" width="130" height="31" alt="K = X W_K"><img src="eq/2c.svg" width="134" height="31" alt="V = X W_V"></span>同じ入力から、質問・見出し・中身を作る。分けることで、単語の関係に向きが付く。</span></a></li>
-      <li><a href="#t=118" data-t="118.5"><span class="time">1:58</span><span class="name">3. 内積で点数を付ける</span><span class="what"><img src="eq/3.svg" width="300" height="40" alt="S = Q K の転置、S_ij = q_i・k_j">質問と見出しの向きが近いほど、点数が大きくなる。</span></a></li>
-      <li><a href="#t=165" data-t="165.8"><span class="time">2:45</span><span class="name">4. √dₖ で割る理由</span><span class="what"><img src="eq/4.svg" width="450" height="50" alt="q・k の分散は d_k、標準偏差はルート d_k">次元が増えると点数が広がり、softmaxが一か所に偏る。割って元の幅に戻す。</span></a></li>
-      <li><a href="#t=229" data-t="229.8"><span class="time">3:49</span><span class="name">5. 割合に直して、中身を混ぜる</span><span class="what"><img src="eq/5.svg" width="327" height="73" alt="z_i = a_ij v_j の j についての和、a_ij の和は 1">点数を合計1の割合に直し、その割合で中身を足す。4:35ごろに式が完成する。</span></a></li>
-      <li><a href="#t=294" data-t="294.4"><span class="time">4:54</span><span class="name">6. マルチヘッドとマスク</span><span class="what"><img src="eq/6.svg" width="531" height="36" alt="MultiHead(X) = [head_1 … head_h] W^O">同じ計算を何組も並行して行い、つなぐ。まだ出ていない単語は、点数を −∞ にして隠す。</span></a></li>
-      <li><a href="#t=352" data-t="352.1"><span class="time">5:52</span><span class="name">7. 位置を伝える</span><span class="what"><span class="eqs"><img src="eq/7a.svg" width="267" height="37" alt="P の偶数番目は sin(pos・ω_i)"><img src="eq/7b.svg" width="297" height="37" alt="奇数番目は cos(pos・ω_i)"></span>注意機構だけでは語順が分からないので、位置ごとに違うベクトルを足す。</span></a></li>
-      <li><a href="#t=402" data-t="402.9"><span class="time">6:42</span><span class="name">8. 残りの部品をつなぐ</span><span class="what"><span class="eqs"><img src="eq/8a.svg" width="387" height="30" alt="Z = X + MultiHead(LN(X))"><img src="eq/8b.svg" width="302" height="35" alt="X' = Z + FFN(LN(Z))"></span>残差接続、レイヤー正規化、フィードフォワード層を付けて、1ブロックにする。</span></a></li>
-      <li><a href="#t=464" data-t="464.2"><span class="time">7:44</span><span class="name">9. 出力と学習</span><span class="what"><img src="eq/9.svg" width="368" height="68" alt="損失 L = −log p_y、L を s で微分すると p − y">次の単語の確率を出し、正解との差を後ろから伝えて、全部の行列を直す。</span></a></li>
-      <li><a href="#t=517" data-t="517.9"><span class="time">8:37</span><span class="name">まとめ</span><span class="what">全体の式を、1枚で振り返る。</span></a></li>
+      <li><a href="#math-t=0" data-t="0"><span class="time">0:00</span><span class="name">はじめに</span><span class="what">全体の流れと、中心になる注意機構の式。</span></a></li>
+      <li><a href="#math-t=27" data-t="27.5"><span class="time">0:27</span><span class="name">1. 入力を行列にする</span><span class="what"><img loading="lazy" src="eq/1.svg" width="129" height="31" alt="X は n 行 d 列の行列">単語を埋め込み行列の行に置き換えて、縦に積む。画像なら単語の代わりに区画を使う。</span></a></li>
+      <li><a href="#math-t=72" data-t="72.9"><span class="time">1:12</span><span class="name">2. 三つの行列 Q、K、V を作る</span><span class="what"><span class="eqs"><img loading="lazy" src="eq/2a.svg" width="134" height="35" alt="Q = X W_Q"><img loading="lazy" src="eq/2b.svg" width="130" height="31" alt="K = X W_K"><img loading="lazy" src="eq/2c.svg" width="134" height="31" alt="V = X W_V"></span>同じ入力から、質問・見出し・中身を作る。分けることで、単語の関係に向きが付く。</span></a></li>
+      <li><a href="#math-t=118" data-t="118.5"><span class="time">1:58</span><span class="name">3. 内積で点数を付ける</span><span class="what"><img loading="lazy" src="eq/3.svg" width="300" height="40" alt="S = Q K の転置、S_ij = q_i・k_j">質問と見出しの向きが近いほど、点数が大きくなる。</span></a></li>
+      <li><a href="#math-t=165" data-t="165.8"><span class="time">2:45</span><span class="name">4. √dₖ で割る理由</span><span class="what"><img loading="lazy" src="eq/4.svg" width="450" height="50" alt="q・k の分散は d_k、標準偏差はルート d_k">次元が増えると点数が広がり、softmaxが一か所に偏る。割って元の幅に戻す。</span></a></li>
+      <li><a href="#math-t=229" data-t="229.8"><span class="time">3:49</span><span class="name">5. 割合に直して、中身を混ぜる</span><span class="what"><img loading="lazy" src="eq/5.svg" width="327" height="73" alt="z_i = a_ij v_j の j についての和、a_ij の和は 1">点数を合計1の割合に直し、その割合で中身を足す。4:35ごろに式が完成する。</span></a></li>
+      <li><a href="#math-t=294" data-t="294.4"><span class="time">4:54</span><span class="name">6. マルチヘッドとマスク</span><span class="what"><img loading="lazy" src="eq/6.svg" width="531" height="36" alt="MultiHead(X) = [head_1 … head_h] W^O">同じ計算を何組も並行して行い、つなぐ。まだ出ていない単語は、点数を −∞ にして隠す。</span></a></li>
+      <li><a href="#math-t=352" data-t="352.1"><span class="time">5:52</span><span class="name">7. 位置を伝える</span><span class="what"><span class="eqs"><img loading="lazy" src="eq/7a.svg" width="267" height="37" alt="P の偶数番目は sin(pos・ω_i)"><img loading="lazy" src="eq/7b.svg" width="297" height="37" alt="奇数番目は cos(pos・ω_i)"></span>注意機構だけでは語順が分からないので、位置ごとに違うベクトルを足す。</span></a></li>
+      <li><a href="#math-t=402" data-t="402.9"><span class="time">6:42</span><span class="name">8. 残りの部品をつなぐ</span><span class="what"><span class="eqs"><img loading="lazy" src="eq/8a.svg" width="387" height="30" alt="Z = X + MultiHead(LN(X))"><img loading="lazy" src="eq/8b.svg" width="302" height="35" alt="X' = Z + FFN(LN(Z))"></span>残差接続、レイヤー正規化、フィードフォワード層を付けて、1ブロックにする。</span></a></li>
+      <li><a href="#math-t=464" data-t="464.2"><span class="time">7:44</span><span class="name">9. 出力と学習</span><span class="what"><img loading="lazy" src="eq/9.svg" width="368" height="68" alt="損失 L = −log p_y、L を s で微分すると p − y">次の単語の確率を出し、正解との差を後ろから伝えて、全部の行列を直す。</span></a></li>
+      <li><a href="#math-t=517" data-t="517.9"><span class="time">8:37</span><span class="name">まとめ</span><span class="what">全体の式を、1枚で振り返る。</span></a></li>
     </ol>
-  </section>
+  </div>
+</section>
+
+<section id="models" data-video="models" aria-labelledby="h-models">
+  <div class="sheet">
+    <div class="wrap">
+      <h2 id="h-models">3. 画像モデルの中身を見比べる</h2>
+      <p class="lead">公開されている画像モデル八つを、画像の切り方、本体、まとめ方、学習の目標の四点で見比べます。</p>
+      <div class="video-box">
+        <video id="v-models" controls playsinline preload="none" poster="poster-models.jpg" src="models.mp4">
+          <a href="models.mp4">動画を開く</a>
+        </video>
+      </div>
+      <div class="under">
+        <p>再生中の章は、下の一覧に色が付きます。</p>
+        <p><a href="models.mp4" download="画像モデルの中身を見比べる.mp4">動画をダウンロード（26 MB）</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="notes wrap">
+    <h3>八つのモデルの違い</h3>
+    <p>本体はどれも、Transformerのブロックを重ねたものです。重みの数は、公開されている実装を組み立てて数えた値です。</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="画像モデル八つの比較">
+        <table>
+          <thead><tr><th scope="col">モデル</th><th scope="col">切り方</th><th scope="col">本体</th><th scope="col">まとめ方</th><th scope="col">学習の目標</th><th scope="col">画像側の重み</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">ViT-B/16</th><td>16画素四方</td><td>12層・768次元</td><td>CLS</td><td>1000種類の分類</td><td><span class="num">0.87億</span></td></tr>
+          <tr><th scope="row">CLIP L/14</th><td>14画素四方</td><td>24層・1024次元</td><td>CLS</td><td>画像と文の表を、行と列のsoftmaxで当てる</td><td><span class="num">3.0億</span></td></tr>
+          <tr><th scope="row">SigLIP So400m</th><td>14画素四方</td><td>27層・1152次元</td><td>学習した質問で集める</td><td>表を一マスずつ二択で当てる</td><td><span class="num">4.3億</span></td></tr>
+          <tr><th scope="row">SigLIP 2 So400m</th><td>14または16画素四方</td><td>27層・1152次元</td><td>学習した質問で集める</td><td>二択に加えて、文を書く課題と自己蒸留</td><td><span class="num">4.3億</span></td></tr>
+          <tr><th scope="row">DINOv2 g</th><td>14画素四方</td><td>40層・1536次元</td><td>CLSと、区画ごと</td><td>先生の答えに合わせる</td><td><span class="num">11.4億</span></td></tr>
+          <tr><th scope="row">DINOv3 7B</th><td>16画素四方</td><td>40層・4096次元</td><td>CLSと、区画ごと</td><td>先生の答えと、区画どうしの内積の表</td><td><span class="num">67.2億</span></td></tr>
+          <tr><th scope="row">Swin-T</th><td>4画素四方から、段々粗く</td><td>12層・96〜768次元</td><td>最後の区画の平均</td><td>1000種類の分類</td><td><span class="num">0.28億</span></td></tr>
+          <tr><th scope="row">SAM（ViT-H）</th><td>16画素四方</td><td>32層・1280次元</td><td>まとめず、全区画を使う</td><td>指定した物の輪郭と、自信の点数</td><td><span class="num">6.4億</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+  </div>
+  <div class="list wrap">
+    <h3>章と、出てくる式</h3>
+    <p>章を押すと、そこから再生します。</p>
+    <ol class="rows">
+      <li><a href="#models-t=0" data-t="0.08"><span class="time">0:00</span><span class="name">はじめに</span><span class="what">切り方、本体、まとめ方、学習の目標。見比べる四つの点。</span></a></li>
+      <li><a href="#models-t=27" data-t="28.01"><span class="time">0:27</span><span class="name">1. ViT</span><span class="what"><span class="eqs"><img src="eq/m1.svg" width="455" height="28" alt="224÷16=14、14×14+1=197" loading="lazy"></span>区画をベクトルに直し、CLSを足して12層に通す。重みの98%はブロックにある。</span></a></li>
+      <li><a href="#models-t=92" data-t="92.81"><span class="time">1:32</span><span class="name">2. CLIP</span><span class="what"><span class="eqs"><img src="eq/m2.svg" width="149" height="35" alt="s_ij = t x_i・y_j" loading="lazy"></span>画像と文の内積を表にして、行と列のsoftmaxで正しい組を当てる。</span></a></li>
+      <li><a href="#models-t=147" data-t="147.18"><span class="time">2:27</span><span class="name">3. SigLIP</span><span class="what"><span class="eqs"><img src="eq/m3.svg" width="444" height="87" alt="L = −1/N Σ log σ(z_ij (t x_i・y_j + b))" loading="lazy"></span>表を一マスずつ二択で採点する。CLSの代わりに、学習した質問で集める。</span></a></li>
+      <li><a href="#models-t=213" data-t="213.08"><span class="time">3:33</span><span class="name">4. SigLIP 2</span><span class="what">本体はそのままで、文を書く課題と自己蒸留を学習に足す。</span></a></li>
+      <li><a href="#models-t=261" data-t="261.48"><span class="time">4:21</span><span class="name">5. DINOv2</span><span class="what"><span class="eqs"><img src="eq/m5.svg" width="388" height="35" alt="先生の重み ← m×先生 + (1−m)×生徒" loading="lazy"></span>画像だけで学ぶ。先生は、生徒の重みの移動平均。</span></a></li>
+      <li><a href="#models-t=328" data-t="328.45"><span class="time">5:28</span><span class="name">6. DINOv3</span><span class="what"><span class="eqs"><img src="eq/m6.svg" width="336" height="45" alt="L_Gram = ‖X_S X_Sの転置 − X_G X_Gの転置‖²" loading="lazy"></span>67億個の重み。レジスター、RoPE、Gram anchoring。</span></a></li>
+      <li><a href="#models-t=387" data-t="387.71"><span class="time">6:27</span><span class="name">7. Swin</span><span class="what"><span class="eqs"><img src="eq/m7a.svg" width="233" height="33" alt="3136² = 9,834,496" loading="lazy"><img src="eq/m7b.svg" width="243" height="33" alt="64×49² = 153,664" loading="lazy"></span>窓の中だけで注意を計算し、次の層で窓をずらす。</span></a></li>
+      <li><a href="#models-t=447" data-t="447.18"><span class="time">7:27</span><span class="name">8. SAM</span><span class="what">点や枠で指定した物の輪郭を切り抜く。重みの99%は画像側。</span></a></li>
+      <li><a href="#models-t=508" data-t="508.65"><span class="time">8:28</span><span class="name">八つを並べる</span><span class="what">切り方からまとめ方まで、一つの表で見比べる。</span></a></li>
+      <li><a href="#models-t=543" data-t="543.91"><span class="time">9:03</span><span class="name">参考</span><span class="what">参考にした論文と実装。</span></a></li>
+    </ol>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
     <p>計算例の行列や点数は説明用の値で、実際のモデルのものではありません。</p>
-    <p>参考：<a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need（Vaswani et al., 2017）</a>、<a href="https://arxiv.org/abs/2010.11929">ViTの論文（Dosovitskiy et al., 2020）</a></p>
+    <p>参考にした論文：<a href="https://arxiv.org/abs/1706.03762">Transformer（2017）</a>、<a href="https://arxiv.org/abs/2010.11929">ViT（2020）</a>、<a href="https://arxiv.org/abs/2103.00020">CLIP（2021）</a>、<a href="https://arxiv.org/abs/2103.14030">Swin（2021）</a>、<a href="https://arxiv.org/abs/2303.15343">SigLIP（2023）</a>、<a href="https://arxiv.org/abs/2304.02643">SAM（2023）</a>、<a href="https://arxiv.org/abs/2304.07193">DINOv2（2023）</a>、<a href="https://arxiv.org/abs/2312.00752">Mamba（2023）</a>、<a href="https://arxiv.org/abs/2502.14786">SigLIP 2（2025）</a>、<a href="https://arxiv.org/abs/2508.10104">DINOv3（2025）</a></p>
+    <p>重みの数え方：Hugging Face Transformersとtimmの実装を使用</p>
     <p>音声は合成音声です。HTS Voice “Mei”、Copyright (c) 2009-2013 Nagoya Institute of Technology、<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
     <p><a href="../">Darksan Works</a></p>
   </div>
 </footer>
 <script>
 (function () {
-  var v = document.getElementById('v');
-  var rows = [].slice.call(document.querySelectorAll('.rows a'));
-  var parts = [].slice.call(document.querySelectorAll('[data-part]'));
+  var all = function (q, r) { return [].slice.call((r || document).querySelectorAll(q)); };
+  var parts = all('[data-part]');
   // 式の部分 → 説明が流れる範囲（秒）
   var span = { 1: [118.5, 165.7], 2: [165.8, 229.7], 3: [229.8, 248.2], 4: [248.3, 275.5] };
   var hover = null;
+  var sets = all('[data-video]').map(function (sec) {
+    var s = { id: sec.dataset.video, v: sec.querySelector('video'), rows: all('.rows a', sec) };
+    s.rows.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        history.replaceState(null, '', a.getAttribute('href'));
+        play(s, +a.dataset.t);
+      });
+    });
+    ['timeupdate', 'seeking', 'play', 'loadedmetadata'].forEach(function (n) { s.v.addEventListener(n, function () { paint(s); }); });
+    s.v.addEventListener('play', function () { sets.forEach(function (o) { if (o !== s) o.v.pause(); }); });
+    return s;
+  });
+  var math = sets.filter(function (s) { return s.id === 'math'; })[0];
 
-  function play(t) {
-    function go() { v.currentTime = t; }
-    if (v.readyState > 0) go(); else { v.addEventListener('loadedmetadata', go, { once: true }); v.load(); }
-    var p = v.play();
+  function seek(v, t) {
+    if (v.readyState > 0) v.currentTime = t;
+    else { v.addEventListener('loadedmetadata', function () { v.currentTime = t; }, { once: true }); v.preload = 'metadata'; v.load(); }
+  }
+  function play(s, t) {
+    seek(s.v, t);
+    var p = s.v.play();
     if (p && p.catch) p.catch(function () {});
-    var r = v.getBoundingClientRect();
+    var r = s.v.getBoundingClientRect();
     if (r.top < 0 || r.bottom > window.innerHeight) {
       var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      v.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+      s.v.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
     }
   }
-  function paint() {
-    var t = v.currentTime, started = t > 0 || !v.paused, now = null;
-    rows.forEach(function (a) { if (started && t >= +a.dataset.t - 0.05) now = a; });
-    rows.forEach(function (a) { if (a === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-    parts.forEach(function (b) {
-      var k = b.dataset.part, s = span[k];
-      b.classList.toggle('on', hover ? hover === k : started && t >= s[0] - 0.05 && t < s[1]);
+  function paint(s) {
+    var t = s.v.currentTime, started = t > 0 || !s.v.paused, now = null;
+    s.rows.forEach(function (a) { if (started && t >= +a.dataset.t - 0.1) now = a; });
+    s.rows.forEach(function (a) { if (a === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (s === math) parts.forEach(function (b) {
+      var k = b.dataset.part, r = span[k];
+      b.classList.toggle('on', hover ? hover === k : started && t >= r[0] - 0.05 && t < r[1]);
     });
   }
-  rows.forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault();
-      history.replaceState(null, '', a.getAttribute('href'));
-      play(+a.dataset.t);
-    });
-  });
   parts.forEach(function (b) {
-    b.addEventListener('click', function () { hover = null; play(span[b.dataset.part][0]); });
-    b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = b.dataset.part; paint(); } });
-    b.addEventListener('pointerleave', function () { hover = null; paint(); });
+    b.addEventListener('click', function () { hover = null; play(math, span[b.dataset.part][0]); });
+    b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = b.dataset.part; paint(math); } });
+    b.addEventListener('pointerleave', function () { hover = null; paint(math); });
   });
-  ['timeupdate', 'seeking', 'play', 'loadedmetadata'].forEach(function (n) { v.addEventListener(n, paint); });
 
-  // 章へのリンク（#t=秒）で開いた時は、その位置から始める
-  var m = /^#t=(\d+(?:\.\d+)?)$/.exec(location.hash);
-  if (m && +m[1] > 0) {
-    var at = +m[1], near = rows.filter(function (a) { return Math.floor(+a.dataset.t) === Math.floor(at); })[0];
-    var seek = function () { v.currentTime = near ? +near.dataset.t : at; };
-    if (v.readyState > 0) seek(); else v.addEventListener('loadedmetadata', seek, { once: true });
+  // 章へのリンク（#models-t=秒）で開いた時は、その動画のその位置から始める。#t=秒 は以前のリンクで、数式の動画を指す
+  var m = /^#(?:(types|math|models)-)?t=(\d+)$/.exec(location.hash);
+  if (m) {
+    var s = sets.filter(function (x) { return x.id === (m[1] || 'math'); })[0], at = +m[2];
+    var near = s.rows.filter(function (a) { return Math.floor(+a.dataset.t) === at; })[0];
+    if (at > 0) seek(s.v, near ? +near.dataset.t : at);
+    s.v.scrollIntoView({ block: 'start' });
   }
 })();
 </script>
