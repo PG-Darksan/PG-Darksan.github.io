@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformerを数式で読む｜約9分の解説動画</title>
+<meta name="description" content="Transformerの数式を、「猫が鳴く」という例文で一つずつ計算していく解説動画。Attentionの式、√dで割る理由、マルチヘッド、位置符号化、残差接続、損失と勾配まで。">
+<link rel="canonical" href="https://pg-darksan.github.io/transformer/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#fbfcfe">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Transformerを数式で読む">
+<meta property="og:description" content="入力から注意機構、出力と学習まで。数式を一つずつ計算していく、約9分の解説動画。">
+<meta property="og:url" content="https://pg-darksan.github.io/transformer/">
+<meta property="og:image" content="https://pg-darksan.github.io/transformer/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Transformerを数式で読む",
+  "description": "Transformerの数式を、入力から注意機構、出力と学習まで一つずつ計算していく解説動画。",
+  "thumbnailUrl": "https://pg-darksan.github.io/transformer/poster.jpg",
+  "contentUrl": "https://pg-darksan.github.io/transformer/transformer.mp4",
+  "uploadDate": "2026-12-27T20:00:00+09:00",
+  "duration": "PT9M13S",
+  "inLanguage": "ja"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root {
+  --paper: #fbfcfe;
+  --grid: #e6ecf4;
+  --rule: #c9d4e2;
+  --ink: #15213b;
+  --soft: #55627c;
+  --mark: #ffe083;
+  --link: #1f55d6;
+  --cell: 40px;
+  --hand: "Klee One", "Hiragino Maru Gothic ProN", "Yu Kyokasho", serif;
+  --body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1rem/1.8 var(--body); }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+.sheet {
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  background-position: center top;
+  border-bottom: 1px solid var(--rule);
+  padding: 40px 0 56px;
+}
+h1 { margin: 0; font: 600 clamp(1.7rem, 5.6vw, 3.4rem)/1.3 var(--hand); }
+.lead { margin: 8px 0 28px; max-width: 38em; }
+
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--paper); border: 1px solid var(--ink); }
+.under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin: 10px 0 0; font-size: .95rem; }
+.under p { margin: 0; }
+
+.formula { margin-top: 48px; }
+.formula h2, .list h2 { margin: 0; font: 600 clamp(1.3rem, 3vw, 1.75rem)/1.4 var(--hand); }
+.formula > p { margin: 4px 0 24px; }
+.eq { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 14px; }
+.eq > img { width: min(486px, 74vw); height: auto; }
+.parts { position: relative; width: min(400px, 82vw); }
+.parts img { position: relative; display: block; width: 100%; height: auto; pointer-events: none; }
+.parts button { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; transition: background-color .15s; }
+.parts button.on { background: var(--mark); }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 28px 0 0; padding: 0; list-style: none; border: 1px solid var(--ink); background: #fff; }
+.steps li + li { border-left: 1px solid var(--rule); }
+.steps button { width: 100%; height: 100%; padding: 14px 16px; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color .15s; }
+.steps button.on { background: var(--mark); }
+.steps b { display: block; font-weight: 700; }
+.steps span { display: block; color: var(--soft); font-size: .95rem; font-variant-numeric: tabular-nums; }
+.steps .on span { color: var(--ink); }
+
+.list { padding: 56px 0 40px; }
+.list > p { margin: 4px 0 20px; }
+.rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.rows a { display: grid; grid-template-columns: 4.2rem 17rem 1fr; gap: 2px 20px; align-items: center; padding: 16px 12px; border-bottom: 1px solid var(--rule); color: inherit; text-decoration: none; }
+.rows a:hover .name { text-decoration: underline; text-underline-offset: .25em; }
+.rows a[aria-current] { background: var(--mark); }
+.time { font-variant-numeric: tabular-nums; color: var(--soft); }
+a[aria-current] .time { color: var(--ink); }
+.name { font-weight: 700; line-height: 1.5; }
+.what img { display: block; max-width: 100%; height: auto; margin: 2px 0 8px; }
+.eqs { display: flex; flex-wrap: wrap; gap: 0 28px; align-items: center; }
+.what { min-width: 0; line-height: 1.7; }
+
+footer { border-top: 1px solid var(--rule); padding: 24px 0 48px; font-size: .92rem; color: var(--soft); }
+footer p { margin: 0 0 6px; max-width: 60em; }
+
+@media (max-width: 760px) {
+  :root { --cell: 28px; }
+  .sheet { padding: 28px 0 40px; }
+  .lead { margin-bottom: 20px; }
+  .video-box { margin-inline: -20px; }
+  video { border-inline: 0; }
+  .formula { margin-top: 36px; }
+  .eq > img { height: 62px; object-fit: cover; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .steps li:nth-child(3) { border-left: 0; }
+  .steps li:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .list { padding-top: 40px; }
+  .rows a { grid-template-columns: 3.4rem 1fr; align-items: baseline; padding: 14px 4px; gap: 4px 10px; }
+  .what { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="sheet">
+    <div class="wrap">
+      <h1>Transformerを数式で読む</h1>
+      <p class="lead">「猫が鳴く」という短い文を例に、入力から学習までの数式を順に計算していく動画です。長さは約9分で、日本語の音声と字幕が付いています。</p>
+      <div class="video-box">
+        <video id="v" controls playsinline preload="metadata" poster="poster.jpg" src="transformer.mp4">
+          <a href="transformer.mp4">動画を開く</a>
+        </video>
+      </div>
+      <div class="under">
+        <p>再生中の章は、下の一覧に色が付きます。</p>
+        <p><a href="transformer.mp4" download="Transformerを数式で読む.mp4">動画をダウンロード（22 MB）</a></p>
+      </div>
+
+      <section class="formula" aria-labelledby="f">
+        <h2 id="f">注意機構の式</h2>
+        <p>気になる部分を押すと、その説明から再生します。</p>
+        <div class="eq">
+          <img src="eq/lhs.svg" width="389" height="142" alt="Attention(Q, K, V) =">
+          <div class="parts">
+            <button type="button" data-part="1" tabindex="-1" aria-hidden="true" style="left:54.61%;top:11.68%;width:24.48%;height:32.21%"></button>
+            <button type="button" data-part="2" tabindex="-1" aria-hidden="true" style="left:57.71%;top:55.04%;width:19.87%;height:44.9%"></button>
+            <button type="button" data-part="3" tabindex="-1" aria-hidden="true" style="left:-.24%;top:34.51%;width:46.66%;height:24.6%"></button>
+            <button type="button" data-part="4" tabindex="-1" aria-hidden="true" style="left:90.06%;top:35.4%;width:10.17%;height:23.36%"></button>
+            <img src="eq/rhs.svg" width="320" height="142" alt="softmax( Q K の転置 ÷ ルート d_k ) V">
+          </div>
+        </div>
+        <ol class="steps">
+          <li><button type="button" data-part="1"><b>QKᵀ</b>点数を付ける<span>1:58 から</span></button></li>
+          <li><button type="button" data-part="2"><b>√dₖ</b>縮める<span>2:45 から</span></button></li>
+          <li><button type="button" data-part="3"><b>softmax</b>割合に直す<span>3:49 から</span></button></li>
+          <li><button type="button" data-part="4"><b>V</b>中身を混ぜる<span>4:08 から</span></button></li>
+        </ol>
+      </section>
+    </div>
+  </div>
+
+  <section class="list wrap" aria-labelledby="c">
+    <h2 id="c">章と、出てくる式</h2>
+    <p>章を押すと、そこから再生します。</p>
+    <ol class="rows">
+      <li><a href="#t=0" data-t="0"><span class="time">0:00</span><span class="name">はじめに</span><span class="what">全体の流れと、中心になる注意機構の式。</span></a></li>
+      <li><a href="#t=27" data-t="27.5"><span class="time">0:27</span><span class="name">1. 入力を行列にする</span><span class="what"><img src="eq/1.svg" width="129" height="31" alt="X は n 行 d 列の行列">単語を埋め込み行列の行に置き換えて、縦に積む。画像なら単語の代わりに区画を使う。</span></a></li>
+      <li><a href="#t=72" data-t="72.9"><span class="time">1:12</span><span class="name">2. 三つの行列 Q、K、V を作る</span><span class="what"><span class="eqs"><img src="eq/2a.svg" width="134" height="35" alt="Q = X W_Q"><img src="eq/2b.svg" width="130" height="31" alt="K = X W_K"><img src="eq/2c.svg" width="134" height="31" alt="V = X W_V"></span>同じ入力から、質問・見出し・中身を作る。分けることで、単語の関係に向きが付く。</span></a></li>
+      <li><a href="#t=118" data-t="118.5"><span class="time">1:58</span><span class="name">3. 内積で点数を付ける</span><span class="what"><img src="eq/3.svg" width="300" height="40" alt="S = Q K の転置、S_ij = q_i・k_j">質問と見出しの向きが近いほど、点数が大きくなる。</span></a></li>
+      <li><a href="#t=165" data-t="165.8"><span class="time">2:45</span><span class="name">4. √dₖ で割る理由</span><span class="what"><img src="eq/4.svg" width="450" height="50" alt="q・k の分散は d_k、標準偏差はルート d_k">次元が増えると点数が広がり、softmaxが一か所に偏る。割って元の幅に戻す。</span></a></li>
+      <li><a href="#t=229" data-t="229.8"><span class="time">3:49</span><span class="name">5. 割合に直して、中身を混ぜる</span><span class="what"><img src="eq/5.svg" width="327" height="73" alt="z_i = a_ij v_j の j についての和、a_ij の和は 1">点数を合計1の割合に直し、その割合で中身を足す。4:35ごろに式が完成する。</span></a></li>
+      <li><a href="#t=294" data-t="294.4"><span class="time">4:54</span><span class="name">6. マルチヘッドとマスク</span><span class="what"><img src="eq/6.svg" width="531" height="36" alt="MultiHead(X) = [head_1 … head_h] W^O">同じ計算を何組も並行して行い、つなぐ。まだ出ていない単語は、点数を −∞ にして隠す。</span></a></li>
+      <li><a href="#t=352" data-t="352.1"><span class="time">5:52</span><span class="name">7. 位置を伝える</span><span class="what"><span class="eqs"><img src="eq/7a.svg" width="267" height="37" alt="P の偶数番目は sin(pos・ω_i)"><img src="eq/7b.svg" width="297" height="37" alt="奇数番目は cos(pos・ω_i)"></span>注意機構だけでは語順が分からないので、位置ごとに違うベクトルを足す。</span></a></li>
+      <li><a href="#t=402" data-t="402.9"><span class="time">6:42</span><span class="name">8. 残りの部品をつなぐ</span><span class="what"><span class="eqs"><img src="eq/8a.svg" width="387" height="30" alt="Z = X + MultiHead(LN(X))"><img src="eq/8b.svg" width="302" height="35" alt="X' = Z + FFN(LN(Z))"></span>残差接続、レイヤー正規化、フィードフォワード層を付けて、1ブロックにする。</span></a></li>
+      <li><a href="#t=464" data-t="464.2"><span class="time">7:44</span><span class="name">9. 出力と学習</span><span class="what"><img src="eq/9.svg" width="368" height="68" alt="損失 L = −log p_y、L を s で微分すると p − y">次の単語の確率を出し、正解との差を後ろから伝えて、全部の行列を直す。</span></a></li>
+      <li><a href="#t=517" data-t="517.9"><span class="time">8:37</span><span class="name">まとめ</span><span class="what">全体の式を、1枚で振り返る。</span></a></li>
+    </ol>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>計算例の行列や点数は説明用の値で、実際のモデルのものではありません。</p>
+    <p>参考：<a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need（Vaswani et al., 2017）</a>、<a href="https://arxiv.org/abs/2010.11929">ViTの論文（Dosovitskiy et al., 2020）</a></p>
+    <p>音声は合成音声です。HTS Voice “Mei”、Copyright (c) 2009-2013 Nagoya Institute of Technology、<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+    <p><a href="../">Darksan Works</a></p>
+  </div>
+</footer>
+<script>
+(function () {
+  var v = document.getElementById('v');
+  var rows = [].slice.call(document.querySelectorAll('.rows a'));
+  var parts = [].slice.call(document.querySelectorAll('[data-part]'));
+  // 式の部分 → 説明が流れる範囲（秒）
+  var span = { 1: [118.5, 165.7], 2: [165.8, 229.7], 3: [229.8, 248.2], 4: [248.3, 275.5] };
+  var hover = null;
+
+  function play(t) {
+    function go() { v.currentTime = t; }
+    if (v.readyState > 0) go(); else { v.addEventListener('loadedmetadata', go, { once: true }); v.load(); }
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+    var r = v.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) {
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      v.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+    }
+  }
+  function paint() {
+    var t = v.currentTime, started = t > 0 || !v.paused, now = null;
+    rows.forEach(function (a) { if (started && t >= +a.dataset.t - 0.05) now = a; });
+    rows.forEach(function (a) { if (a === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    parts.forEach(function (b) {
+      var k = b.dataset.part, s = span[k];
+      b.classList.toggle('on', hover ? hover === k : started && t >= s[0] - 0.05 && t < s[1]);
+    });
+  }
+  rows.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      history.replaceState(null, '', a.getAttribute('href'));
+      play(+a.dataset.t);
+    });
+  });
+  parts.forEach(function (b) {
+    b.addEventListener('click', function () { hover = null; play(span[b.dataset.part][0]); });
+    b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = b.dataset.part; paint(); } });
+    b.addEventListener('pointerleave', function () { hover = null; paint(); });
+  });
+  ['timeupdate', 'seeking', 'play', 'loadedmetadata'].forEach(function (n) { v.addEventListener(n, paint); });
+
+  // 章へのリンク（#t=秒）で開いた時は、その位置から始める
+  var m = /^#t=(\d+(?:\.\d+)?)$/.exec(location.hash);
+  if (m && +m[1] > 0) {
+    var at = +m[1], near = rows.filter(function (a) { return Math.floor(+a.dataset.t) === Math.floor(at); })[0];
+    var seek = function () { v.currentTime = near ? +near.dataset.t : at; };
+    if (v.readyState > 0) seek(); else v.addEventListener('loadedmetadata', seek, { once: true });
+  }
+})();
+</script>
+</body>
+</html>
