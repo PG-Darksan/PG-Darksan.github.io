@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微分方程式の意味と解き方｜解説動画</title>
+<meta name="description" content="冷めていくコーヒーを例に、微分方程式の意味を図で確かめ、変数分離、積分因子、特性方程式、数値解法、偏微分方程式の解き方を順に見る、9分の解説動画。">
+<link rel="canonical" href="https://pg-darksan.github.io/ode/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#fbfcfe">
+<meta property="og:type" content="website">
+<meta property="og:title" content="微分方程式の意味と解き方">
+<meta property="og:description" content="冷めていくコーヒーを例に、微分方程式の意味を図で確かめ、変数分離、積分因子、特性方程式、数値解法、偏微分方程式の解き方を順に見る、9分の解説動画。">
+<meta property="og:url" content="https://pg-darksan.github.io/ode/">
+<meta property="og:image" content="https://pg-darksan.github.io/ode/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "微分方程式の意味と解き方",
+ "description": "冷めていくコーヒーを例に、微分方程式の意味を図で確かめ、変数分離、積分因子、特性方程式、数値解法、偏微分方程式の解き方を順に見る、9分の解説動画。",
+ "thumbnailUrl": "https://pg-darksan.github.io/ode/poster.jpg",
+ "contentUrl": "https://pg-darksan.github.io/ode/ode.mp4",
+ "uploadDate": "2026-12-30T23:52:00+09:00",
+ "duration": "PT9M0S",
+ "inLanguage": "ja",
+ "hasPart": [
+  {
+   "@type": "Clip",
+   "name": "はじめに",
+   "startOffset": 0,
+   "endOffset": 32,
+   "url": "https://pg-darksan.github.io/ode/#t=0"
+  },
+  {
+   "@type": "Clip",
+   "name": "微分方程式は何を表すか",
+   "startOffset": 32,
+   "endOffset": 80,
+   "url": "https://pg-darksan.github.io/ode/#t=32"
+  },
+  {
+   "@type": "Clip",
+   "name": "傾きの地図で、解の形を見る",
+   "startOffset": 80,
+   "endOffset": 126,
+   "url": "https://pg-darksan.github.io/ode/#t=80"
+  },
+  {
+   "@type": "Clip",
+   "name": "種類を見分ける",
+   "startOffset": 126,
+   "endOffset": 173,
+   "url": "https://pg-darksan.github.io/ode/#t=126"
+  },
+  {
+   "@type": "Clip",
+   "name": "変数分離",
+   "startOffset": 173,
+   "endOffset": 233,
+   "url": "https://pg-darksan.github.io/ode/#t=173"
+  },
+  {
+   "@type": "Clip",
+   "name": "積分因子",
+   "startOffset": 233,
+   "endOffset": 280,
+   "url": "https://pg-darksan.github.io/ode/#t=233"
+  },
+  {
+   "@type": "Clip",
+   "name": "特性方程式",
+   "startOffset": 280,
+   "endOffset": 345,
+   "url": "https://pg-darksan.github.io/ode/#t=280"
+  },
+  {
+   "@type": "Clip",
+   "name": "外から揺らす：共振",
+   "startOffset": 345,
+   "endOffset": 391,
+   "url": "https://pg-darksan.github.io/ode/#t=345"
+  },
+  {
+   "@type": "Clip",
+   "name": "数値解法",
+   "startOffset": 391,
+   "endOffset": 454,
+   "url": "https://pg-darksan.github.io/ode/#t=391"
+  },
+  {
+   "@type": "Clip",
+   "name": "偏微分方程式：熱の広がり",
+   "startOffset": 454,
+   "endOffset": 510,
+   "url": "https://pg-darksan.github.io/ode/#t=454"
+  },
+  {
+   "@type": "Clip",
+   "name": "まとめ",
+   "startOffset": 510,
+   "endOffset": 540,
+   "url": "https://pg-darksan.github.io/ode/#t=510"
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root {
+  --paper: #fbfcfe;
+  --grid: #e6ecf4;
+  --rule: #c9d4e2;
+  --ink: #15213b;
+  --soft: #55627c;
+  --mark: #ffe083;
+  --link: #1f55d6;
+  --cell: 40px;
+  --hand: "Klee One", "Hiragino Maru Gothic ProN", "Yu Kyokasho", serif;
+  --body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1rem/1.8 var(--body); }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+.top {
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  background-position: center top;
+  border-bottom: 1px solid var(--rule);
+}
+.top { padding: 40px 0 48px; border-bottom: 0; }
+h1 { margin: 0; font: 600 clamp(1.7rem, 5.6vw, 3.4rem)/1.3 var(--hand); }
+.lead { margin: 8px 0 28px; max-width: 38em; }
+
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--paper); border: 1px solid var(--ink); }
+.under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin: 10px 0 0; font-size: .95rem; }
+.under p { margin: 0; }
+
+.list h2, .notes h2 { margin: 0; font: 600 clamp(1.3rem, 3vw, 1.75rem)/1.4 var(--hand); }
+
+
+.list { padding: 56px 0 40px; }
+.notes { padding: 56px 0 0; }
+.notes p { max-width: 44em; margin: 6px 0 0; }
+.notes h2 + p { margin-top: 4px; }
+.notes .scroll + p { margin-top: 18px; }
+h1, h2 { text-wrap: balance; word-break: auto-phrase; }
+.notes h2:not(:first-child) { margin-top: 44px; }
+.scroll { overflow-x: auto; margin: 18px 0 0; border: 1px solid var(--ink); }
+table { width: 100%; border-collapse: separate; border-spacing: 0; line-height: 1.55; }
+th, td { padding: 11px 14px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+tbody tr:last-child > * { border-bottom: 0; }
+thead th { background: var(--paper); border-bottom: 1px solid var(--ink); font-weight: 700; white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; background: #fff; }
+td + td, th + td, thead th + th { border-left: 1px solid var(--rule); }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.list > p { margin: 4px 0 20px; }
+.rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.rows a { display: grid; grid-template-columns: 4.2rem 17rem 1fr; gap: 2px 20px; align-items: center; padding: 16px 12px; border-bottom: 1px solid var(--rule); color: inherit; text-decoration: none; }
+.rows a:hover .name { text-decoration: underline; text-underline-offset: .25em; }
+.rows a[aria-current] { background: var(--mark); }
+.time { font-variant-numeric: tabular-nums; color: var(--soft); }
+a[aria-current] .time { color: var(--ink); }
+.name { font-weight: 700; line-height: 1.5; }
+.what img { display: block; max-width: 100%; height: auto; margin: 2px 0 8px; }
+.eqs { display: flex; flex-wrap: wrap; gap: 0 28px; align-items: center; }
+tbody th img, td img { display: inline-block; max-width: none; }
+tbody th img { vertical-align: middle; }
+td a { font-variant-numeric: tabular-nums; }
+.what { min-width: 0; line-height: 1.7; }
+
+main { padding-bottom: 56px; }
+footer { border-top: 1px solid var(--rule); padding: 24px 0 48px; font-size: .92rem; color: var(--soft); }
+footer p { margin: 0 0 6px; max-width: 60em; }
+
+@media (max-width: 760px) {
+  :root { --cell: 28px; }
+  .top { padding: 28px 0 32px; }
+  .notes { padding-top: 40px; }
+  th, td { padding: 9px 11px; }
+  .scroll td { min-width: 9.5rem; }
+  tbody th img { zoom: .85; }
+  .lead { margin-bottom: 20px; }
+  .video-box { margin-inline: -20px; }
+  video { border-inline: 0; }
+  .list { padding-top: 40px; }
+  .rows a { grid-template-columns: 3.4rem 1fr; align-items: baseline; padding: 14px 4px; gap: 4px 10px; }
+  .what { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+@media (max-width: 640px) {
+  .scroll table, .scroll tbody, .scroll tr, .scroll tbody th, .scroll tbody td { display: block; }
+  .scroll table { min-width: 0; width: 100%; }
+  .scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .scroll tbody tr { padding: 12px 14px; }
+  .scroll tbody tr + tr { border-top: 1px solid var(--rule); }
+  .scroll tbody th, .scroll tbody td { border: 0; padding: 2px 0; background: none; white-space: normal; text-align: left; }
+  .scroll tbody th { padding-bottom: 6px; }
+  .scroll tbody th img { zoom: 1; }
+  .scroll tbody td { padding-left: 5.2em; text-indent: -5.2em; }
+  .scroll tbody td::before { display: inline-block; width: 5.2em; text-indent: 0; color: var(--soft, #56637a); font-weight: 400; }
+  .scroll tbody td:nth-child(2)::before { content: "見分け方"; }
+  .scroll tbody td:nth-child(3)::before { content: "解き方"; }
+  .scroll tbody td:nth-child(4)::before { content: "動画"; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>微分方程式の意味と解き方</h1>
+    <p class="lead">冷めていくコーヒーを例に、式の意味を図で確かめてから、代表的な解き方を順に見ていきます。日本語の音声と字幕が付いた、約9分の動画です。</p>
+    <div class="video-box">
+      <video id="v" controls playsinline preload="none" poster="poster.jpg" src="ode.mp4">
+        <a href="ode.mp4">動画を開く</a>
+      </video>
+    </div>
+    <div class="under">
+      <p>再生中の章は、下の一覧に色が付きます。</p>
+      <p><a href="ode.mp4" download="微分方程式の意味と解き方.mp4">動画をダウンロード（29 MB）</a></p>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="list wrap">
+    <h2>章と、出てくる式</h2>
+    <p>章を押すと、そこから再生します。</p>
+    <ol class="rows">
+      <li><a href="#t=0" data-t="0.00"><span class="time">0:00</span><span class="name">はじめに</span><span class="what">90℃のコーヒーは、10分後、30分後に何度になるか。分かっているのは、冷める速さの決まりだけ。</span></a></li>
+      <li><a href="#t=32" data-t="32.65"><span class="time">0:32</span><span class="name">1. 微分方程式は何を表すか</span><span class="what"><span class="eqs"><img src="eq/1.svg" width="172" height="44" alt="dT/dt = −k(T − 20)" loading="lazy"></span>「今の状態」と「変化の速さ」を結ぶルール。答えは数ではなく、関数になる。</span></a></li>
+      <li><a href="#t=80" data-t="80.15"><span class="time">1:20</span><span class="name">2. 傾きの地図で、解の形を見る</span><span class="what">方向場、一般解、特殊解、初期条件。計算をせずに、解の形をつかむ。</span></a></li>
+      <li><a href="#t=126" data-t="126.58"><span class="time">2:06</span><span class="name">3. 種類を見分ける</span><span class="what"><span class="eqs"><img src="eq/3.svg" width="118" height="48" alt="∂u/∂t = α ∂²u/∂x²" loading="lazy"></span>常微分と偏微分、階数、線形と非線形。五つの式を表で比べる。</span></a></li>
+      <li><a href="#t=173" data-t="173.32"><span class="time">2:53</span><span class="name">4. 変数分離</span><span class="what"><span class="eqs"><img src="eq/4.svg" width="146" height="21" alt="T = 20 + C e^(−kt)" loading="lazy"></span>変数を左右に分けて積分する。3:37ごろに、10分後と30分後の温度が出る。</span></a></li>
+      <li><a href="#t=233" data-t="233.82"><span class="time">3:53</span><span class="name">5. 積分因子</span><span class="what"><span class="eqs"><img src="eq/5.svg" width="146" height="44" alt="d/dx (e^x y) = x e^x" loading="lazy"><img src="eq/5b.svg" width="164" height="22" alt="y = x − 1 + C e^(−x)" loading="lazy"></span>左辺を、積の微分の形にまとめる。</span></a></li>
+      <li><a href="#t=280" data-t="280.25"><span class="time">4:40</span><span class="name">6. 特性方程式</span><span class="what"><span class="eqs"><img src="eq/6.svg" width="147" height="21" alt="λ² + cλ + 9 = 0" loading="lazy"></span>ばねの運動。抵抗の強さで、揺れる、揺れずに戻る、その境目に分かれる。</span></a></li>
+      <li><a href="#t=345" data-t="345.72"><span class="time">5:45</span><span class="name">7. 外から揺らす：共振</span><span class="what"><span class="eqs"><img src="eq/7.svg" width="225" height="19" alt="x&#x27;&#x27; + 0.5x&#x27; + 9x = cos ωt" loading="lazy"></span>同次の一般解と特殊解を足す。力のリズムを変えると、揺れの幅が変わる。</span></a></li>
+      <li><a href="#t=391" data-t="391.42"><span class="time">6:31</span><span class="name">8. 数値解法</span><span class="what"><span class="eqs"><img src="eq/8.svg" width="211" height="21" alt="y_{n+1} = y_n + h f(x_n, y_n)" loading="lazy"></span>オイラー法とルンゲ・クッタ法。幅を細かくした時の値を比べる。</span></a></li>
+      <li><a href="#t=454" data-t="455.02"><span class="time">7:34</span><span class="name">9. 偏微分方程式：熱の広がり</span><span class="what"><span class="eqs"><img src="eq/9.svg" width="255" height="59" alt="u = b_n sin(nπx/L) e^(−α(nπ/L)²t) の n についての和" loading="lazy"></span>曲がり具合が、温度の変わる速さを決める。二つの常微分方程式に分けて解く。</span></a></li>
+      <li><a href="#t=510" data-t="510.38"><span class="time">8:30</span><span class="name">まとめ</span><span class="what">読む、見分けて解く、形をつかむ、確かめる。</span></a></li>
+    </ol>
+  </div>
+  <div class="notes wrap">
+    <h2>式の形から、解き方を選ぶ</h2>
+    <p>手元の式を上から順に見比べて、最初に当てはまった行の方法を試します。時刻を押すと、その解説から再生します。</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="式の形と解き方">
+      <table>
+        <thead><tr><th scope="col">式の形</th><th scope="col">見分け方</th><th scope="col">解き方</th><th scope="col">動画</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><img src="eq/t1.svg" width="125" height="23" alt="y&#x27; = f(x) g(y)" loading="lazy"></th><td>右辺が、<i>x</i> の式と <i>y</i> の式の掛け算</td><td>変数分離</td><td class="num"><a href="#t=173" data-go="4">2:53</a></td></tr>
+          <tr><th scope="row"><img src="eq/t2.svg" width="161" height="23" alt="y&#x27; + p(x) y = q(x)" loading="lazy"></th><td>1階の線形</td><td>積分因子 <img src="eq/t2b.svg" width="71" height="21" alt="e^(∫p(x)dx)" loading="lazy"> を掛ける</td><td class="num"><a href="#t=233" data-go="5">3:53</a></td></tr>
+          <tr><th scope="row"><img src="eq/t3.svg" width="177" height="22" alt="a y&#x27;&#x27; + b y&#x27; + c y = 0" loading="lazy"></th><td>2階の線形で、係数が定数、右辺が0</td><td>特性方程式</td><td class="num"><a href="#t=280" data-go="6">4:40</a></td></tr>
+          <tr><th scope="row"><img src="eq/t4.svg" width="206" height="23" alt="a y&#x27;&#x27; + b y&#x27; + c y = f(x)" loading="lazy"></th><td>上の式の右辺に、外からの力が付いたもの</td><td>右辺が0の時の一般解に、特殊解を足す</td><td class="num"><a href="#t=345" data-go="7">5:45</a></td></tr>
+          <tr><th scope="row"><img src="eq/t5.svg" width="104" height="23" alt="y&#x27; = f(x, y)" loading="lazy"></th><td>上のどれにも当てはまらない1階の式</td><td>方向場で形を見る。値は、オイラー法やルンゲ・クッタ法で求める</td><td class="num"><a href="#t=80" data-go="2">1:20</a>、<a href="#t=391" data-go="8">6:31</a></td></tr>
+          <tr><th scope="row"><img src="eq/t6.svg" width="95" height="16" alt="u_t = α u_xx" loading="lazy"></th><td>変数が二つ以上（偏微分方程式）</td><td>関数の積に分けて、常微分方程式に直す</td><td class="num"><a href="#t=454" data-go="9">7:34</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>どの方法でも、出てきた答えを元の式に入れて、左辺と右辺が同じになるかを確かめます。</p>
+    <h2>もっと詳しく学ぶ</h2>
+    <p><a href="https://differential-equations.hisator-notebook.com/">微分方程式アトラス</a>では、ラプラス変換や連立方程式、カオスまでを12章で扱っています。値を変えて動かせる実験室と、演習問題もあります。</p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>コーヒーの式は、ニュートンの冷却の法則です。冷める速さが温度の差に比例するとみなした近似で、実際の冷め方は、カップや風の条件でも変わります。温度や時間は説明用の値です。</p>
+    <p>音声は合成音声です。<a href="https://voicevox.hiroshiba.jp/">VOICEVOX:四国めたん</a></p>
+    <p><a href="../">Darksan Works</a></p>
+  </div>
+</footer>
+<script>
+(function () {
+  var v = document.getElementById('v');
+  var rows = [].slice.call(document.querySelectorAll('.rows a'));
+
+  function seek(t) {
+    if (v.readyState > 0) v.currentTime = t;
+    else { v.addEventListener('loadedmetadata', function () { v.currentTime = t; }, { once: true }); v.preload = 'metadata'; v.load(); }
+  }
+  function play(a) {
+    history.replaceState(null, '', a.getAttribute('href'));
+    seek(+a.dataset.t);
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+    var r = v.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) {
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      v.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+    }
+  }
+  function paint() {
+    var t = v.currentTime, now = null;
+    if (t > 0 || !v.paused) rows.forEach(function (a) { if (t >= +a.dataset.t - 0.1) now = a; });
+    rows.forEach(function (a) { if (a === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  function onClick(el, row) {
+    el.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      play(row);
+    });
+  }
+  rows.forEach(function (a) { onClick(a, a); });
+  [].forEach.call(document.querySelectorAll('[data-go]'), function (a) { onClick(a, rows[+a.dataset.go]); });
+  ['timeupdate', 'seeking', 'play', 'loadedmetadata'].forEach(function (n) { v.addEventListener(n, paint); });
+
+  // 章へのリンク（#t=秒）で開いた時は、その位置から始める
+  var m = /^#t=(\d+)$/.exec(location.hash);
+  if (m && +m[1] > 0) {
+    var near = rows.filter(function (a) { return a.getAttribute('href') === m[0]; })[0];
+    seek(near ? +near.dataset.t : +m[1]);
+    v.scrollIntoView({ block: 'start' });
+  }
+})();
+</script>
+</body>
+</html>
